@@ -47,6 +47,15 @@ jobs:
             --data-dir cima/data \
             --summary-dir cima/summaries
 
+      # Carga el acumulado a Supabase (tabla cima_cambios, upsert idempotente).
+      # Si falla no bloquea el commit de los JSON.
+      - name: ☁️ Sync a Supabase (cima_cambios)
+        continue-on-error: true
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python cima/cima_sync_supabase.py --data-dir cima/data
+
       - name: 💾 Commit resultados CIMA
         run: |
           git config user.name  "cima-bot"
