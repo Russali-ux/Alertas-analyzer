@@ -5,6 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Monitor EMA — PRAC, Arbitrajes y Noticias · ConkoSafe IA</title>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.0/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <style>
   :root {
     --navy: #1E3A78; --teal: #1A8C93; --red: #B3261E; --bg: #F4F6FA;
@@ -97,6 +98,19 @@
 
   .table-wrap { max-height: 560px; overflow-y: auto; border: 1px solid var(--border); border-radius: 8px; }
   .count-note { font-size: 12px; color: var(--muted); margin: 8px 0 0; }
+  /* Seguimiento de señales (GVP IX Rev 2) */
+  .sg-sem { display:inline-block; padding:2px 8px; border-radius:10px; font-size:11px; font-weight:bold; white-space:nowrap; }
+  .sg-sem.clasificar { background:#E5E7EB; color:#374151; }
+  .sg-sem.en_plazo { background:#DCFCE7; color:#166534; }
+  .sg-sem.por_vencer { background:#FEF3C7; color:#92400E; }
+  .sg-sem.vencida { background:#FEE2E2; color:#991B1B; }
+  .sg-sem.cerrada { background:#DBEAFE; color:#1E40AF; }
+  #tablaSeg select, #tablaSeg input { font-size:12px; padding:3px 5px; border:1px solid var(--border); border-radius:5px; font-family:inherit; max-width:150px; background:#fff; }
+  #tablaSeg input[type=number] { width:56px; }
+  #tablaSeg textarea { font-size:12px; width:170px; min-height:44px; border:1px solid var(--border); border-radius:5px; font-family:inherit; }
+  #tablaSeg td .sub { display:block; font-size:11px; color:var(--muted); margin-top:3px; }
+  #tablaSeg tr.saving { opacity:.55; }
+  .sg-info { background:#EEF2FA; border-left:4px solid var(--navy); padding:10px 14px; border-radius:6px; font-size:12.5px; margin-bottom:14px; line-height:1.5; }
   .state-note { font-size: 13px; color: var(--muted); padding: 40px; text-align: center; }
   footer { text-align: center; font-size: 11px; color: var(--muted); padding: 20px; }
 
@@ -201,6 +215,9 @@
     </button>
     <button id="btnNoticias" onclick="cambiarFuente('noticias')">
       📰 Noticias EMA <span class="sub">News JSON data file · cada 5 días</span>
+    </button>
+    <button id="btnSeguimiento" onclick="cambiarFuente('seguimiento')">
+      🎯 Seguimiento de señales <span class="sub">GVP IX Rev 2 · señal → FT UE → Perú</span>
     </button>
   </div>
 
@@ -447,6 +464,48 @@
         </table>
       </div>
       <p class="count-note" id="ntFuente"></p>
+    </div>
+  </div>
+
+  <!-- ── Bloque Seguimiento de señales (GVP IX Rev 2) ── -->
+  <div id="blockSeguimiento" style="display:none">
+    <div class="kpis">
+      <div class="kpi"><div class="label">Señales en seguimiento</div><div class="value" id="sgKTotal">—</div></div>
+      <div class="kpi"><div class="label">Por clasificar</div><div class="value" id="sgKClas">—</div></div>
+      <div class="kpi"><div class="label">Vencidas</div><div class="value" id="sgKVenc" style="color:var(--red)">—</div></div>
+      <div class="kpi"><div class="label">Por vencer (30 d)</div><div class="value" id="sgKPorV">—</div></div>
+      <div class="kpi"><div class="label">Cerradas</div><div class="value" id="sgKCerr">—</div></div>
+    </div>
+    <div class="card">
+      <h2>Seguimiento señal → ficha técnica UE → modificatoria Perú</h2>
+      <div class="sg-info">
+        Señales PRAC con <b>acción para el titular</b> (lista HALMED), desde 2025. Clasifica el <b>tipo de riesgo</b> para calcular la fecha límite
+        según GVP IX Rev 2 (IX.C.4.1): <b>3 meses</b> riesgo importante · <b>6 meses</b> otros riesgos, contados desde la reunión del PRAC
+        (referencia; ajústalo con “Plazo manual” si la recomendación indica otro plazo). Los cambios se guardan al momento.
+      </div>
+      <section class="nt-filtros" aria-label="Filtros de seguimiento">
+        <label class="wide">Buscar (INN, señal, notas)
+          <input id="sgQ" type="search" placeholder="Ej.: meningioma, desogestrel…"></label>
+        <label>Semáforo
+          <select id="sgSem"><option value="">Todos</option><option value="clasificar">Por clasificar</option><option value="vencida">Vencida</option><option value="por_vencer">Por vencer</option><option value="en_plazo">En plazo</option><option value="cerrada">Cerrada</option></select></label>
+        <label>Estado Perú
+          <select id="sgPeru"><option value="">Todos</option></select></label>
+      </section>
+      <div class="nt-bar">
+        <span class="count" id="sgCount"></span>
+        <span class="spacer"></span>
+        <button class="nt-btn" id="sgCsv" type="button">⬇ Exportar CSV</button>
+      </div>
+      <div class="table-wrap" style="max-height:none">
+        <table id="tablaSeg">
+          <thead><tr>
+            <th>Semáforo</th><th>INN · señal</th><th>Reunión PRAC</th><th>Ruta</th><th>Tipo de riesgo</th>
+            <th>Plazo · fecha límite</th><th>FT UE (CIMA/ePI)</th><th>Perú (DIGEMID)</th><th>Notas</th>
+          </tr></thead>
+          <tbody id="sgBody"><tr><td colspan="9" class="state-note">Abre esta pestaña para cargar el seguimiento…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="count-note" id="sgMsg"></p>
     </div>
   </div>
 
@@ -1286,7 +1345,111 @@ const Arbitrajes = (() => {
   return { cargar };
 })();
 
-const FUENTES = { minutas: ['btnMinutas', 'blockMinutas'], recom: ['btnRecom', 'blockRecom'], arbitrajes: ['btnArbitrajes', 'blockArbitrajes'], noticias: ['btnNoticias', 'blockNoticias'] };
+// ── Seguimiento de señales (GVP IX Rev 2) — requiere sesión iniciada en el panel principal ──
+const Seguimiento = (() => {
+  let _sb = null;  // cliente creado al abrir la pestaña, para no romper la página si el CDN falla
+  const cli = () => _sb || (_sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { storageKey: 'sb-alertas-digemid-auth' } }));
+  const e = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const OPC = {
+    ruta: [['variacion', 'Variación'], ['psur_psusa', 'PSUR / PSUSA'], ['problema_emergente', 'Problema de seguridad emergente'], ['sin_accion', 'Sin acción'], ['por_definir', 'Por definir']],
+    tipo_riesgo: [['por_definir', 'Por definir'], ['importante', 'Importante (3 m)'], ['otro', 'Otro (6 m)']],
+    estado_ft_eu: [['pendiente', 'Pendiente'], ['actualizada', 'Actualizada'], ['no_aplica', 'No aplica']],
+    estado_peru: [['por_evaluar', 'Por evaluar'], ['no_comercializado', 'No comercializado'], ['pendiente', 'Pendiente'], ['presentada', 'Presentada'], ['aprobada', 'Aprobada'], ['no_aplica', 'No aplica']],
+  };
+  const SEM = { clasificar: 'Por clasificar', en_plazo: 'En plazo', por_vencer: 'Por vencer', vencida: 'Vencida', cerrada: 'Cerrada' };
+  let filas = [], cargado = false;
+
+  const sel = (campo, val, id) => `<select data-id="${id}" data-c="${campo}">` +
+    OPC[campo].map(([v, t]) => `<option value="${v}"${v === val ? ' selected' : ''}>${t}</option>`).join('') + '</select>';
+  const fecha = (campo, val, id) => `<input type="date" data-id="${id}" data-c="${campo}" value="${e(val || '')}">`;
+  const lbl = (campo, v) => (OPC[campo].find(o => o[0] === v) || [v, v])[1];
+
+  async function cargar(force) {
+    if (cargado && !force) return;
+    const body = document.getElementById('sgBody');
+    if (typeof supabase === 'undefined') { body.innerHTML = `<tr><td colspan="9" class="state-note">No se pudo cargar la librería de Supabase.</td></tr>`; return; }
+    const sb = cli();
+    const { data: { session } } = await sb.auth.getSession();
+    if (!session) {
+      body.innerHTML = `<tr><td colspan="9" class="state-note">🔒 Inicia sesión en el <a href="../">panel principal</a> para ver y editar el seguimiento.</td></tr>`;
+      return;
+    }
+    const { data, error } = await sb.from('v_senal_seguimiento').select('*').order('fecha_recomendacion', { ascending: false });
+    if (error) { body.innerHTML = `<tr><td colspan="9" class="state-note">Error: ${e(error.message)}</td></tr>`; return; }
+    filas = data || [];
+    if (!filas.length) body.innerHTML = `<tr><td colspan="9" class="state-note">🔒 Sin acceso o sin registros. Se requiere rol admin o acceso a CIMA / EMA ePI.</td></tr>`;
+    if (!cargado) {
+      const p = document.getElementById('sgPeru');
+      OPC.estado_peru.forEach(([v, t]) => p.insertAdjacentHTML('beforeend', `<option value="${v}">${t}</option>`));
+      ['sgQ', 'sgSem', 'sgPeru'].forEach(i => document.getElementById(i).addEventListener('input', render));
+      document.getElementById('sgCsv').addEventListener('click', csv);
+      body.addEventListener('change', guardar);
+    }
+    cargado = true;
+    kpis(); if (filas.length) render();
+  }
+
+  function kpis() {
+    const n = s => filas.filter(f => f.semaforo === s).length;
+    document.getElementById('sgKTotal').textContent = filas.length;
+    document.getElementById('sgKClas').textContent = n('clasificar');
+    document.getElementById('sgKVenc').textContent = n('vencida');
+    document.getElementById('sgKPorV').textContent = n('por_vencer');
+    document.getElementById('sgKCerr').textContent = n('cerrada');
+  }
+
+  function filtradas() {
+    const q = document.getElementById('sgQ').value.trim().toLowerCase();
+    const s = document.getElementById('sgSem').value, p = document.getElementById('sgPeru').value;
+    return filas.filter(f => (!s || f.semaforo === s) && (!p || f.estado_peru === p) &&
+      (!q || [f.inn, f.senal, f.notas].join(' ').toLowerCase().includes(q)));
+  }
+
+  function render() {
+    const v = filtradas();
+    document.getElementById('sgCount').textContent = `${v.length} de ${filas.length} señales`;
+    document.getElementById('sgBody').innerHTML = v.map(f => `<tr data-row="${f.id}">
+      <td><span class="sg-sem ${e(f.semaforo)}">${e(SEM[f.semaforo] || f.semaforo)}</span></td>
+      <td><b>${e(f.inn)}</b><span class="sub">${e(f.senal)}</span></td>
+      <td>${e(f.reunion)}${f.fuente_url ? `<span class="sub"><a href="${e(f.fuente_url)}" target="_blank" rel="noopener">fuente</a></span>` : ''}<span class="sub">${e(f.accion_raw || '')}</span></td>
+      <td>${sel('ruta', f.ruta, f.id)}</td>
+      <td>${sel('tipo_riesgo', f.tipo_riesgo, f.id)}</td>
+      <td>${f.fecha_limite_ue ? fmtFecha(f.fecha_limite_ue) : '—'}<span class="sub">${f.plazo_meses != null ? f.plazo_meses + ' meses' : 'sin plazo'}</span>
+          <span class="sub">Manual: <input type="number" min="0" max="24" data-id="${f.id}" data-c="plazo_meses_manual" value="${f.plazo_meses_manual ?? ''}"></span></td>
+      <td>${sel('estado_ft_eu', f.estado_ft_eu, f.id)}<span class="sub">${fecha('fecha_ft_eu', f.fecha_ft_eu, f.id)}</span>
+          <span class="sub"><input type="url" placeholder="URL evidencia" data-id="${f.id}" data-c="evidencia_ft_eu" value="${e(f.evidencia_ft_eu || '')}"></span></td>
+      <td>${sel('estado_peru', f.estado_peru, f.id)}<span class="sub">${fecha('fecha_peru', f.fecha_peru, f.id)}</span></td>
+      <td><textarea data-id="${f.id}" data-c="notas">${e(f.notas || '')}</textarea></td>
+    </tr>`).join('') || `<tr><td colspan="9" class="state-note">Sin resultados con estos filtros.</td></tr>`;
+  }
+
+  async function guardar(ev) {
+    const el = ev.target, id = el.dataset.id, c = el.dataset.c;
+    if (!id || !c) return;
+    let val = el.value === '' ? null : el.value;
+    if (c === 'plazo_meses_manual' && val !== null) val = parseInt(val, 10);
+    const tr = el.closest('tr'); tr.classList.add('saving');
+    const { error } = await cli().from('senal_seguimiento').update({ [c]: val }).eq('id', id);
+    const msg = document.getElementById('sgMsg');
+    if (error) { tr.classList.remove('saving'); msg.textContent = '⚠ No se pudo guardar: ' + error.message; return; }
+    msg.textContent = '✓ Guardado ' + new Date().toLocaleTimeString('es-PE');
+    await cargar(true);
+  }
+
+  function csv() {
+    const cols = ['semaforo', 'inn', 'senal', 'reunion', 'fecha_recomendacion', 'ruta', 'tipo_riesgo', 'plazo_meses', 'fecha_limite_ue', 'estado_ft_eu', 'fecha_ft_eu', 'evidencia_ft_eu', 'estado_peru', 'fecha_peru', 'notas'];
+    const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const out = [cols.join(','), ...filtradas().map(f => cols.map(k => q(
+      k === 'semaforo' ? SEM[f[k]] : OPC[k] ? lbl(k, f[k]) : f[k])).join(','))].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + out], { type: 'text/csv;charset=utf-8' }));
+    a.download = `seguimiento_senales_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+  }
+
+  return { cargar };
+})();
+
+const FUENTES = { minutas: ['btnMinutas', 'blockMinutas'], recom: ['btnRecom', 'blockRecom'], arbitrajes: ['btnArbitrajes', 'blockArbitrajes'], noticias: ['btnNoticias', 'blockNoticias'], seguimiento: ['btnSeguimiento', 'blockSeguimiento'] };
 function cambiarFuente(fuente) {
   if (!FUENTES[fuente]) fuente = 'minutas';
   Object.entries(FUENTES).forEach(([k, [btn, blk]]) => {
@@ -1296,6 +1459,7 @@ function cambiarFuente(fuente) {
   if (location.hash.slice(1) !== fuente) history.replaceState(null, '', '#' + fuente);
   if (fuente === 'noticias') Noticias.cargar();  // carga diferida (~3900 filas) solo al abrir la pestaña
   if (fuente === 'arbitrajes') Arbitrajes.cargar();  // carga diferida (~600 filas)
+  if (fuente === 'seguimiento') Seguimiento.cargar();  // requiere sesión (RLS)
 }
 window.addEventListener('hashchange', () => cambiarFuente(location.hash.slice(1)));
 
