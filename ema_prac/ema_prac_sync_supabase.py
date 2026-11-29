@@ -8,6 +8,7 @@ Sube (upsert) los JSON generados por scraper_ema_prac.py a Supabase.
 - Lee ema_prac/data/ema_prac_minutas.json          -> tabla public.ema_prac_minutas
 - Lee ema_prac/data/ema_prac_recomendaciones.json  -> tabla public.ema_prac_recomendaciones
 - Lee ema_prac/data/ema_prac_halmed_senales.json   -> tabla public.ema_prac_halmed_senales
+- Lee ema_prac/data/ema_prac_senales.json          -> tabla public.ema_prac_senales
   (INN / Señal / Acción para el titular, desde la lista acumulada de HALMED)
 - Lee ema_prac/data/ema_noticias.json              -> tabla public.ema_noticias
   (News JSON data file de EMA, refrescado cada 5 días)
@@ -220,7 +221,11 @@ def main() -> None:
             borrar("ema_prac_halmed_senales",
                    f"fuente_archivo=eq.EMA PDF (texto extraído)&reunion_inicio=in.({lista})")
         n3 = upsert("ema_prac_halmed_senales", halmed)
-        resumen.append(f"Minutas/Agendas: {n1} · Recomendaciones: {n2} · Señales HALMED: {n3}")
+        # Señales extraídas de las tablas de los PDF de recomendaciones (scraper_ema_prac.py ya
+        # genera ema_prac_senales.json; antes no se subía y la tabla quedó congelada en julio 2026)
+        senales = [r for r in cargar("ema_prac_senales.json") if r.get("dedupe_key")]
+        n3b = upsert("ema_prac_senales", senales)
+        resumen.append(f"Minutas/Agendas: {n1} · Recomendaciones: {n2} · Señales HALMED: {n3} · Señales PDF: {n3b}")
 
     if fuente in ("todo", "noticias"):
         # Filas livianas (sin contenido_md): lotes de 500 bastan y aceleran ~3900 filas
