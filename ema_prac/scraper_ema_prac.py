@@ -154,6 +154,38 @@ def _fecha_por_label(bloque, contenedor_selector: str, texto_label: str) -> str 
     return None
 
 
+# Referencias ya conocidas (url_pdf -> referencia), leídas de los JSON de la corrida
+# anterior ANTES de sobrescribirlos. Si la web de la EMA deja de mostrar el
+# "Reference Number" (pasó el 29/11/2026), la referencia y por tanto el dedupe_key
+# siguen siendo los mismos y el upsert no duplica filas en Supabase.
+RE_REFERENCIA = re.compile(r"EMA/[A-Z]+/\d+/\d{4}(?:\s*Corr\.?\s*\d*)?")
+
+
+def cargar_referencias_previas() -> dict[str, str | None]:
+    previas: dict[str, str | None] = {}
+    for nombre in ("ema_prac_minutas.json", "ema_prac_recomendaciones.json"):
+        ruta = DATA_DIR / nombre
+        if ruta.exists():
+            for r in json.loads(ruta.read_text(encoding="utf-8")):
+                if r.get("url_pdf"):
+                    previas[r["url_pdf"]] = r.get("referencia")
+    return previas
+
+
+REFERENCIAS_PREVIAS: dict[str, str | None] = {}
+
+
+def resolver_referencia(item: dict, texto_md: str) -> str | None:
+    """1) la que muestra la web; 2) la ya guardada para ese PDF (aunque sea None,
+    para no cambiar el dedupe_key); 3) solo para PDF nunca vistos, la del texto."""
+    if item.get("referencia"):
+        return item["referencia"]
+    if item["url_pdf"] in REFERENCIAS_PREVIAS:
+        return REFERENCIAS_PREVIAS[item["url_pdf"]]
+    m = RE_REFERENCIA.search(texto_md[:5000])
+    return m.group(0).strip() if m else None
+
+
 def parsear_items(soup: BeautifulSoup, doc_type: str) -> list[dict]:
     """Extrae los <div data-ema-document-type="doc_type"> de una página ya cargada."""
     items = []
@@ -349,6 +381,8 @@ def procesar_minutas(agendas: list[dict], minutas: list[dict]) -> list[dict]:
     for item in agendas:
         fecha_reunion = extraer_fecha_reunion(item["titulo"], "Agenda of the PRAC meeting ")
         _, ruta_md, _ = descargar_y_convertir(item["url_pdf"], item["titulo"])
+        texto_md = ruta_md.read_text(encoding="utf-8")
+        item["referencia"] = resolver_referencia(item, texto_md)
         registros.append({
             "tipo_documento": "agenda",
             "titulo": item["titulo"],
@@ -356,12 +390,14 @@ def procesar_minutas(agendas: list[dict], minutas: list[dict]) -> list[dict]:
             "referencia": item["referencia"],
             "fecha_publicacion": item["fecha_publicacion"],
             "url_pdf": item["url_pdf"],
-            "contenido_md": ruta_md.read_text(encoding="utf-8")[:500_000],
+            "contenido_md": texto_md[:500_000],
             "dedupe_key": md5(item["referencia"], item["titulo"]),
         })
     for item in minutas:
         fecha_reunion = extraer_fecha_reunion(item["titulo"], "Minutes of PRAC meeting on ")
         _, ruta_md, _ = descargar_y_convertir(item["url_pdf"], item["titulo"])
+        texto_md = ruta_md.read_text(encoding="utf-8")
+        item["referencia"] = resolver_referencia(item, texto_md)
         registros.append({
             "tipo_documento": "minuta",
             "titulo": item["titulo"],
@@ -369,7 +405,7 @@ def procesar_minutas(agendas: list[dict], minutas: list[dict]) -> list[dict]:
             "referencia": item["referencia"],
             "fecha_publicacion": item["fecha_publicacion"],
             "url_pdf": item["url_pdf"],
-            "contenido_md": ruta_md.read_text(encoding="utf-8")[:500_000],
+            "contenido_md": texto_md[:500_000],
             "dedupe_key": md5(item["referencia"], item["titulo"]),
         })
     return registros
@@ -397,6 +433,8 @@ def procesar_recomendaciones(items: list[dict]) -> tuple[list[dict], list[dict]]
             item["titulo"], "PRAC recommendations on signals adopted at the ", " PRAC meeting"
         )
         ruta_pdf, ruta_md, _ = descargar_y_convertir(item["url_pdf"], item["titulo"])
+        texto_md = ruta_md.read_text(encoding="utf-8")
+        item["referencia"] = resolver_referencia(item, texto_md)
         dedupe_doc = md5(item["referencia"], item["titulo"])
         registros.append({
             "titulo": item["titulo"],
@@ -404,7 +442,7 @@ def procesar_recomendaciones(items: list[dict]) -> tuple[list[dict], list[dict]]
             "referencia": item["referencia"],
             "fecha_publicacion": item["fecha_publicacion"],
             "url_pdf": item["url_pdf"],
-            "contenido_md": ruta_md.read_text(encoding="utf-8")[:500_000],
+            "contenido_md": texto_md[:500_000],
             "dedupe_key": dedupe_doc,
         })
 
@@ -636,6 +674,7 @@ def raspar_arbitrajes() -> list[dict]:
 
 # ─────────────────────────────────────────────────────────────────
 def ejecutar_prac() -> None:
+    REFERENCIAS_PREVIAS.update(cargar_referencias_previas())
     print("→ Raspando agendas y minutas del PRAC ...")
     agendas, minutas = raspar_agendas_y_minutas()
     print(f"  {len(agendas)} agenda(s), {len(minutas)} minuta(s) encontradas en las últimas páginas")
