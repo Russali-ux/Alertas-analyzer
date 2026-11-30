@@ -195,6 +195,37 @@
   #tablaArbitrajes td.hitos { font-size: 11.5px; white-space: nowrap; line-height: 1.55; }
   #tablaArbitrajes td.hitos span { color: var(--muted); }
 
+
+  /* ── Vista Seguimiento adicional ▼ ── */
+  .ma-tri { color: #000; font-size: 1.05em; }
+  .ma-nov { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .ma-nov h3 { margin: 0 0 8px; font-size: 13px; color: var(--navy); }
+  .ma-nov ul { list-style: none; margin: 0; padding: 0; }
+  .ma-nov li { padding: 6px 0; border-bottom: 1px solid var(--border); font-size: 12.5px; }
+  .ma-nov li:last-child { border-bottom: 0; }
+  .ma-nov li b { color: var(--navy); }
+  .ma-nov li .sum { color: var(--muted); font-size: 11.5px; }
+  .ma-nov li.ret b { text-decoration: line-through; color: var(--muted); }
+  .ma-mot { display: inline-block; font-size: 10.5px; font-weight: bold; padding: 1px 7px; border-radius: 10px; margin: 0 3px 3px 0; white-space: nowrap; }
+  .ma-mot.nsa { background: #DBEAFE; color: #1E40AF; }
+  .ma-mot.bio { background: #DCFCE7; color: #166534; }
+  .ma-mot.pass { background: #FEE2E2; color: #991B1B; }
+  .ma-mot.cma { background: #FEF3C7; color: #92400E; }
+  .ma-mot.exc { background: #EDE9FE; color: #5B21B6; }
+  .ma-mot.sus { background: #1F2937; color: #fff; }
+  .ma-est { display: inline-block; font-size: 11px; font-weight: bold; border-radius: 10px; padding: 1px 8px; white-space: nowrap; }
+  .ma-est.Nuevo { background: #FEE2E2; color: #B91C1C; }
+  .ma-est.Vigente { background: #E0F2F1; color: #0F766E; }
+  .ma-est.Retirado { background: #E2E8F0; color: #475569; text-decoration: line-through; }
+  #tablaAdicional { min-width: 980px; }
+  #tablaAdicional thead th .arr { opacity: .6; margin-left: 4px; font-size: 10px; }
+  #tablaAdicional td.fecha { white-space: nowrap; color: var(--muted); font-variant-numeric: tabular-nums; }
+  #tablaAdicional td.tit a { color: var(--navy); font-weight: bold; text-decoration: none; }
+  #tablaAdicional td.tit a:hover { color: var(--teal); text-decoration: underline; }
+  #tablaAdicional td.tit .sum { color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  #tablaAdicional tr.retirado td { color: var(--muted); }
+  #tablaAdicional tr.retirado td.tit a { text-decoration: line-through; color: var(--muted); }
+
   .modal-body pre { white-space: pre-wrap; word-break: break-word; font-family: 'Segoe UI', Arial, sans-serif; font-size: 12.5px; line-height: 1.5; margin: 0; }
 </style>
 </head>
@@ -202,7 +233,7 @@
 <header>
   <div>
     <h1>Monitor EMA — PRAC, Arbitrajes y Noticias</h1>
-    <p>ConkoSafe IA · Agendas, minutas y recomendaciones del PRAC + arbitrajes (referrals) + noticias de la EMA · Datos en vivo desde Supabase</p>
+    <p>ConkoSafe IA · Agendas, minutas y recomendaciones del PRAC + arbitrajes (referrals) + seguimiento adicional ▼ + noticias de la EMA · Datos en vivo desde Supabase</p>
   </div>
   <a class="back" href="../">← Volver al panel principal</a>
 </header>
@@ -217,6 +248,9 @@
     </button>
     <button id="btnArbitrajes" onclick="cambiarFuente('arbitrajes')">
       ⚖️ Arbitrajes <span class="sub">Referrals JSON data file · diario</span>
+    </button>
+    <button id="btnAdicional" onclick="cambiarFuente('adicional')">
+      <span class="ma-tri">▼</span> Seguimiento adicional <span class="sub">Additional monitoring list (PDF) · mensual</span>
     </button>
     <button id="btnNoticias" onclick="cambiarFuente('noticias')">
       📰 Noticias EMA <span class="sub">News JSON data file · cada 5 días</span>
@@ -407,6 +441,72 @@
     </div>
   </div>
 
+  <!-- ── Bloque Seguimiento adicional ▼ ── -->
+  <div id="blockAdicional" style="display:none">
+    <div class="kpis">
+      <div class="kpi"><div class="label">Productos en la lista ▼</div><div class="value" id="maKpiTotal">—</div></div>
+      <div class="kpi"><div class="label">Añadidos en la revisión</div><div class="value" id="maKpiNuevos">—</div></div>
+      <div class="kpi"><div class="label">Retirados en la revisión</div><div class="value" id="maKpiRet">—</div></div>
+      <div class="kpi"><div class="label">Con PASS</div><div class="value" id="maKpiPass">—</div></div>
+      <div class="kpi"><div class="label">Revisión EMA</div><div class="value" id="maKpiRev" style="font-size:16px">—</div></div>
+    </div>
+    <div class="card">
+      <h2>Novedades de la última revisión</h2>
+      <div class="ma-nov" id="maNov"><p class="state-note">Abre esta pestaña para cargar la lista desde Supabase…</p></div>
+    </div>
+    <div class="charts">
+      <div class="card">
+        <h2>Productos por año de inclusión (según filtros)</h2>
+        <div class="chart-box"><canvas id="chartMaAnio"></canvas></div>
+      </div>
+      <div class="card">
+        <h2>Motivo de inclusión (según filtros)</h2>
+        <div class="chart-box"><canvas id="chartMaMotivo"></canvas></div>
+        <p class="chart-hint">Clic en una barra para filtrar por ese motivo. Un producto puede tener varios motivos.</p>
+      </div>
+    </div>
+    <div class="card">
+      <h2>Medicamentos bajo seguimiento adicional (▼)</h2>
+      <section class="nt-filtros" aria-label="Filtros de seguimiento adicional">
+        <label class="wide">Buscar (producto, principio activo, titular)
+          <input id="maQ" type="search" placeholder="Ej.: denosumab, aflibercept, Pfizer…"></label>
+        <label>Estado
+          <select id="maEstado"><option value="lista">En la lista (nuevos + vigentes)</option><option value="Nuevo">Añadidos en la revisión</option><option value="Vigente">Vigentes</option><option value="Retirado">Retirados</option><option value="">Todos (incluye retirados)</option></select></label>
+        <label>Motivo
+          <select id="maMotivo"><option value="">Todos los motivos</option></select></label>
+        <label>Año de inclusión
+          <select id="maAnio"><option value="">Todos los años</option></select></label>
+        <label>Titular
+          <select id="maTitular"><option value="">Todos los titulares</option></select></label>
+      </section>
+      <div class="nt-bar">
+        <span class="count" id="maCount"></span>
+        <button class="nt-btn" id="maReset" type="button">Limpiar filtros</button>
+        <button class="nt-btn" id="maCsv" type="button">⬇ CSV</button>
+        <span class="spacer"></span>
+        <label>Filas por página
+          <select id="maPs"><option>25</option><option selected>50</option><option>100</option><option>500</option></select></label>
+        <button class="nt-btn" id="maPrev" type="button" aria-label="Página anterior">‹</button>
+        <span id="maPg"></span>
+        <button class="nt-btn" id="maNext" type="button" aria-label="Página siguiente">›</button>
+      </div>
+      <div class="table-wrap" id="maWrap">
+        <table id="tablaAdicional">
+          <thead><tr>
+            <th data-k="producto">Producto<span class="arr"></span></th>
+            <th data-k="principio_activo">Principio activo<span class="arr"></span></th>
+            <th>Motivo de inclusión</th>
+            <th data-k="titular">Titular de la autorización<span class="arr"></span></th>
+            <th data-k="fecha_inclusion">Inclusión<span class="arr"></span></th>
+            <th data-k="estado">Estado<span class="arr"></span></th>
+          </tr></thead>
+          <tbody id="maBody"><tr><td colspan="6" class="state-note">Abre esta pestaña para cargar la lista desde Supabase…</td></tr></tbody>
+        </table>
+      </div>
+      <p class="count-note" id="maFuente"></p>
+    </div>
+  </div>
+
   <!-- ── Bloque Noticias EMA ── -->
   <div id="blockNoticias" style="display:none">
     <div class="kpis">
@@ -516,7 +616,7 @@
   </div>
 
 </div>
-<footer>Generado automáticamente por el scraper semanal EMA PRAC (GitHub Actions) · Arbitrajes a diario desde el Referrals JSON data file · Noticias EMA cada 5 días desde el News JSON data file · Fuentes: ema.europa.eu y halmed.hr (lista de señales PRAC) · El texto extraído es una conversión automática del PDF original, que prevalece en caso de discrepancia.</footer>
+<footer>Generado automáticamente por el scraper semanal EMA PRAC (GitHub Actions) · Arbitrajes a diario desde el Referrals JSON data file · Seguimiento adicional (▼) cada mes desde el PDF EMA/245297/2013 · Noticias EMA cada 5 días desde el News JSON data file · Fuentes: ema.europa.eu y halmed.hr (lista de señales PRAC) · El texto extraído es una conversión automática del PDF original, que prevalece en caso de discrepancia.</footer>
 
 <!-- Modal de texto extraído -->
 <div class="modal-overlay" id="modalOverlay" onclick="if(event.target===this) cerrarModal()">
@@ -1351,6 +1451,195 @@ const Arbitrajes = (() => {
   return { cargar };
 })();
 
+// ── Vista Seguimiento adicional ▼ (tabla public.ema_monitoreo_adicional, PDF mensual EMA/245297/2013) ──
+const Adicional = (() => {
+  const $ = id => document.getElementById(id);
+  const esc = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+  const PDF = 'https://www.ema.europa.eu/en/documents/additional-monitoring/list-medicinal-products-under-additional-monitoring_en.pdf';
+  const MOTIVOS = [
+    ['nuevo_principio_activo', 'nsa', 'Nuevo principio activo'],
+    ['nuevo_biologico', 'bio', 'Nuevo medicamento biológico'],
+    ['pass', 'pass', 'Estudio post-autorización (PASS)'],
+    ['autorizacion_condicional', 'cma', 'Autorización condicional'],
+    ['circunstancias_excepcionales', 'exc', 'Circunstancias excepcionales'],
+    ['suspendido', 'sus', 'Suspendido (arbitraje Art. 20)'],
+  ];
+  const ESTADO_ES = { Nuevo: 'Añadido', Vigente: 'Vigente', Retirado: 'Retirado' };
+  const mesAnio = f => { if (!f) return '—'; const [y, m] = f.split('-'); return `${['ene','feb','mar','abr','may','jun','jul','ago','sep','oct','nov','dic'][+m - 1]} ${y}`; };
+
+  let D = [], FIL = [], cargado = false, cargando = null;
+  let sortK = 'producto', sortDir = 1, page = 0;
+  const charts = {};
+
+  async function cargar() {
+    if (cargado) return;
+    if (cargando) return cargando;
+    $('maBody').innerHTML = '<tr><td colspan="6" class="state-note">Cargando lista de seguimiento adicional desde Supabase…</td></tr>';
+    cargando = (async () => {
+      try {
+        D = await fetchAll('ema_monitoreo_adicional',
+          'producto,principio_activo,motivo,pass,nuevo_principio_activo,nuevo_biologico,autorizacion_condicional,circunstancias_excepcionales,suspendido,titular,enlace_ficha,fecha_inclusion,nuevo_en_revision,cambio_en_revision,retirado_en_revision,estado,en_lista,revision,fecha_revision,primera_deteccion,fecha_salida',
+          'producto.asc');
+        preparar();
+        cargado = true;
+        run();
+      } catch (e) {
+        const msg = `Error cargando la lista de seguimiento adicional de Supabase: ${esc(e.message)}`;
+        $('maBody').innerHTML = `<tr><td colspan="6" class="state-note">${msg}</td></tr>`;
+        $('maNov').innerHTML = `<p class="state-note">${msg}</p>`;
+      } finally {
+        cargando = null;
+      }
+    })();
+    return cargando;
+  }
+
+  const tags = r => MOTIVOS.filter(([k]) => r[k]).map(([, c, n]) => `<span class="ma-mot ${c}">${esc(n)}</span>`).join('');
+
+  function preparar() {
+    D.forEach(r => {
+      ['producto', 'principio_activo', 'titular', 'motivo', 'fecha_inclusion', 'estado'].forEach(k => r[k] ||= '');
+      r._hay = [r.producto, r.principio_activo, r.titular, r.motivo].join(' ').toLowerCase();
+    });
+    MOTIVOS.forEach(([k, , n]) => { if (D.some(r => r[k])) $('maMotivo').add(new Option(n, k)); });
+    [...new Set(D.map(r => r.fecha_inclusion.slice(0, 4)).filter(Boolean))].sort().reverse().forEach(y => $('maAnio').add(new Option(y, y)));
+    const porTit = {};
+    D.filter(r => r.en_lista).forEach(r => { if (r.titular) porTit[r.titular] = (porTit[r.titular] || 0) + 1; });
+    Object.keys(porTit).sort((a, b) => a.localeCompare(b)).forEach(t => $('maTitular').add(new Option(`${t} (${porTit[t]})`, t)));
+
+    const actuales = D.filter(r => r.revision != null);
+    const rev = actuales.map(r => r.revision).sort((a, b) => b - a)[0];
+    const deRev = D.filter(r => r.revision === rev);
+    const fRev = deRev.map(r => r.fecha_revision).filter(Boolean)[0];
+    const nuevos = deRev.filter(r => r.estado === 'Nuevo');
+    const retirados = deRev.filter(r => r.estado === 'Retirado' && r.retirado_en_revision);
+    const cambios = deRev.filter(r => r.cambio_en_revision && r.estado !== 'Nuevo');
+    $('maKpiTotal').textContent = D.filter(r => r.en_lista).length.toLocaleString('es-PE');
+    $('maKpiNuevos').textContent = nuevos.length;
+    $('maKpiRet').textContent = retirados.length;
+    $('maKpiPass').textContent = D.filter(r => r.en_lista && r.pass).length;
+    $('maKpiRev').textContent = rev ? `Rev. ${rev} · ${fmtFecha(fRev)}` : '—';
+
+    const item = (r, cls) => `<li class="${cls}"><b>${r.enlace_ficha ? `<a href="${esc(r.enlace_ficha)}" target="_blank" rel="noopener" style="color:inherit">${esc(r.producto)}</a>` : esc(r.producto)}</b> — ${esc(r.principio_activo)}<div class="sum">${esc(r.titular)}</div><div>${tags(r)}</div></li>`;
+    const col = (titulo, lista, cls, vacio) => `<div><h3>${titulo} (${lista.length})</h3>${lista.length ? `<ul>${lista.map(r => item(r, cls)).join('')}</ul>` : `<p class="state-note">${vacio}</p>`}</div>`;
+    $('maNov').innerHTML = col('🔴 Añadidos a la lista', nuevos, '', 'Sin productos añadidos en esta revisión.')
+      + col('➖ Retirados de la lista', retirados, 'ret', 'Sin productos retirados en esta revisión.')
+      + (cambios.length ? col('✏️ Datos modificados', cambios, '', '') : '');
+
+    const ultimaCorrida = D.map(r => r.primera_deteccion).filter(Boolean).sort().pop();
+    $('maFuente').innerHTML = `Fuente: <a class="src" href="${PDF}" target="_blank" rel="noopener">EMA — List of medicinal products under additional monitoring (EMA/245297/2013) ↗</a>`
+      + (rev ? ` · revisión ${rev} del ${fmtFecha(fRev)}` : '')
+      + ' · En el PDF, la fuente roja marca los productos añadidos en el mes y el tachado los retirados (se muestran tachados un mes y luego salen de la lista).'
+      + ' · Fecha de inclusión: el PDF solo indica mes y año.';
+
+    let tm;
+    $('maQ').addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { page = 0; run(); }, 150); });
+    ['maEstado', 'maMotivo', 'maAnio', 'maTitular'].forEach(id => $(id).addEventListener('change', () => { page = 0; run(); }));
+    $('maPs').onchange = () => { page = 0; render(); };
+    $('maPrev').onclick = () => { page--; render(); $('maWrap').scrollTop = 0; };
+    $('maNext').onclick = () => { page++; render(); $('maWrap').scrollTop = 0; };
+    document.querySelectorAll('#tablaAdicional thead th[data-k]').forEach(th => th.onclick = () => {
+      const k = th.dataset.k;
+      if (k === sortK) sortDir *= -1;
+      else { sortK = k; sortDir = k.startsWith('fecha') ? -1 : 1; }
+      run();
+    });
+    $('maReset').onclick = () => {
+      ['maQ', 'maMotivo', 'maAnio', 'maTitular'].forEach(i => $(i).value = '');
+      $('maEstado').value = 'lista';
+      page = 0; run();
+    };
+    $('maCsv').onclick = csv;
+  }
+
+  function run() {
+    const words = $('maQ').value.trim().toLowerCase().split(/\s+/).filter(Boolean);
+    const est = $('maEstado').value, mot = $('maMotivo').value, y = $('maAnio').value, tit = $('maTitular').value;
+    FIL = D.filter(r => (!words.length || words.every(w => r._hay.includes(w)))
+      && (est === '' || (est === 'lista' ? r.en_lista : r.estado === est))
+      && (!mot || r[mot]) && (!y || r.fecha_inclusion.startsWith(y)) && (!tit || r.titular === tit));
+    FIL.sort((a, b) => {
+      let x = a[sortK] || '', z = b[sortK] || '';
+      if (typeof x === 'string') { x = x.toLowerCase(); z = String(z).toLowerCase(); }
+      return (x < z ? -1 : x > z ? 1 : 0) * sortDir;
+    });
+    render();
+    graficos();
+  }
+
+  function render() {
+    const ps = +$('maPs').value, pages = Math.max(1, Math.ceil(FIL.length / ps));
+    if (page >= pages) page = pages - 1;
+    if (page < 0) page = 0;
+    $('maCount').textContent = `${FIL.length.toLocaleString('es-PE')} de ${D.length.toLocaleString('es-PE')} productos`;
+    $('maPg').textContent = `Pág. ${page + 1} de ${pages}`;
+    $('maPrev').disabled = page === 0; $('maNext').disabled = page >= pages - 1;
+    document.querySelectorAll('#tablaAdicional thead th[data-k]').forEach(th => {
+      const on = th.dataset.k === sortK;
+      th.querySelector('.arr').textContent = on ? (sortDir > 0 ? '▲' : '▼') : '↕';
+      th.setAttribute('aria-sort', on ? (sortDir > 0 ? 'ascending' : 'descending') : 'none');
+    });
+    const rows = FIL.slice(page * ps, page * ps + ps).map(r => {
+      const nombre = r.enlace_ficha
+        ? `<a href="${esc(r.enlace_ficha)}" target="_blank" rel="noopener" title="Ficha técnica / información del producto">${esc(r.producto)}</a>`
+        : `<span style="font-weight:bold;color:var(--navy)">${esc(r.producto)}</span>`;
+      const nota = r.enlace_ficha ? '' : '<div class="sum">Información del producto aún no disponible</div>';
+      const salida = r.estado === 'Retirado' && r.fecha_salida ? `<div class="sum" style="color:var(--muted);font-size:11px">detectado ${fmtFecha(r.fecha_salida)}</div>` : '';
+      return `<tr class="${r.estado === 'Retirado' ? 'retirado' : ''}">
+        <td class="tit">▼ ${nombre}${r.estado === 'Nuevo' ? '<span class="nt-nueva">NUEVO</span>' : ''}${nota}</td>
+        <td>${esc(r.principio_activo || '—')}</td>
+        <td>${tags(r) || esc(r.motivo || '—')}</td>
+        <td>${esc(r.titular || '—')}</td>
+        <td class="fecha">${mesAnio(r.fecha_inclusion)}</td>
+        <td><span class="ma-est ${esc(r.estado)}">${esc(ESTADO_ES[r.estado] || r.estado)}</span>${salida}</td></tr>`;
+    }).join('');
+    $('maBody').innerHTML = rows || '<tr><td colspan="6" class="state-note">Ningún producto coincide con los filtros.</td></tr>';
+  }
+
+  function dibujar(id, config) {
+    if (charts[id]) charts[id].destroy();
+    charts[id] = new Chart($(id), config);
+  }
+
+  function graficos() {
+    try {
+      const porAnio = {};
+      FIL.forEach(r => { const a = r.fecha_inclusion.slice(0, 4); if (a) porAnio[a] = (porAnio[a] || 0) + 1; });
+      const anios = Object.keys(porAnio).sort();
+      dibujar('chartMaAnio', {
+        type: 'bar',
+        data: { labels: anios, datasets: [{ label: 'Productos', data: anios.map(a => porAnio[a]), backgroundColor: '#003399' }] },
+        options: { maintainAspectRatio: false, plugins: { legend: { display: false } },
+          scales: { y: { beginAtZero: true, ticks: { precision: 0 } } } },
+      });
+      const mot = MOTIVOS.map(([k, , n]) => [k, n, FIL.filter(r => r[k]).length]).filter(m => m[2]);
+      dibujar('chartMaMotivo', {
+        type: 'bar',
+        data: { labels: mot.map(m => m[1]), datasets: [{ label: 'Productos', data: mot.map(m => m[2]), backgroundColor: '#1A8C93' }] },
+        options: { indexAxis: 'y', maintainAspectRatio: false, plugins: { legend: { display: false } },
+          scales: { x: { beginAtZero: true, ticks: { precision: 0 } }, y: { ticks: { autoSkip: false, font: { size: 11 } } } },
+          onClick: (evt, els) => { if (els.length) { $('maMotivo').value = mot[els[0].index][0]; page = 0; run(); } },
+          onHover: (evt, els) => { evt.native.target.style.cursor = els.length ? 'pointer' : 'default'; } },
+      });
+    } catch (e) {
+      console.warn('No se pudieron dibujar los gráficos de seguimiento adicional:', e);
+    }
+  }
+
+  function csv() {
+    const cols = [['producto', 'Producto'], ['principio_activo', 'Principio activo'], ['motivo', 'Motivo (EMA)'],
+      ['titular', 'Titular'], ['fecha_inclusion', 'Fecha de inclusión'], ['estado', 'Estado'],
+      ['enlace_ficha', 'Información del producto'], ['revision', 'Revisión EMA'], ['fecha_salida', 'Retiro detectado']];
+    const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const txt = [cols.map(c => q(c[1])).join(','), ...FIL.map(r => cols.map(([k]) => q(r[k])).join(','))].join('\r\n');
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['﻿' + txt], { type: 'text/csv;charset=utf-8' }));
+    a.download = `ema_seguimiento_adicional_${new Date().toISOString().slice(0, 10)}.csv`; a.click();
+  }
+
+  return { cargar };
+})();
+
 // ── Seguimiento de señales (GVP IX Rev 2) — requiere sesión iniciada en el panel principal ──
 const Seguimiento = (() => {
   let _sb = null;  // cliente creado al abrir la pestaña, para no romper la página si el CDN falla
@@ -1493,7 +1782,7 @@ const Seguimiento = (() => {
   return { cargar };
 })();
 
-const FUENTES = { minutas: ['btnMinutas', 'blockMinutas'], recom: ['btnRecom', 'blockRecom'], arbitrajes: ['btnArbitrajes', 'blockArbitrajes'], noticias: ['btnNoticias', 'blockNoticias'], seguimiento: ['btnSeguimiento', 'blockSeguimiento'] };
+const FUENTES = { minutas: ['btnMinutas', 'blockMinutas'], recom: ['btnRecom', 'blockRecom'], arbitrajes: ['btnArbitrajes', 'blockArbitrajes'], adicional: ['btnAdicional', 'blockAdicional'], noticias: ['btnNoticias', 'blockNoticias'], seguimiento: ['btnSeguimiento', 'blockSeguimiento'] };
 function cambiarFuente(fuente) {
   if (!FUENTES[fuente]) fuente = 'minutas';
   Object.entries(FUENTES).forEach(([k, [btn, blk]]) => {
@@ -1503,6 +1792,7 @@ function cambiarFuente(fuente) {
   if (location.hash.slice(1) !== fuente) history.replaceState(null, '', '#' + fuente);
   if (fuente === 'noticias') Noticias.cargar();  // carga diferida (~3900 filas) solo al abrir la pestaña
   if (fuente === 'arbitrajes') Arbitrajes.cargar();  // carga diferida (~600 filas)
+  if (fuente === 'adicional') Adicional.cargar();  // carga diferida (~430 filas)
   if (fuente === 'seguimiento') Seguimiento.cargar();  // requiere sesión (RLS)
 }
 window.addEventListener('hashchange', () => cambiarFuente(location.hash.slice(1)));
@@ -1538,7 +1828,7 @@ window.addEventListener('hashchange', () => cambiarFuente(location.hash.slice(1)
   }
 
 })();
-// Pestaña inicial según el hash (#minutas, #recom, #arbitrajes, #noticias); se abre de
+// Pestaña inicial según el hash (#minutas, #recom, #arbitrajes, #adicional, #noticias); se abre de
 // inmediato para que Noticias no espere la carga de las otras vistas.
 cambiarFuente(location.hash.slice(1) || 'minutas');
 </script>

@@ -1,0 +1,62 @@
+name: EMA Seguimiento adicional ▼ (PDF mensual) → Supabase
+
+# Descarga la "List of medicinal products under additional monitoring" (EMA/245297/2013),
+# la convierte a JSON (ema_prac/data/ema_monitoreo_adicional.json), detecta productos
+# añadidos (fuente roja) y retirados (tachados o desaparecidos) y los sube a
+# public.ema_monitoreo_adicional.
+on:
+  schedule:
+    # Cada 30 días ≈ una vez al mes. EMA publica cada revisión hacia la 3.ª-4.ª semana
+    # del mes (tras la decisión de la Comisión), así que se corre el día 28:
+    # 12:20 UTC = 07:20 Lima. (El cron de GitHub no admite "cada 30 días" exacto.)
+    - cron: '20 12 28 * *'
+  workflow_dispatch:
+
+# Mismo grupo que EMA PRAC y Arbitrajes: nunca corren a la vez (todos commitean en ema_prac/)
+concurrency:
+  group: ema-prac
+  cancel-in-progress: false
+
+permissions:
+  contents: write
+
+jobs:
+  monitoreo-adicional:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Instalar dependencias
+        run: |
+          python -m pip install --upgrade pip
+          pip install requests beautifulsoup4 "pymupdf>=1.24,<2"
+
+      - name: Descargar y convertir la lista ▼ a JSON
+        run: python ema_prac/scraper_ema_prac.py --fuente monitoreo
+
+      - name: Sync a Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python ema_prac/ema_prac_sync_supabase.py --fuente monitoreo
+
+      - name: Commit del JSON y PDF actualizados
+        run: |
+          git config user.name  "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add ema_prac/data/ema_monitoreo_adicional.json \
+                  ema_prac/pdfs/list-medicinal-products-under-additional-monitoring_en.pdf
+          if ! git diff --cached --quiet; then
+            git commit -m "chore(ema): seguimiento adicional $(date -u +%F)"
+            git pull --rebase origin "${GITHUB_REF_NAME}"
+            git push
+          else
+            echo "Sin cambios en la lista de seguimiento adicional."
+          fi

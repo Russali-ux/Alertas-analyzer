@@ -14,6 +14,8 @@ Sube (upsert) los JSON generados por scraper_ema_prac.py a Supabase.
   (News JSON data file de EMA, refrescado cada 5 días)
 - Lee ema_prac/data/ema_arbitrajes.json            -> tabla public.ema_arbitrajes
   (Referrals JSON data file de EMA, refrescado a diario)
+- Lee ema_prac/data/ema_monitoreo_adicional.json   -> tabla public.ema_monitoreo_adicional
+  (lista ▼ de medicamentos bajo seguimiento adicional, refrescada cada mes)
 
 Usa la SERVICE_ROLE key (bypassa RLS) y hace upsert idempotente con
 on_conflict=dedupe_key + Prefer: resolution=merge-duplicates (mismo patrón
@@ -29,6 +31,7 @@ Uso local:
   python3 ema_prac/ema_prac_sync_supabase.py --fuente prac      # minutas/recom/HALMED
   python3 ema_prac/ema_prac_sync_supabase.py --fuente noticias  # solo ema_noticias
   python3 ema_prac/ema_prac_sync_supabase.py --fuente arbitrajes  # solo ema_arbitrajes
+  python3 ema_prac/ema_prac_sync_supabase.py --fuente monitoreo   # solo ema_monitoreo_adicional
 """
 
 from __future__ import annotations
@@ -198,9 +201,26 @@ def preparar_arbitrajes(regs: list[dict]) -> list[dict]:
     ]
 
 
+CAMPOS_MONITOREO = (
+    "producto", "principio_activo", "motivo", "pass", "nuevo_principio_activo", "nuevo_biologico",
+    "autorizacion_condicional", "circunstancias_excepcionales", "suspendido", "titular",
+    "enlace_ficha", "fecha_inclusion", "fecha_inclusion_texto", "nuevo_en_revision",
+    "cambio_en_revision", "retirado_en_revision", "estado", "en_lista", "revision",
+    "fecha_revision", "primera_deteccion", "fecha_salida", "dedupe_key",
+)
+
+
+def preparar_monitoreo(regs: list[dict]) -> list[dict]:
+    return [
+        {k: r.get(k) for k in CAMPOS_MONITOREO}
+        for r in regs
+        if r.get("dedupe_key") and (r.get("producto") or "").strip()
+    ]
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Sync EMA PRAC + Noticias a Supabase")
-    ap.add_argument("--fuente", choices=("todo", "prac", "noticias", "arbitrajes"), default="todo")
+    ap.add_argument("--fuente", choices=("todo", "prac", "noticias", "arbitrajes", "monitoreo"), default="todo")
     fuente = ap.parse_args().fuente
     print(f"→ Sincronizando módulo EMA a Supabase (fuente: {fuente})")
     resumen = []
@@ -235,6 +255,10 @@ def main() -> None:
     if fuente in ("todo", "arbitrajes"):
         n5 = upsert("ema_arbitrajes", preparar_arbitrajes(cargar("ema_arbitrajes.json")), lote=500)
         resumen.append(f"Arbitrajes EMA: {n5}")
+
+    if fuente in ("todo", "monitoreo"):
+        n6 = upsert("ema_monitoreo_adicional", preparar_monitoreo(cargar("ema_monitoreo_adicional.json")), lote=500)
+        resumen.append(f"Seguimiento adicional ▼: {n6}")
 
     print("\n✓ Listo — " + " · ".join(resumen))
 
