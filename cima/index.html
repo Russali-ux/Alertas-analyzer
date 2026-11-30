@@ -13,6 +13,7 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jsdiff/5.1.0/diff.min.js"></script>
 <script src="control.js"></script>
 <script src="ema_epi.js"></script>
+<script src="ema_pi.js"></script>
 <style>
 :root{
   --bg:#ffffff; --surface:#f5f7fa; --border:#d0d7e3; --accent:#0077cc;
@@ -411,6 +412,7 @@ table.ver td.med{min-width:220px}
     <button type="button" class="tab" role="tab" data-tab="tabMonitor">📋 Cambios CIMA (monitor)</button>
     <button type="button" class="tab" role="tab" data-tab="tabGenerador">✍ Generar documento</button>
     <button type="button" class="tab" role="tab" data-tab="tabSegmentados">📚 Fichas técnicas</button>
+    <button type="button" class="tab" role="tab" data-tab="tabEmaPi">🇪🇺 Cambios EMA</button>
     <button type="button" class="tab" role="tab" data-tab="tabEmaEpi">🇪🇺 EMA ePI</button>
   </nav>
 
@@ -427,6 +429,14 @@ table.ver td.med{min-width:220px}
         <div class="gnote" id="segListaSub" style="margin:0 0 12px"></div>
         <div id="segLista"></div>
       </div>
+    </div>
+  </section>
+
+  <!-- ── Pestaña: cambios de Información de Producto EMA (JSON data files, repo EMA-APi), lógica en ema_pi.js ── -->
+  <section id="tabEmaPi" class="tabpane" hidden>
+    <div class="gcard">
+      <div class="gcard-h"><span class="gdot"></span>EMA · CAMBIOS DE INFORMACIÓN DE PRODUCTO (FT + PROSPECTO) · MEDICAMENTOS CENTRALIZADOS</div>
+      <div class="gcard-b" id="emaPiCuerpo"></div>
     </div>
   </section>
 
@@ -862,9 +872,10 @@ function mostrarTab(id){
   document.querySelectorAll('.tabpane').forEach(p => { p.hidden = p.id !== id; });
   document.querySelectorAll('.tabs .tab').forEach(t => t.classList.toggle('sel', t.dataset.tab === id));
   // Fichas técnicas y EMA ePI usan todo el ancho de la pantalla (tablas anchas).
-  document.querySelector('.wrap').classList.toggle('ancho', id === 'tabSegmentados' || id === 'tabEmaEpi');
+  document.querySelector('.wrap').classList.toggle('ancho', id === 'tabSegmentados' || id === 'tabEmaEpi' || id === 'tabEmaPi');
   if (id === 'tabSegmentados') cargarSegmentados();   // siempre datos frescos (versiones nuevas, eliminados)
   if (id === 'tabEmaEpi') EmaEpi.cargar();
+  if (id === 'tabEmaPi') EmaPi.cargar();
 }
 function initTabs(){
   document.querySelectorAll('.tabs .tab').forEach(t => t.onclick = () => mostrarTab(t.dataset.tab));

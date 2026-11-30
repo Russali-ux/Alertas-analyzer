@@ -486,8 +486,8 @@
       <div class="sg-info">
         Señales PRAC con <b>acción para el titular</b> (lista HALMED), desde 2025. Clasifica el <b>tipo de riesgo</b> para calcular la fecha límite
         según GVP IX Rev 2 (IX.C.4.1): <b>3 meses</b> riesgo importante · <b>6 meses</b> otros riesgos, contados desde la reunión del PRAC
-        (referencia; ajústalo con “Plazo manual” si la recomendación indica otro plazo). En <b>FT UE</b> aparecen como 💡 las fichas técnicas de CIMA
-        modificadas después de la reunión cuyo nombre contiene el principio activo: confirma la que corresponda. Los cambios se guardan al momento.
+        (referencia; ajústalo con “Plazo manual” si la recomendación indica otro plazo). En <b>FT UE</b> aparecen como 💡 las fichas técnicas de la EMA (centralizados)
+        y de CIMA (España) modificadas después de la reunión que contienen el principio activo: confirma la que corresponda. Los cambios se guardan al momento.
       </div>
       <section class="nt-filtros" aria-label="Filtros de seguimiento">
         <label class="wide">Buscar (INN, señal, notas)
@@ -1386,7 +1386,8 @@ const Seguimiento = (() => {
     // Sugerencias de FT modificadas en CIMA después de la reunión del PRAC (no bloquea si falla)
     sugs = {};
     const rs = await sb.from('v_senal_ft_sugerencias').select('*').order('fecha_cambio', { ascending: true }).limit(5000);
-    if (!rs.error) (rs.data || []).forEach(x => (sugs[x.senal_id] = sugs[x.senal_id] || []).push(x));
+    if (!rs.error) (rs.data || []).sort((a, b) => (a.fuente === 'EMA' ? 0 : 1) - (b.fuente === 'EMA' ? 0 : 1) || a.fecha_cambio.localeCompare(b.fecha_cambio))
+      .forEach(x => (sugs[x.senal_id] = sugs[x.senal_id] || []).push(x));
     if (!filas.length) body.innerHTML = `<tr><td colspan="9" class="state-note">🔒 Sin acceso o sin registros. Se requiere rol admin o acceso a CIMA / EMA ePI.</td></tr>`;
     if (!cargado) {
       const p = document.getElementById('sgPeru');
@@ -1443,9 +1444,11 @@ const Seguimiento = (() => {
     if (!l || !l.length || f.estado_ft_eu !== 'pendiente') return '';
     const items = l.slice(0, 15).map((x, i) => `<li>
         <a href="${e(x.ficha_tecnica_url || '#')}" target="_blank" rel="noopener">${e(x.nombre_medicamento)}</a>
-        <span class="sub">${e(x.laboratorio_titular || '')} · FT ${fmtFecha(x.fecha_cambio)}</span>
+        <span class="sub"><b>${e(x.fuente || 'CIMA')}</b> · ${e(x.laboratorio_titular || '')} · FT ${fmtFecha(x.fecha_cambio)}${x.fuente === 'EMA' ? ' · ' + e(x.nregistro) : ''}</span>
         <button type="button" class="nt-btn sg-ok" data-sid="${f.id}" data-i="${i}">✔ Confirmar</button></li>`).join('');
-    return `<details class="sg-sug"><summary>💡 ${l.length} FT en CIMA modificada${l.length > 1 ? 's' : ''} desde la reunión</summary>
+    const nEma = l.filter(x => x.fuente === 'EMA').length, nCima = l.length - nEma;
+    const resumen = [nEma ? `${nEma} EMA` : '', nCima ? `${nCima} CIMA` : ''].filter(Boolean).join(' + ');
+    return `<details class="sg-sug"><summary>💡 ${l.length} FT modificada${l.length > 1 ? 's' : ''} desde la reunión (${resumen})</summary>
       <ul>${items}</ul>${l.length > 15 ? `<span class="sub">… y ${l.length - 15} más</span>` : ''}
       <span class="sub">Sugerencia por nombre del principio activo: verifica que el cambio corresponde a la señal.</span></details>`;
   }
@@ -1456,7 +1459,7 @@ const Seguimiento = (() => {
     const tr = b.closest('tr'); tr.classList.add('saving');
     const { error } = await cli().from('senal_seguimiento').update({
       estado_ft_eu: 'actualizada', fecha_ft_eu: x.fecha_cambio,
-      evidencia_ft_eu: x.ficha_tecnica_url || `https://cima.aemps.es/cima/publico/detalle.html?nregistro=${x.nregistro}`,
+      evidencia_ft_eu: x.ficha_tecnica_url || (x.fuente === 'EMA' ? null : `https://cima.aemps.es/cima/publico/detalle.html?nregistro=${x.nregistro}`),
     }).eq('id', b.dataset.sid);
     const msg = document.getElementById('sgMsg');
     if (error) { tr.classList.remove('saving'); msg.textContent = '⚠ No se pudo guardar: ' + error.message; return; }
