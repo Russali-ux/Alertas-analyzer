@@ -33,11 +33,20 @@ Cuarta fuente (independiente de los PDF):
      opinión CHMP/CVMP, decisión de la Comisión). dedupe_key = md5(referral_url).
      Conserva "primera_deteccion" y registra el último cambio de estado.
 
+Quinta fuente (PDF mensual, independiente de las demás):
+  5. Medicamentos bajo seguimiento adicional (▼) — "List of medicinal products
+     under additional monitoring" (EMA/245297/2013, una revisión al mes).
+     El PDF se parsea con monitoreo_adicional_pdf.py (columnas por posición,
+     fuente roja = añadido este mes, tachado = retirado). dedupe_key =
+     md5(nombre del producto). Conserva "primera_deteccion" y marca con
+     "fecha_salida" los productos que desaparecen de la lista.
+
 Salidas (consumidas luego por ema_prac_sync_supabase.py):
   ema_prac/data/ema_prac_minutas.json          (agendas + minutas)
   ema_prac/data/ema_prac_recomendaciones.json  (PRAC recommendations on signals)
   ema_prac/data/ema_noticias.json              (News JSON data file de EMA)
   ema_prac/data/ema_arbitrajes.json            (Referrals JSON data file de EMA)
+  ema_prac/data/ema_monitoreo_adicional.json   (lista ▼ de seguimiento adicional)
 
 NOTA sobre el HTML de EMA: las clases CSS "reference-number", "first-published"
 y "last-updated" vienen concatenadas sin espacio con "fw-normal" (bug de su
@@ -51,6 +60,7 @@ Uso local:
   python3 ema_prac/scraper_ema_prac.py --fuente prac       # solo agendas/minutas/recomendaciones
   python3 ema_prac/scraper_ema_prac.py --fuente noticias   # solo News JSON (workflow cada 5 días)
   python3 ema_prac/scraper_ema_prac.py --fuente arbitrajes # solo Referrals JSON (workflow diario)
+  python3 ema_prac/scraper_ema_prac.py --fuente monitoreo  # solo lista ▼ (workflow mensual)
 """
 
 from __future__ import annotations
@@ -81,6 +91,11 @@ SIGNALS_PAGE = (
 JSON_DATA_PAGE = f"{BASE_URL}/en/about-us/about-website/download-website-data-json-data-format"
 NEWS_JSON_FALLBACK = f"{BASE_URL}/en/documents/report/news-json-report_en.json"
 REFERRALS_JSON_FALLBACK = f"{BASE_URL}/en/documents/report/referrals-output-json-report_en.json"
+# Medicamentos bajo seguimiento adicional (▼): URL estable, EMA reemplaza el PDF en cada revisión
+MONITOREO_ADICIONAL_PDF = (
+    f"{BASE_URL}/en/documents/additional-monitoring/"
+    "list-medicinal-products-under-additional-monitoring_en.pdf"
+)
 
 ROOT = Path(__file__).resolve().parent
 PDF_DIR = ROOT / "pdfs"
@@ -673,6 +688,79 @@ def raspar_arbitrajes() -> list[dict]:
 
 
 # ─────────────────────────────────────────────────────────────────
+# Medicamentos bajo seguimiento adicional (▼)
+# ─────────────────────────────────────────────────────────────────
+def raspar_monitoreo_adicional() -> list[dict]:
+    from monitoreo_adicional_pdf import parsear_pdf  # mismo directorio (ema_prac/)
+
+    print(f"  Descargando {MONITOREO_ADICIONAL_PDF}")
+    r = session.get(MONITOREO_ADICIONAL_PDF, timeout=120, headers={"Accept": "application/pdf"})
+    r.raise_for_status()
+    if not r.content.startswith(b"%PDF"):
+        raise ValueError("La URL de la lista de seguimiento adicional no devolvió un PDF")
+    ruta_pdf = PDF_DIR / "list-medicinal-products-under-additional-monitoring_en.pdf"
+    ruta_pdf.write_bytes(r.content)
+    datos = parsear_pdf(ruta_pdf)
+    meta, productos = datos["meta"], datos["productos"]
+    print(f"  Revisión {meta['revision']} del {meta['fecha_revision']}: {len(productos)} productos")
+    if len(productos) < 200:   # la lista ronda los 430; menos indica que cambió el maquetado
+        raise ValueError(f"Solo se extrajeron {len(productos)} productos: revisar el parser del PDF")
+
+    ruta = DATA_DIR / "ema_monitoreo_adicional.json"
+    previos: dict[str, dict] = {}
+    if ruta.exists():
+        try:
+            previos = {a["dedupe_key"]: a for a in json.loads(ruta.read_text(encoding="utf-8"))}
+        except (ValueError, KeyError):
+            previos = {}
+    hoy = datetime.now(timezone.utc).date().isoformat()
+
+    registros: list[dict] = []
+    vistos: set[str] = set()
+    for p in productos:
+        key = md5(p["producto"].lower())
+        if key in vistos:
+            continue
+        vistos.add(key)
+        prev = previos.get(key, {})
+        if p["retirado_en_revision"]:
+            estado = "Retirado"
+        elif p["nuevo_en_revision"]:
+            estado = "Nuevo"
+        else:
+            estado = "Vigente"
+        registros.append({
+            **{k: v for k, v in p.items() if k != "pagina"},
+            "estado": estado,
+            "en_lista": estado != "Retirado",
+            "revision": meta["revision"],
+            "fecha_revision": meta["fecha_revision"],
+            "primera_deteccion": prev.get("primera_deteccion") or hoy,
+            # si un producto retirado vuelve a la lista se limpia la salida
+            "fecha_salida": (prev.get("fecha_salida") or hoy) if estado == "Retirado" else None,
+            "dedupe_key": key,
+        })
+
+    # Productos que ya no aparecen en el PDF (salieron tras su mes tachados): se conservan como histórico
+    for key, prev in previos.items():
+        if key in vistos:
+            continue
+        registros.append({**prev, "estado": "Retirado", "en_lista": False,
+                          "nuevo_en_revision": False, "cambio_en_revision": False,
+                          "fecha_salida": prev.get("fecha_salida") or hoy})
+
+    registros.sort(key=lambda x: x["producto"].lower())
+    nuevos = [x for x in registros if x["estado"] == "Nuevo"]
+    retirados = [x for x in registros if x["estado"] == "Retirado" and x.get("fecha_salida") == hoy]
+    print(f"  {len(nuevos)} añadido(s) en esta revisión, {len(retirados)} retirado(s) detectado(s) hoy")
+    for x in nuevos[:30]:
+        print(f"    + {x['producto']}  ({x['principio_activo']})  — {x['motivo']}")
+    for x in retirados[:30]:
+        print(f"    - {x['producto']}  ({x['principio_activo']})")
+    return registros
+
+
+# ─────────────────────────────────────────────────────────────────
 def ejecutar_prac() -> None:
     REFERENCIAS_PREVIAS.update(cargar_referencias_previas())
     print("→ Raspando agendas y minutas del PRAC ...")
@@ -717,9 +805,18 @@ def ejecutar_arbitrajes() -> None:
     print(f"✓ Arbitrajes EMA — {len(registros)} registros guardados en data/ema_arbitrajes.json")
 
 
+def ejecutar_monitoreo() -> None:
+    print("→ Descargando lista de medicamentos bajo seguimiento adicional (▼) ...")
+    registros = raspar_monitoreo_adicional()
+    (DATA_DIR / "ema_monitoreo_adicional.json").write_text(
+        json.dumps(registros, ensure_ascii=False, indent=1), encoding="utf-8"
+    )
+    print(f"✓ Seguimiento adicional — {len(registros)} registros guardados en data/ema_monitoreo_adicional.json")
+
+
 def main() -> None:
     ap = argparse.ArgumentParser(description="Scraper EMA: PRAC + Noticias + Arbitrajes")
-    ap.add_argument("--fuente", choices=("todo", "prac", "noticias", "arbitrajes"), default="todo",
+    ap.add_argument("--fuente", choices=("todo", "prac", "noticias", "arbitrajes", "monitoreo"), default="todo",
                     help="qué fuente raspar (por defecto: todo)")
     fuente = ap.parse_args().fuente
     if fuente in ("todo", "prac"):
@@ -728,6 +825,8 @@ def main() -> None:
         ejecutar_noticias()
     if fuente in ("todo", "arbitrajes"):
         ejecutar_arbitrajes()
+    if fuente in ("todo", "monitoreo"):
+        ejecutar_monitoreo()
 
 
 if __name__ == "__main__":
