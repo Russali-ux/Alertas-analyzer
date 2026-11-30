@@ -36,9 +36,9 @@ def fecha_iso(s: str) -> str | None:
 
 def url_y_tipo(html: str | None, pdf: str | None) -> tuple[str | None, str | None]:
     if html:
-        return html, "html"
+        return html, "HTML"
     if pdf:
-        return pdf, "pdf"
+        return pdf, "PDF"
     return None, None
 
 
@@ -57,8 +57,11 @@ def preparar(registros: list[dict]) -> list[dict]:
             "nombre_medicamento": nombre,
             "laboratorio_titular": (r.get("lab") or "").strip() or None,
             "fecha_cambio": fecha,
-            "tipo_cambio": TIPO.get(r.get("cat"), r.get("cat")),
-            "otros_cambios": (r.get("otros") or "").strip() or None,
+            # CHECK de la tabla: NUEVO | BAJA | MODIFICADO
+            "tipo_cambio": (r.get("tipo") or "MODIFICADO").upper(),
+            # qué documento cambió (FT / prospecto / ambos) + lo que CIMA anote en "otros"
+            "otros_cambios": " · ".join(x for x in (TIPO.get(r.get("cat"), r.get("cat")),
+                                                     (r.get("otros") or "").strip()) if x) or None,
             "tiene_ficha_tecnica": bool(r.get("has_ft")),
             "ficha_tecnica_url": ft_url,
             "ficha_tecnica_tipo": ft_tipo,
