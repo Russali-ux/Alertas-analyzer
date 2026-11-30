@@ -67,41 +67,35 @@ begin
   end loop;
 end $$;
 
--- 4) Vista de sugerencias (una fila por señal + cambio de FT en CIMA)
-create or replace view public.v_senal_ft_sugerencias
-with (security_invoker = true) as
-with seg as (
+-- 4) Vista de sugerencias (una fila por señal + cambio de FT en CIMA).
+--    CTE materializados: las raíces se calculan una vez por señal (antes se
+--    recalculaban por fila de CIMA y la consulta excedía el timeout).
+create or replace view public.v_senal_ft_sugerencias with (security_invoker = true) as
+with seg as materialized (
   select s.id as senal_id, h.inn, h.reunion_inicio as desde
-  from public.senal_seguimiento s
-  join public.ema_prac_halmed_senales h on h.dedupe_key = s.halmed_dedupe_key
-  where s.estado_ft_eu = 'pendiente'
-),
-grp as (
-  select seg.senal_id, g.componente, g.parte, g.raices
-  from seg
-  left join public.inn_equivalencia e on lower(e.inn_en) = lower(seg.inn)
+  from public.senal_seguimiento s join public.ema_prac_halmed_senales h on h.dedupe_key = s.halmed_dedupe_key
+  where s.estado_ft_eu = 'pendiente'),
+grp as materialized (
+  select seg.senal_id, seg.desde, g.componente, g.parte, unnest(g.raices) as raiz
+  from seg left join public.inn_equivalencia e on lower(e.inn_en) = lower(seg.inn)
   cross join lateral (
-    select 1 as componente, 1 as parte, array(select public.fn_inn_raiz(t) from unnest(e.terminos_es) t) as raices
-    where e.inn_en is not null
+    select 1 as componente, 1 as parte, array(select public.fn_inn_raiz(t) from unnest(e.terminos_es) t) as raices where e.inn_en is not null
     union all
-    select * from public.fn_inn_grupos(seg.inn) where e.inn_en is null
-  ) g
-),
-cand as (
-  select seg.senal_id, c.*,
-         lower(extensions.unaccent(c.nombre_medicamento)) as nombre_norm
-  from seg
-  join public.cima_cambios c
-    on c.fecha_cambio >= seg.desde and c.tiene_ficha_tecnica
-)
-select c.senal_id, c.nregistro, c.nombre_medicamento, c.laboratorio_titular,
-       c.fecha_cambio, c.otros_cambios, c.ficha_tecnica_url
-from cand c
-where exists (
-  select 1 from grp g
-  where g.senal_id = c.senal_id
-  group by g.componente
-  having bool_and(exists (select 1 from unnest(g.raices) r where c.nombre_norm ~ ('\m' || r)))
-);
+    select * from public.fn_inn_grupos(seg.inn) where e.inn_en is null) g),
+partes as materialized (
+  select senal_id, componente, count(distinct parte) as n from grp group by 1, 2),
+cima as materialized (
+  select c.id, c.fecha_cambio, lower(extensions.unaccent(c.nombre_medicamento)) as nombre_norm
+  from public.cima_cambios c
+  where c.tiene_ficha_tecnica and c.fecha_cambio >= (select min(desde) from seg)),
+hits as (
+  select g.senal_id, g.componente, c.id as cid, count(distinct g.parte) as n
+  from grp g join cima c on c.fecha_cambio >= g.desde and c.nombre_norm ~ ('\m' || g.raiz)
+  group by 1, 2, 3),
+ok as (
+  select distinct h.senal_id, h.cid
+  from hits h join partes p on p.senal_id = h.senal_id and p.componente = h.componente and p.n = h.n)
+select ok.senal_id, c.nregistro, c.nombre_medicamento, c.laboratorio_titular, c.fecha_cambio, c.otros_cambios, c.ficha_tecnica_url
+from ok join public.cima_cambios c on c.id = ok.cid;
 
 grant select on public.v_senal_ft_sugerencias to authenticated;
