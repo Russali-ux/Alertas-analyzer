@@ -110,6 +110,11 @@
   #tablaSeg textarea { font-size:12px; width:170px; min-height:44px; border:1px solid var(--border); border-radius:5px; font-family:inherit; }
   #tablaSeg td .sub { display:block; font-size:11px; color:var(--muted); margin-top:3px; }
   #tablaSeg tr.saving { opacity:.55; }
+  .sg-sug { margin-top:6px; font-size:12px; }
+  .sg-sug summary { cursor:pointer; color:var(--teal); font-weight:bold; }
+  .sg-sug ul { margin:6px 0; padding-left:16px; max-height:220px; overflow-y:auto; min-width:230px; }
+  .sg-sug li { margin-bottom:6px; }
+  .sg-sug .nt-btn { padding:2px 8px; font-size:11px; margin-top:2px; }
   .sg-info { background:#EEF2FA; border-left:4px solid var(--navy); padding:10px 14px; border-radius:6px; font-size:12.5px; margin-bottom:14px; line-height:1.5; }
   .state-note { font-size: 13px; color: var(--muted); padding: 40px; text-align: center; }
   footer { text-align: center; font-size: 11px; color: var(--muted); padding: 20px; }
@@ -481,7 +486,8 @@
       <div class="sg-info">
         Señales PRAC con <b>acción para el titular</b> (lista HALMED), desde 2025. Clasifica el <b>tipo de riesgo</b> para calcular la fecha límite
         según GVP IX Rev 2 (IX.C.4.1): <b>3 meses</b> riesgo importante · <b>6 meses</b> otros riesgos, contados desde la reunión del PRAC
-        (referencia; ajústalo con “Plazo manual” si la recomendación indica otro plazo). Los cambios se guardan al momento.
+        (referencia; ajústalo con “Plazo manual” si la recomendación indica otro plazo). En <b>FT UE</b> aparecen como 💡 las fichas técnicas de CIMA
+        modificadas después de la reunión cuyo nombre contiene el principio activo: confirma la que corresponda. Los cambios se guardan al momento.
       </div>
       <section class="nt-filtros" aria-label="Filtros de seguimiento">
         <label class="wide">Buscar (INN, señal, notas)
@@ -1357,7 +1363,7 @@ const Seguimiento = (() => {
     estado_peru: [['por_evaluar', 'Por evaluar'], ['no_comercializado', 'No comercializado'], ['pendiente', 'Pendiente'], ['presentada', 'Presentada'], ['aprobada', 'Aprobada'], ['no_aplica', 'No aplica']],
   };
   const SEM = { clasificar: 'Por clasificar', en_plazo: 'En plazo', por_vencer: 'Por vencer', vencida: 'Vencida', cerrada: 'Cerrada' };
-  let filas = [], cargado = false;
+  let filas = [], cargado = false, sugs = {};  // sugs: senal_id -> [cambios de FT en CIMA]
 
   const sel = (campo, val, id) => `<select data-id="${id}" data-c="${campo}">` +
     OPC[campo].map(([v, t]) => `<option value="${v}"${v === val ? ' selected' : ''}>${t}</option>`).join('') + '</select>';
@@ -1377,6 +1383,10 @@ const Seguimiento = (() => {
     const { data, error } = await sb.from('v_senal_seguimiento').select('*').order('fecha_recomendacion', { ascending: false });
     if (error) { body.innerHTML = `<tr><td colspan="9" class="state-note">Error: ${e(error.message)}</td></tr>`; return; }
     filas = data || [];
+    // Sugerencias de FT modificadas en CIMA después de la reunión del PRAC (no bloquea si falla)
+    sugs = {};
+    const rs = await sb.from('v_senal_ft_sugerencias').select('*').order('fecha_cambio', { ascending: true }).limit(5000);
+    if (!rs.error) (rs.data || []).forEach(x => (sugs[x.senal_id] = sugs[x.senal_id] || []).push(x));
     if (!filas.length) body.innerHTML = `<tr><td colspan="9" class="state-note">🔒 Sin acceso o sin registros. Se requiere rol admin o acceso a CIMA / EMA ePI.</td></tr>`;
     if (!cargado) {
       const p = document.getElementById('sgPeru');
@@ -1384,6 +1394,7 @@ const Seguimiento = (() => {
       ['sgQ', 'sgSem', 'sgPeru'].forEach(i => document.getElementById(i).addEventListener('input', render));
       document.getElementById('sgCsv').addEventListener('click', csv);
       body.addEventListener('change', guardar);
+      body.addEventListener('click', confirmarSugerencia);
     }
     cargado = true;
     kpis(); if (filas.length) render();
@@ -1417,10 +1428,40 @@ const Seguimiento = (() => {
       <td>${f.fecha_limite_ue ? fmtFecha(f.fecha_limite_ue) : '—'}<span class="sub">${f.plazo_meses != null ? f.plazo_meses + ' meses' : 'sin plazo'}</span>
           <span class="sub">Manual: <input type="number" min="0" max="24" data-id="${f.id}" data-c="plazo_meses_manual" value="${f.plazo_meses_manual ?? ''}"></span></td>
       <td>${sel('estado_ft_eu', f.estado_ft_eu, f.id)}<span class="sub">${fecha('fecha_ft_eu', f.fecha_ft_eu, f.id)}</span>
-          <span class="sub"><input type="url" placeholder="URL evidencia" data-id="${f.id}" data-c="evidencia_ft_eu" value="${e(f.evidencia_ft_eu || '')}"></span></td>
+          <span class="sub"><input type="url" placeholder="URL evidencia" data-id="${f.id}" data-c="evidencia_ft_eu" value="${e(f.evidencia_ft_eu || '')}"></span>
+          ${f.evidencia_ft_eu && /^https?:/.test(f.evidencia_ft_eu) ? `<span class="sub"><a href="${e(f.evidencia_ft_eu)}" target="_blank" rel="noopener">ver FT</a></span>` : ''}
+          ${sugHtml(f)}</td>
       <td>${sel('estado_peru', f.estado_peru, f.id)}<span class="sub">${fecha('fecha_peru', f.fecha_peru, f.id)}</span></td>
       <td><textarea data-id="${f.id}" data-c="notas">${e(f.notas || '')}</textarea></td>
     </tr>`).join('') || `<tr><td colspan="9" class="state-note">Sin resultados con estos filtros.</td></tr>`;
+  }
+
+  // Lista desplegable de FT de CIMA modificadas tras la reunión (primero la más antigua:
+  // suele ser la que implementó la recomendación). Confirmar = marcar FT UE actualizada.
+  function sugHtml(f) {
+    const l = sugs[f.id];
+    if (!l || !l.length || f.estado_ft_eu !== 'pendiente') return '';
+    const items = l.slice(0, 15).map((x, i) => `<li>
+        <a href="${e(x.ficha_tecnica_url || '#')}" target="_blank" rel="noopener">${e(x.nombre_medicamento)}</a>
+        <span class="sub">${e(x.laboratorio_titular || '')} · FT ${fmtFecha(x.fecha_cambio)}</span>
+        <button type="button" class="nt-btn sg-ok" data-sid="${f.id}" data-i="${i}">✔ Confirmar</button></li>`).join('');
+    return `<details class="sg-sug"><summary>💡 ${l.length} FT en CIMA modificada${l.length > 1 ? 's' : ''} desde la reunión</summary>
+      <ul>${items}</ul>${l.length > 15 ? `<span class="sub">… y ${l.length - 15} más</span>` : ''}
+      <span class="sub">Sugerencia por nombre del principio activo: verifica que el cambio corresponde a la señal.</span></details>`;
+  }
+
+  async function confirmarSugerencia(ev) {
+    const b = ev.target.closest('.sg-ok'); if (!b) return;
+    const x = (sugs[b.dataset.sid] || [])[+b.dataset.i]; if (!x) return;
+    const tr = b.closest('tr'); tr.classList.add('saving');
+    const { error } = await cli().from('senal_seguimiento').update({
+      estado_ft_eu: 'actualizada', fecha_ft_eu: x.fecha_cambio,
+      evidencia_ft_eu: x.ficha_tecnica_url || `https://cima.aemps.es/cima/publico/detalle.html?nregistro=${x.nregistro}`,
+    }).eq('id', b.dataset.sid);
+    const msg = document.getElementById('sgMsg');
+    if (error) { tr.classList.remove('saving'); msg.textContent = '⚠ No se pudo guardar: ' + error.message; return; }
+    msg.textContent = `✓ FT UE confirmada: ${x.nombre_medicamento} (${fmtFecha(x.fecha_cambio)})`;
+    await cargar(true);
   }
 
   async function guardar(ev) {
