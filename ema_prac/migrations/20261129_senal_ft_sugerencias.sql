@@ -99,3 +99,52 @@ select ok.senal_id, c.nregistro, c.nombre_medicamento, c.laboratorio_titular, c.
 from ok join public.cima_cambios c on c.id = ok.cid;
 
 grant select on public.v_senal_ft_sugerencias to authenticated;
+
+-- 5) (29/11/2026) La vista suma la fuente EMA (public.ema_pi_cambios, repo EMA-APi):
+--    columna nueva `fuente` = 'CIMA' | 'EMA'; para EMA, nregistro = Nº EMEA/H/C.
+drop view if exists public.v_senal_ft_sugerencias;
+create view public.v_senal_ft_sugerencias with (security_invoker = true) as
+with seg as materialized (
+  select s.id as senal_id, h.inn, h.reunion_inicio as desde
+  from public.senal_seguimiento s join public.ema_prac_halmed_senales h on h.dedupe_key = s.halmed_dedupe_key
+  where s.estado_ft_eu = 'pendiente'),
+grp as materialized (
+  select seg.senal_id, seg.desde, g.componente, g.parte, unnest(g.raices) as raiz
+  from seg left join public.inn_equivalencia e on lower(e.inn_en) = lower(seg.inn)
+  cross join lateral (
+    select 1 as componente, 1 as parte, array(select public.fn_inn_raiz(t) from unnest(e.terminos_es) t) as raices where e.inn_en is not null
+    union all
+    select * from public.fn_inn_grupos(seg.inn) where e.inn_en is null) g),
+partes as materialized (
+  select senal_id, componente, count(distinct parte) as n from grp group by 1, 2),
+-- Candidatos de las dos fuentes: CIMA (AEMPS, nombre en español) y EMA (medicamentos
+-- centralizados; se compara contra INN + principio activo + nombre, normalizados con
+-- las mismas reglas ph->f, th->t, y->i, ll->l para que la raíz coincida).
+cand as materialized (
+  select 'CIMA'::text as fuente, c.id::text as cid, c.fecha_cambio, c.nregistro as codigo,
+         c.nombre_medicamento, c.laboratorio_titular as titular, c.otros_cambios as detalle,
+         c.ficha_tecnica_url as url,
+         lower(extensions.unaccent(c.nombre_medicamento)) as texto
+  from public.cima_cambios c
+  where c.tiene_ficha_tecnica and c.fecha_cambio >= (select min(desde) from seg)
+  union all
+  select 'EMA', e.id::text, e.fecha_cambio, e.ema_product_number,
+         e.nombre_medicamento, e.titular,
+         concat_ws(' · ', e.inn, e.procedimiento),
+         coalesce(e.url_pi_es, e.url_pi_en),
+         replace(replace(replace(replace(lower(extensions.unaccent(
+           concat_ws(' ', e.inn, e.principio_activo, e.nombre_medicamento))),
+           'ph','f'),'th','t'),'y','i'),'ll','l')
+  from public.ema_pi_cambios e
+  where e.fecha_cambio >= (select min(desde) from seg)),
+hits as (
+  select g.senal_id, g.componente, c.fuente, c.cid, count(distinct g.parte) as n
+  from grp g join cand c on c.fecha_cambio >= g.desde and c.texto ~ ('\m' || g.raiz)
+  group by 1, 2, 3, 4),
+ok as (
+  select distinct h.senal_id, h.fuente, h.cid
+  from hits h join partes p on p.senal_id = h.senal_id and p.componente = h.componente and p.n = h.n)
+select ok.senal_id, c.fuente, c.codigo as nregistro, c.nombre_medicamento, c.titular as laboratorio_titular,
+       c.fecha_cambio, c.detalle as otros_cambios, c.url as ficha_tecnica_url
+from ok join cand c on c.fuente = ok.fuente and c.cid = ok.cid;
+grant select on public.v_senal_ft_sugerencias to authenticated;
