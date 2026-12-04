@@ -1,7 +1,7 @@
 # ConkoSafe IA — Cambios en Ficha Técnica y Prospecto (CIMA / AEMPS)
 
-**Generado:** 03/12/2026 16:06 UTC  
-**Periodo:** 23/06/2026 → 03/12/2026 (últimos 163 días)  
+**Generado:** 04/12/2026 21:39 UTC  
+**Periodo:** 23/06/2026 → 04/12/2026 (últimos 164 días)  
 **Fuente:** [CIMA — AEMPS (registroCambios)](https://cima.aemps.es/cima/rest/registroCambios)
 
 ## Resumen
@@ -10,8 +10,8 @@
 |---|---:|
 | Solo Ficha Técnica | 2090 |
 | Solo Prospecto | 3292 |
-| FT + Prospecto (ambos) | 9568 |
-| **TOTAL con FT o Prospecto** | **14950** |
+| FT + Prospecto (ambos) | 9573 |
+| **TOTAL con FT o Prospecto** | **14955** |
 
 Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 
@@ -23,7 +23,7 @@ Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 - Teva Pharma S.L.U. — 523 cambio(s)
 - Laboratorio Stada S.L. — 505 cambio(s)
 - Sandoz Farmaceutica S.A. — 485 cambio(s)
-- Kern Pharma S.L. — 407 cambio(s)
+- Kern Pharma S.L. — 408 cambio(s)
 - Aurovitas Spain, S.A.U. — 316 cambio(s)
 - Laboratorios Alter S.A. — 308 cambio(s)
 - Teva B.V. — 299 cambio(s)
@@ -32,6 +32,11 @@ Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 
 | Nº Registro | Medicamento | Laboratorio | Fecha | Tipo | Cambio | Enlaces |
 |---|---|---|---|---|---|---|
+| 91815 | IZYDOL 400 MG CAPSULAS BLANDAS | Mabo Farma S.A. | 04/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/91815/FT_91815.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/91815/FT_91815.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/91815/P_91815.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91815/P_91815.html) |
+| 91817 | DOLIFEN IBUPROFENO RAPID 400 MG CÁPSULAS BLANDAS EFG | Faes Farma S.A. | 04/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/91817/FT_91817.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/91817/FT_91817.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/91817/P_91817.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91817/P_91817.html) |
+| 91816 | CITICOLINA P-CARE 1 000 MG SOLUCION ORAL EFG | Pharmacare S.R.L. | 04/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/91816/FT_91816.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/91816/FT_91816.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/91816/P_91816.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91816/P_91816.html) |
+| 91814 | EMTRICITABINA/RILPIVIRINA/TENOFOVIR ALAFENAMIDA ACCORD 200 MG/25 MG/25 MG COMPRIMIDOS RECUBIERTOS CON PELÍCULA EFG | Accord Healthcare S.L.U. | 04/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/91814/FT_91814.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/91814/FT_91814.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/91814/P_91814.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91814/P_91814.html) |
+| 68874 | ACIDO ALENDRONICO SEMANAL KERN PHARMA 70 mg COMPRIMIDOS EFG | Kern Pharma S.L. | 04/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/68874/FT_68874.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/68874/FT_68874.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/68874/P_68874.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/68874/P_68874.html) |
 | 68874 | ACIDO ALENDRONICO SEMANAL KERN PHARMA 70 mg COMPRIMIDOS EFG | Kern Pharma S.L. | 03/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/68874/FT_68874.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/68874/FT_68874.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/68874/P_68874.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/68874/P_68874.html) |
 | 85977 | TRAMADOL NORMON 100 MG CAPSULAS DURAS | Laboratorios Normon S.A. | 03/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/85977/FT_85977.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/85977/FT_85977.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/85977/P_85977.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/85977/P_85977.html) |
 | 83407 | TODACITAN 1,5 MG COMPRIMIDOS EFG | Aflofarm Farmacja Polska Sp. Z O.O. | 03/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/83407/P_83407.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/83407/P_83407.html) |
