@@ -20,12 +20,9 @@
   const hoyMenos = n => { const d = new Date(); d.setDate(d.getDate() - n); return d.toISOString().slice(0, 10); };
 
   async function leerTodo() {
-    const cols = 'ema_product_number,nombre_medicamento,inn,principio_activo,titular,atc,estado_medicamento,' +
-                 'generico,biosimilar,seguimiento_adicional,fecha_cambio,pi_actualizado_en,procedimiento,revision,' +
-                 'fecha_decision_ce,url_pi_en,url_pi_es,url_pi_cambios,url_medicamento';
     const out = [];
     for (let desde = 0; ; desde += 1000) {               // PostgREST corta en 1000 filas por respuesta
-      const { data, error } = await sb.from('ema_pi_cambios').select(cols)
+      const { data, error } = await sb.from('ema_pi_cambios').select('*')   // '*': tolera que falte pi_cambios_actualizado_en
         .order('pi_actualizado_en', { ascending: false }).range(desde, desde + 999);
       if (error) throw new Error(error.message);
       out.push(...data);
@@ -33,12 +30,65 @@
     }
   }
 
+  /**
+   * Algunos EPAR (p. ej. Abilify) no enlazan el PDF de PI sino un Excel genérico con
+   * las webs de los Estados miembros, que la EMA regenera a menudo: cada regeneración
+   * parecía un cambio. Para esos casos queda una sola fila por procedimiento + revisión,
+   * fechada en la decisión de la CE. Los PDF no se tocan: la EMA puede republicar una
+   * PI con la misma revisión (p. ej. Ebvallo) y eso sí es un cambio.
+   */
+  function depurar(filas) {
+    const esPdf = x => /\.pdf([?#]|$)/i.test(x.url_pi_en || '');
+    const vistos = new Set(), out = [];
+    for (const x of [...filas].sort((a, b) => a.pi_actualizado_en < b.pi_actualizado_en ? -1 : 1)) {
+      if (!x.url_pi_en || esPdf(x)) { out.push(x); continue; }
+      const k = [x.ema_product_number, x.procedimiento, x.revision].join('|');
+      if (vistos.has(k)) continue;
+      vistos.add(k);
+      out.push({ ...x, fecha_cambio: x.fecha_decision_ce || x.fecha_cambio });
+    }
+    return out.sort((a, b) => a.fecha_cambio === b.fecha_cambio
+      ? (a.pi_actualizado_en < b.pi_actualizado_en ? 1 : -1) : (a.fecha_cambio < b.fecha_cambio ? 1 : -1));
+  }
+
+  /**
+   * Estado del documento con control de cambios. La EMA mantiene una única URL por
+   * producto y no siempre la renueva con la PI (Tecentriq: control de cambios del
+   * 28/04/2026, PI del 08/12/2026). '' = no hay; 'vigente' = publicado con esta PI;
+   * 'otra' = de otra versión; 'sin_verificar' = aún no se conoce su fecha.
+   */
+  const TOLERANCIA_MS = 2 * 86400000;
+  function marcarControlCambios(filas) {
+    const ultima = {};
+    for (const x of filas) {
+      const n = x.ema_product_number;
+      if (!ultima[n] || x.pi_actualizado_en > ultima[n]) ultima[n] = x.pi_actualizado_en;
+    }
+    for (const x of filas) {
+      x.tc_estado = !x.url_pi_cambios ? ''
+        : x.pi_actualizado_en !== ultima[x.ema_product_number] ? 'otra'
+        : !x.pi_cambios_actualizado_en ? 'sin_verificar'
+        : new Date(x.pi_cambios_actualizado_en) >= new Date(x.pi_actualizado_en) - TOLERANCIA_MS ? 'vigente' : 'otra';
+    }
+    st.tcVerificable = filas.some(x => x.pi_cambios_actualizado_en);
+    return filas;
+  }
+  // Mientras el recolector no envíe la fecha, se mantienen los no verificados (rotulados)
+  const conTc = x => x.tc_estado === 'vigente' || (!st.tcVerificable && x.tc_estado === 'sin_verificar');
+  const enlaceTc = x => {
+    if (!x.tc_estado) return '';
+    const f = x.pi_cambios_actualizado_en ? ' del ' + fd(x.pi_cambios_actualizado_en) : '';
+    const nota = x.tc_estado === 'otra' ? ` <span class="cmono" title="No corresponde a esta versión de la PI">⚠ otra versión${f}</span>`
+      : x.tc_estado === 'sin_verificar' ? ' <span class="cmono" title="Puede ser de una versión anterior: compruebe la fecha en el EPAR">(fecha sin verificar)</span>' : '';
+    return `<a class="glink" href="${escH(x.url_pi_cambios)}" target="_blank" rel="noopener">Control de cambios ↗</a>${nota}<br>`;
+  };
+
   async function cargar(force) {
     const caja = $('emaPiCuerpo');
     if (st.cargado && !force) return;
     caja.innerHTML = cargando('Cargando cambios de Información de Producto de la EMA…');
     try {
-      st.filas = (await leerTodo()).map(x => ({ ...x,
+      st.filas = marcarControlCambios(depurar(await leerTodo())).map(x => ({ ...x,
         buscar: [x.nombre_medicamento, x.inn, x.principio_activo, x.titular, x.ema_product_number, x.atc]
           .join(' ').toLowerCase() }));
       st.cargado = true;
@@ -56,7 +106,7 @@
       (!lim || x.fecha_cambio >= lim) &&
       (!q || x.buscar.includes(q)) &&
       (!f.tipo || (f.tipo === 'generico' ? x.generico : f.tipo === 'biosimilar' ? x.biosimilar : !x.generico && !x.biosimilar)) &&
-      (!f.tc || x.url_pi_cambios) &&
+      (!f.tc || conTc(x)) &&
       (!f.adicional || x.seguimiento_adicional));
   }
 
@@ -106,7 +156,7 @@
     $('epStats').innerHTML = `
       <div class="stat total"><div class="n">${v.length}</div><div class="l">Cambios de PI</div></div>
       <div class="stat ft"><div class="n">${new Set(v.map(x => x.ema_product_number)).size}</div><div class="l">Medicamentos</div></div>
-      <div class="stat prosp"><div class="n">${n(x => x.url_pi_cambios)}</div><div class="l">Con control de cambios</div></div>
+      <div class="stat prosp"><div class="n">${n(conTc)}</div><div class="l">Con control de cambios${st.tcVerificable ? '' : ' (sin verificar)'}</div></div>
       <div class="stat ambos"><div class="n">${n(x => x.seguimiento_adicional)}</div><div class="l">▼ Seguimiento adicional</div></div>`;
     const tipo = x => x.biosimilar ? 'Biosimilar' : x.generico ? 'Genérico' : '';
     $('epBody').innerHTML = v.slice(0, st.mostrar).map(x => `<tr>
@@ -119,7 +169,7 @@
       <td style="white-space:nowrap">
         ${x.url_pi_es ? `<a class="glink" href="${escH(x.url_pi_es)}" target="_blank" rel="noopener">FT/Prospecto ES ↗</a><br>` : ''}
         ${x.url_pi_en ? `<a class="glink" href="${escH(x.url_pi_en)}" target="_blank" rel="noopener">Product information EN ↗</a><br>` : ''}
-        ${x.url_pi_cambios ? `<a class="glink" href="${escH(x.url_pi_cambios)}" target="_blank" rel="noopener">Control de cambios ↗</a><br>` : ''}
+        ${enlaceTc(x)}
         ${x.url_medicamento ? `<a class="glink" href="${escH(x.url_medicamento)}" target="_blank" rel="noopener">EPAR ↗</a>` : ''}</td>
     </tr>`).join('') || `<tr><td colspan="6" class="empty">Sin cambios con estos filtros.</td></tr>`;
     $('epMas').innerHTML = v.length > st.mostrar
@@ -130,7 +180,7 @@
   function csv() {
     const cols = ['fecha_cambio', 'nombre_medicamento', 'ema_product_number', 'inn', 'principio_activo', 'titular', 'atc',
                   'procedimiento', 'revision', 'fecha_decision_ce', 'generico', 'biosimilar', 'seguimiento_adicional',
-                  'url_pi_es', 'url_pi_en', 'url_pi_cambios', 'url_medicamento'];
+                  'url_pi_es', 'url_pi_en', 'url_pi_cambios', 'tc_estado', 'url_medicamento'];
     const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
     const out = [cols.join(','), ...filtradas().map(x => cols.map(k => q(x[k])).join(','))].join('\r\n');
     const a = document.createElement('a');
