@@ -70,7 +70,9 @@
     if (sec === '1' || sec === '3') return 'a';
     if (sec === '2') return 'b';
     if (sec === '4' || sec === '5' || sec === '6') return null;      // encabezados contenedores
-    const m = sec.match(/^([456])\.(\d{1,2})$/);
+    // Las subsecciones (4.2.1 Posología, 4.2.2 Forma de administración, 4.6.1…) van al campo
+    // de su sección padre: CIMA entrega a veces la 4.2 vacía y el contenido en 4.2.x.
+    const m = sec.match(/^([456])\.(\d{1,2})(?:\.\d+)*$/);
     if (m) {
       const cod = `${{ 4: 'c', 5: 'd', 6: 'e' }[m[1]]}.${+m[2]}`;
       return TITULO[cod] ? cod : 'x.otros';
@@ -357,8 +359,14 @@
         const campo = campoDesdeSeccionFT(s.seccion);
         const bloques = bloquesDesdeHTML(s.contenido);
         if (!campo || !bloques.length) continue;
-        const texto = bloques.map(b => b.texto).join('\n');
-        agregar(res, campo, { texto, html: s.contenido }, s.seccion);
+        let texto = bloques.map(b => b.texto).join('\n'), html = s.contenido;
+        // Subsección (4.2.1, 4.2.2…): su título no viene dentro del contenido; se conserva
+        // como subtítulo para que "Posología" y "Forma de administración" queden separados.
+        if (/^\d+\.\d+\.\d+/.test(String(s.seccion)) && s.titulo) {
+          texto = `${s.titulo}\n${texto}`;
+          html = `<p><b><u>${escHTML(s.titulo)}</u></b></p>${html}`;
+        }
+        agregar(res, campo, { texto, html }, s.seccion);
       }
     } else {
       // Prospecto: el nombre (campo a) sale de los metadatos, no del texto.
@@ -440,7 +448,13 @@
         const t = quitarNumeracion(b.texto);
         const num = numeracion(b.texto);
         let hit;
-        for (const [re, campo] of TITULOS_FT) if (re.test(t)) { hit = { campo }; break; }
+        // Subsección numerada (4.2.1, 4.4.2…): manda el número, no el título, para que
+        // "4.2.1 Posología" vaya a c.2 y "4.4.1 Excipientes…" no salte a e.1.
+        if (num && /^[456]\.\d{1,2}\.\d+/.test(num)) {
+          const padre = campoDesdeSeccionFT(num);
+          hit = { campo: padre === actual ? '=' : padre };
+        }
+        if (!hit) for (const [re, campo] of TITULOS_FT) if (re.test(t)) { hit = { campo }; break; }
         // Numeración 4.x/5.x/6.x con título no estándar: se usa el número.
         if (!hit && num && /^[456]\.\d{1,2}$/.test(num)) hit = { campo: campoDesdeSeccionFT(num) };
         if (hit && hit.campo && hit.campo !== '=' && !num) {
