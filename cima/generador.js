@@ -947,5 +947,5 @@
     mostrarDocumento();
   }
 
-  global.Generador = { init, usarProducto, abrirVersion, actualizarVersion, _estado: st };
+  global.Generador = { init, usarProducto, abrirVersion, actualizarVersion, cargarDocx, _estado: st };
 })(window);
