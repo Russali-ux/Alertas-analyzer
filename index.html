@@ -1488,6 +1488,22 @@ const ft69Pad = n => String(n).padStart(2, '0');
 const ft69Slug = s => String(s || '').normalize('NFD').replace(/[̀-ͯ]/g, '')
   .replace(/[^A-Za-z0-9]+/g, '_').replace(/^_+|_+$/g, '').slice(0, 60) || 'SIN_TITULAR';
 const ft69Titular = a => (a.titular_registro_sanitario || '').trim() || FT69_SIN_TITULAR;
+/* Titulares de una fila: las modificatorias pueden traer varios titulares RS separados por "/" */
+const ft69Titulares = a => {
+  if (!a._modif) return [ft69Titular(a)];
+  const ts = String(a.titular_registro_sanitario || '').split(/\s+\/\s+|\s*;\s*/).map(t => t.trim()).filter(Boolean);
+  return ts.length ? [...new Set(ts)] : [FT69_SIN_TITULAR];
+};
+const FT69_COLS_MODIF = 'id,n_modificacion,producto,principio_activo,titular_rs,fecha_publicacion,tipo_modificacion,urgencia,accion_requerida,resumen,url_pagina_digemid,url_pdf_digemid';
+/* Fila de modificatorias_digemid → misma forma que una alerta (para filtros y agrupación por titular) */
+const ft69DesdeModif = m => ({
+  _modif: true, id: m.id, fecha_publicacion: m.fecha_publicacion,
+  titulo: m.n_modificacion || '', producto: m.producto || '', principio_activo: m.principio_activo || '',
+  titular_registro_sanitario: m.titular_rs || '', numero_lote: '',
+  tipo_alerta: m.tipo_modificacion || 'Modificatoria', urgencia: m.urgencia || '',
+  accion_principal: m.accion_requerida || '', resumen_ia: m.resumen || '',
+  url_pagina_digemid: m.url_pagina_digemid || '', url_pdf_digemid: m.url_pdf_digemid || ''
+});
 
 function ft69Msg(tipo, html) {
   ft69$('ft69Msg').innerHTML = html ? `<div class="ft-msg ft-msg-${tipo}">${html}</div>` : '';
@@ -1540,20 +1556,27 @@ async function ft69CambioPeriodo() {
     ft69ActualizarBoton(); return;
   }
   const seq = ++ft69Seq;
-  selT.innerHTML = '<option value="">Cargando alertas del periodo…</option>'; selT.disabled = true;
+  selT.innerHTML = '<option value="">Cargando alertas y modificatorias del periodo…</option>'; selT.disabled = true;
   ft69ActualizarBoton();
   const ultimo = new Date(+anio, +mes, 0).getDate();
-  const { data, error } = await sb.from(TABLE_ALERTAS).select('*')
-    .gte('fecha_publicacion', `${anio}-${mes}-01`)
-    .lte('fecha_publicacion', `${anio}-${mes}-${ft69Pad(ultimo)}`)
-    .order('fecha_publicacion', { ascending: true });
+  const desde = `${anio}-${mes}-01`, hasta = `${anio}-${mes}-${ft69Pad(ultimo)}`;
+  /* El FT-69 reúne en un solo reporte las alertas sanitarias y las modificatorias DIGEMID del mes */
+  const [ra, rm] = await Promise.all([
+    sb.from(TABLE_ALERTAS).select('*').gte('fecha_publicacion', desde).lte('fecha_publicacion', hasta)
+      .order('fecha_publicacion', { ascending: true }),
+    sb.from('modificatorias_digemid').select(FT69_COLS_MODIF).gte('fecha_publicacion', desde).lte('fecha_publicacion', hasta)
+      .order('fecha_publicacion', { ascending: true })
+  ]);
   if (seq !== ft69Seq) return;                       // el usuario ya cambió de periodo
+  const error = ra.error || rm.error;
   if (error) {
     selT.innerHTML = '<option value="">No se pudo cargar</option>';
-    ft69Msg('err', 'No se pudieron consultar las alertas del periodo: ' + ft69Esc(error.message));
+    ft69Msg('err', 'No se pudieron consultar las alertas y modificatorias del periodo: ' + ft69Esc(error.message));
     ft69ActualizarBoton(); return;
   }
-  ft69Alertas = data || []; ft69Periodo = `${anio}-${mes}`;
+  ft69Alertas = [...(ra.data || []), ...(rm.data || []).map(ft69DesdeModif)]
+    .sort((x, y) => String(x.fecha_publicacion || '').localeCompare(String(y.fecha_publicacion || '')));
+  ft69Periodo = `${anio}-${mes}`;
   ft69ListarTitulares();
 }
 
@@ -1563,7 +1586,7 @@ function ft69Base() {
   const urg  = ft69$('urgFilter')?.value || '';
   const tipo = ft69$('tipoFilter')?.value || '';
   return ft69Alertas.filter(a => {
-    const matchQ = !q || ['titulo','producto','titular_registro_sanitario','numero_lote','tipo_alerta','accion_principal']
+    const matchQ = !q || ['titulo','producto','principio_activo','titular_registro_sanitario','numero_lote','tipo_alerta','accion_principal']
       .some(k => (a[k] || '').toLowerCase().includes(q));
     return matchQ && (!urg || a.urgencia === urg) && (!tipo || a.tipo_alerta === tipo);
   });
@@ -1574,18 +1597,19 @@ function ft69ListarTitulares() {
   if (!ft69Periodo) return;
   const base = ft69Base();
   const conteo = new Map();
-  base.forEach(a => conteo.set(ft69Titular(a), (conteo.get(ft69Titular(a)) || 0) + 1));
+  base.forEach(a => ft69Titulares(a).forEach(t => conteo.set(t, (conteo.get(t) || 0) + 1)));
   const titulares = [...conteo.keys()].sort((x, y) => x === FT69_SIN_TITULAR ? 1 : y === FT69_SIN_TITULAR ? -1 : x.localeCompare(y, 'es'));
   const prev = selT.value;
   selT.innerHTML =
-    `<option value="__consolidado__">Consolidado · un FT-69 con todas las alertas del mes (${base.length})</option>` +
+    `<option value="__consolidado__">Consolidado · un FT-69 con todas las alertas y modificatorias del mes (${base.length})</option>` +
     (titulares.length ? `<option value="__por_titular__">Un FT-69 por titular impactado · ZIP (${titulares.length} titulares)</option>` : '') +
     titulares.map(t => `<option value="t:${ft69Esc(t)}">${ft69Esc(t)} (${conteo.get(t)})</option>`).join('');
   selT.disabled = false;
   if ([...selT.options].some(o => o.value === prev)) selT.value = prev;
   const [y, m] = ft69Periodo.split('-');
-  ft69$('ft69Resumen').textContent = `${base.length} alerta(s) DIGEMID publicadas en ${FT69_MESES[+m - 1]} ${y}`;
-  if (!base.length) ft69Msg('warn', 'No hay alertas en este periodo. Puedes generar el FT-69 consolidado igualmente como evidencia del monitoreo (calendario con “No hay alerta”).');
+  const nMod = base.filter(a => a._modif).length;
+  ft69$('ft69Resumen').textContent = `${base.length - nMod} alerta(s) y ${nMod} modificatoria(s) DIGEMID publicadas en ${FT69_MESES[+m - 1]} ${y}`;
+  if (!base.length) ft69Msg('warn', 'No hay alertas ni modificatorias en este periodo. Puedes generar el FT-69 consolidado igualmente como evidencia del monitoreo (calendario con “No hay alerta”).');
   else ft69Msg('', '');
   ft69ActualizarBoton();
 }
@@ -1595,8 +1619,19 @@ function ft69ActualizarBoton() {
   ft69$('ft69Go').disabled = !ok;
 }
 
-/* Fila de alertas_digemid → fila normalizada del FT-69 */
+/* Fila de alertas_digemid (o modificatoria) → fila normalizada del FT-69 */
 function ft69Normalizar(a) {
+  if (a._modif) return {
+    fecha: (a.fecha_publicacion || '').slice(0, 10),
+    autoridad: 'DIGEMID · Modificatoria',
+    codigo: a.titulo || '',
+    tipo: a.tipo_alerta || 'Modificatoria', urgencia: a.urgencia || '', accion: a.accion_principal || '',
+    producto: a.producto || '', regSanitario: '', principio: a.principio_activo || '',
+    titulares: (a.titular_registro_sanitario || '').trim(),
+    resumen: a.resumen_ia || '',
+    urlAlerta: a.url_pagina_digemid || '',
+    urlPdf: a.url_pdf_digemid || ''
+  };
   const lotes = String(a.numero_lote || '').split('|').map(s => s.trim()).filter(Boolean);
   return {
     fecha: (a.fecha_publicacion || '').slice(0, 10),
@@ -1630,11 +1665,11 @@ async function generarExportFT69(ev) {
   let grupos;
   if (sel === '__consolidado__') grupos = [{ titular: 'TODOS LOS TITULARES (CONSOLIDADO)', alertas: base }];
   else if (sel === '__por_titular__') {
-    const m = new Map(); base.forEach(a => { const t = ft69Titular(a); if (!m.has(t)) m.set(t, []); m.get(t).push(a); });
+    const m = new Map(); base.forEach(a => ft69Titulares(a).forEach(t => { if (!m.has(t)) m.set(t, []); m.get(t).push(a); }));
     grupos = [...m.entries()].map(([titular, al]) => ({ titular, alertas: al }));
   } else {
     const t = sel.slice(2);
-    grupos = [{ titular: t, alertas: base.filter(a => ft69Titular(a) === t) }];
+    grupos = [{ titular: t, alertas: base.filter(a => ft69Titulares(a).includes(t)) }];
   }
   if (!grupos.length) { ft69Msg('warn', 'No hay alertas para el titular seleccionado en este periodo.'); return false; }
 
@@ -1651,16 +1686,16 @@ async function generarExportFT69(ev) {
       const blob = await FT69.generarFT69(plantilla, {
         titular: g.titular, anio: +anio, mes: +mes, alertas: filas,
         generadoPor: (currentUser && currentUser.email) || '',
-        fuente: 'DIGEMID – Alertas sanitarias nacionales (ConkoSafe IA)'
+        fuente: 'DIGEMID – Alertas sanitarias y modificatorias nacionales (ConkoSafe IA)'
       });
       archivos.push({ nombre: `FT-69_${ft69Slug(g.titular)}_${anio}-${mes}.docx`, blob });
     }
     if (archivos.length === 1) ft69Descargar(archivos[0].blob, archivos[0].nombre);
     else {
       const zip = new JSZip(); archivos.forEach(a => zip.file(a.nombre, a.blob));
-      ft69Descargar(await zip.generateAsync({ type: 'blob' }), `FT-69_Alertas_DIGEMID_por_Titular_${anio}-${mes}.zip`);
+      ft69Descargar(await zip.generateAsync({ type: 'blob' }), `FT-69_Alertas_y_Modificatorias_DIGEMID_por_Titular_${anio}-${mes}.zip`);
     }
-    ft69Msg('ok', `${archivos.length} FT-69 generado(s) · ${total} alerta(s) incluida(s).`);
+    ft69Msg('ok', `${archivos.length} FT-69 generado(s) · ${total} registro(s) incluido(s) (alertas y modificatorias).`);
     setTimeout(cerrarExportFT69, 1600);
   } catch (e) {
     ft69Msg('err', ft69Esc(e.message || e));
@@ -1899,7 +1934,7 @@ aplicarEstadoBarraLateral(localStorage.getItem('conko-nav-colapsada') === '1');
     <h2 id="ft69Title"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8"/><path d="M8 17h5"/></svg>Exportar FT-69</h2>
     <p class="sub">Registro de Monitoreo de Alertas Nacionales · formato Word oficial Conkomerco.</p>
     <div class="ft-doc"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4"/><path d="M12 8h.01"/></svg>
-      <div>Se genera con la plantilla oficial: <b>calendario del mes</b> (días con y sin alerta) y <b>tabla de alertas DIGEMID</b> con fecha, producto y lotes, titular, tipo, urgencia, acción principal, resumen IA y enlaces.</div></div>
+      <div>Se genera con la plantilla oficial: <b>calendario del mes</b> (días con y sin alerta) y una sola tabla con las <b>alertas sanitarias</b> y las <b>modificatorias DIGEMID</b> del mes: fecha, N° de alerta o modificación, producto, titular, tipo, urgencia, acción, resumen y enlaces.</div></div>
     <form onsubmit="return generarExportFT69(event)">
       <div class="ft-grid">
         <div class="edit-field">
