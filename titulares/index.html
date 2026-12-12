@@ -531,7 +531,7 @@ function normalizarFT69(a){
 function esNacional(a){
   if(a.origen==='fda_vinculada' || a.origen==='ema_vinculada') return false;  // señales internacionales → FT-68
   if(a.origen!=='pavs_vinculada') return true;
-  return /digemid|per[uú]/i.test(`${(a.pavs&&a.pavs.agencia)||''} ${(a.pavs&&a.pavs.pais)||''}`);
+  return /digemid/i.test((a.pavs&&a.pavs.agencia)||'');  // solo DIGEMID → FT-69 (DIGESA, CENADIM, etc. → FT-68)
 }
 /* Registro → fila del FT-68 (PAVS internacional) */
 function normalizarFT68(a){
