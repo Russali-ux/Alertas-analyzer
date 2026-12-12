@@ -279,7 +279,10 @@
       llenarCeldaTexto(doc, tc[0], [txt(a.autoridad) || 'DIGEMID', codigo, fmtDMY(a.fecha)], { boldPrimera: true, size: SZ });
 
       const tipo = txt(a.tipo).toLowerCase(), cbs = casillas(tc[1]);
-      const hit = TIPO_IDX.find(([k]) => tipo.includes(k));
+      /* Modificatorias DIGEMID (autoridad "DIGEMID · Modificatoria") → casilla "Modificación de R.S.",
+         aunque su tipo sea p. ej. "Actualización seguridad" */
+      const esModif = /modificatoria/i.test(txt(a.autoridad));
+      const hit = esModif ? TIPO_IDX.find(([k]) => k === 'modific') : TIPO_IDX.find(([k]) => tipo.includes(k));
       if (hit && cbs[hit[1]]) marcar(cbs[hit[1]], true);
 
       const ifa = [txt(a.principio) || txt(a.producto) || '—'];
