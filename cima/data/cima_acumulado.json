@@ -1,6 +1,6 @@
 {
-  "generado": "2026-12-13T05:25:11Z",
-  "generado_str": "13/12/2026 05:25 UTC",
+  "generado": "2026-12-14T04:35:29Z",
+  "generado_str": "14/12/2026 04:35 UTC",
   "fecha_codigo": "ACUMULADO",
   "periodo": {
     "desde": "23/06/2026",
@@ -660,7 +660,7 @@
     },
     {
       "nreg": "83779",
-      "nombre": "TADALAFILO TECNIMEDE 20 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG",
+      "nombre": "FILTAX 20 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG",
       "lab": "Tecnimede España Industria Farmaceutica S.A.",
       "fecha": "11/12/2026 07:55",
       "tipo": "MODIFICADO",
@@ -675,7 +675,7 @@
     },
     {
       "nreg": "83780",
-      "nombre": "TADALAFILO TECNIMEDE 5 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG",
+      "nombre": "FILTAX 5 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG",
       "lab": "Tecnimede España Industria Farmaceutica S.A.",
       "fecha": "11/12/2026 07:55",
       "tipo": "MODIFICADO",
