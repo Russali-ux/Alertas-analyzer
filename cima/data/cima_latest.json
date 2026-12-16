@@ -1,14 +1,14 @@
 {
-  "generado": "2026-12-15T10:56:26Z",
-  "generado_str": "15/12/2026 10:56 UTC",
-  "fecha_codigo": "20261215",
+  "generado": "2026-12-16T06:44:14Z",
+  "generado_str": "16/12/2026 06:44 UTC",
+  "fecha_codigo": "20261216",
   "periodo": {
-    "desde": "15/11/2026",
-    "hasta": "15/12/2026",
+    "desde": "16/11/2026",
+    "hasta": "16/12/2026",
     "dias": 30
   },
-  "excel": "ConkosafeIA_Regulatorio_20261215.xlsx",
-  "markdown": "../summaries/cima_2026-12-15.md",
+  "excel": "ConkosafeIA_Regulatorio_20261216.xlsx",
+  "markdown": "../summaries/cima_2026-12-16.md",
   "stats": {
     "total": 1354,
     "solo_ft": 103,

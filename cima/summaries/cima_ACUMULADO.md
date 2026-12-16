@@ -1,6 +1,6 @@
 # ConkoSafe IA — Cambios en Ficha Técnica y Prospecto (CIMA / AEMPS)
 
-**Generado:** 15/12/2026 11:01 UTC  
+**Generado:** 16/12/2026 06:49 UTC  
 **Periodo:** 23/06/2026 → 15/12/2026 (últimos 175 días)  
 **Fuente:** [CIMA — AEMPS (registroCambios)](https://cima.aemps.es/cima/rest/registroCambios)
 
