@@ -1,19 +1,19 @@
 {
-  "generado": "2026-12-16T21:58:28Z",
-  "generado_str": "16/12/2026 21:58 UTC",
+  "generado": "2026-12-17T18:40:57Z",
+  "generado_str": "17/12/2026 18:40 UTC",
   "fecha_codigo": "ACUMULADO",
   "periodo": {
     "desde": "23/06/2026",
-    "hasta": "16/12/2026",
-    "dias": 176
+    "hasta": "17/12/2026",
+    "dias": 177
   },
   "excel": "ConkosafeIA_Regulatorio_ACUMULADO.xlsx",
   "markdown": "../summaries/cima_ACUMULADO.md",
   "stats": {
-    "total": 15208,
-    "solo_ft": 2125,
+    "total": 15213,
+    "solo_ft": 2129,
     "solo_prosp": 3325,
-    "ambos": 9758,
+    "ambos": 9759,
     "top_labs": [
       {
         "lab": "Teva Gmbh",
@@ -33,7 +33,7 @@
       },
       {
         "lab": "Laboratorio Stada S.L.",
-        "n": 515
+        "n": 516
       },
       {
         "lab": "Sandoz Farmaceutica S.A.",
@@ -58,6 +58,81 @@
     ]
   },
   "registros": [
+    {
+      "nreg": "71081",
+      "nombre": "STAMICIS 1 mg EQUIPO DE REACTIVOS PARA PREPARACION RADIOFARMACEUTICA EFG",
+      "lab": "Cis Bio International",
+      "fecha": "17/12/2026 07:56",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "ft",
+      "has_ft": true,
+      "has_prosp": false,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/71081/FT_71081.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/71081/FT_71081.html",
+      "p_pdf": null,
+      "p_html": null
+    },
+    {
+      "nreg": "88321",
+      "nombre": "GABAPENTINA COMBIX 300 MG CAPSULAS DURAS EFG",
+      "lab": "Laboratorios Combix S.L.U.",
+      "fecha": "17/12/2026 07:55",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "ft",
+      "has_ft": true,
+      "has_prosp": false,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/88321/FT_88321.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/88321/FT_88321.html",
+      "p_pdf": null,
+      "p_html": null
+    },
+    {
+      "nreg": "81943",
+      "nombre": "IVABRADINA STADA 5 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG",
+      "lab": "Laboratorio Stada S.L.",
+      "fecha": "17/12/2026 07:55",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "both",
+      "has_ft": true,
+      "has_prosp": true,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/81943/FT_81943.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/81943/FT_81943.html",
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/81943/P_81943.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/81943/P_81943.html"
+    },
+    {
+      "nreg": "65300",
+      "nombre": "BARNIX 10 mg CAPSULAS DURAS DE LIBERACION MODIFICADA",
+      "lab": "Laboratorios Bial S.A.",
+      "fecha": "17/12/2026 07:55",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "ft",
+      "has_ft": true,
+      "has_prosp": false,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/65300/FT_65300.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/65300/FT_65300.html",
+      "p_pdf": null,
+      "p_html": null
+    },
+    {
+      "nreg": "65301",
+      "nombre": "BARNIX 20 mg CAPSULAS DURAS DE LIBERACION MODIFICADA",
+      "lab": "Laboratorios Bial S.A.",
+      "fecha": "17/12/2026 07:55",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "ft",
+      "has_ft": true,
+      "has_prosp": false,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/65301/FT_65301.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/65301/FT_65301.html",
+      "p_pdf": null,
+      "p_html": null
+    },
     {
       "nreg": "90680",
       "nombre": "SACUBITRILO/VALSARTAN CINFAMED 97 MG/103 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG",

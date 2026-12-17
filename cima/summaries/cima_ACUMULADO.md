@@ -1,17 +1,17 @@
 # ConkoSafe IA — Cambios en Ficha Técnica y Prospecto (CIMA / AEMPS)
 
-**Generado:** 16/12/2026 21:58 UTC  
-**Periodo:** 23/06/2026 → 16/12/2026 (últimos 176 días)  
+**Generado:** 17/12/2026 18:40 UTC  
+**Periodo:** 23/06/2026 → 17/12/2026 (últimos 177 días)  
 **Fuente:** [CIMA — AEMPS (registroCambios)](https://cima.aemps.es/cima/rest/registroCambios)
 
 ## Resumen
 
 | Categoría | Cantidad |
 |---|---:|
-| Solo Ficha Técnica | 2125 |
+| Solo Ficha Técnica | 2129 |
 | Solo Prospecto | 3325 |
-| FT + Prospecto (ambos) | 9758 |
-| **TOTAL con FT o Prospecto** | **15208** |
+| FT + Prospecto (ambos) | 9759 |
+| **TOTAL con FT o Prospecto** | **15213** |
 
 Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 
@@ -21,7 +21,7 @@ Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 - Laboratorios Cinfa S.A. — 681 cambio(s)
 - Laboratorios Normon S.A. — 629 cambio(s)
 - Teva Pharma S.L.U. — 528 cambio(s)
-- Laboratorio Stada S.L. — 515 cambio(s)
+- Laboratorio Stada S.L. — 516 cambio(s)
 - Sandoz Farmaceutica S.A. — 494 cambio(s)
 - Kern Pharma S.L. — 418 cambio(s)
 - Aurovitas Spain, S.A.U. — 329 cambio(s)
@@ -32,6 +32,11 @@ Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 
 | Nº Registro | Medicamento | Laboratorio | Fecha | Tipo | Cambio | Enlaces |
 |---|---|---|---|---|---|---|
+| 71081 | STAMICIS 1 mg EQUIPO DE REACTIVOS PARA PREPARACION RADIOFARMACEUTICA EFG | Cis Bio International | 17/12/2026 07:56 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/71081/FT_71081.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/71081/FT_71081.html) |
+| 88321 | GABAPENTINA COMBIX 300 MG CAPSULAS DURAS EFG | Laboratorios Combix S.L.U. | 17/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/88321/FT_88321.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/88321/FT_88321.html) |
+| 81943 | IVABRADINA STADA 5 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Laboratorio Stada S.L. | 17/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/81943/FT_81943.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/81943/FT_81943.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/81943/P_81943.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/81943/P_81943.html) |
+| 65300 | BARNIX 10 mg CAPSULAS DURAS DE LIBERACION MODIFICADA | Laboratorios Bial S.A. | 17/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/65300/FT_65300.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/65300/FT_65300.html) |
+| 65301 | BARNIX 20 mg CAPSULAS DURAS DE LIBERACION MODIFICADA | Laboratorios Bial S.A. | 17/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/65301/FT_65301.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/65301/FT_65301.html) |
 | 90680 | SACUBITRILO/VALSARTAN CINFAMED 97 MG/103 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Laboratorios Cinfa S.A. | 16/12/2026 07:56 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/90680/FT_90680.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/90680/FT_90680.html) |
 | 90681 | SACUBITRILO/VALSARTAN CINFAMED 24 MG/26 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Laboratorios Cinfa S.A. | 16/12/2026 07:56 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/90681/FT_90681.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/90681/FT_90681.html) |
 | 90682 | SACUBITRILO/VALSARTAN CINFAMED 49 MG/51 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Laboratorios Cinfa S.A. | 16/12/2026 07:56 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/90682/FT_90682.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/90682/FT_90682.html) |
