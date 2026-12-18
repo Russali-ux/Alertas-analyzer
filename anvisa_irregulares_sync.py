@@ -193,7 +193,7 @@ def a_fila(fecha, m, hoy):
         motivo = "Medida de fiscalización sanitaria"
 
     empresa = limpio(x["NO_EMPRESA_INVESTIGADA"]) or limpio(x["NO_RAZAO_SOCIAL"])
-    sin_empresa = (re.match(r"(?i)^(desconhecid|n[ãa]o identificad|cadastro 1 - ag)", empresa)
+    sin_empresa = (re.match(r"(?i)^(desconhecid|n[ãa]o identificad|cadastro 1 - ag|n\.?/?a\.?$)", empresa)
                    or not re.search(r"\w", empresa))
     if sin_empresa:
         empresa = "empresa no identificada"
@@ -221,6 +221,9 @@ def a_fila(fecha, m, hoy):
     detalle = f"{motivo}. Medida: {medidas}" + (f" (alcance: {unir(act)})" if act else "")
     if voluntario and "voluntario" not in motivo:
         detalle += ". Retiro voluntario de la empresa"
+    # La fecha va en el texto porque la clave antiduplicados (enlace + título + IFA + reacción)
+    # no la incluye, y un mismo dossier puede repetir la misma medida en otra fecha.
+    detalle += f". Publicada el {fecha[8:]}/{fecha[5:7]}/{fecha[:4]}"
 
     return {
         "anio": int(fecha[:4]), "mes": int(fecha[5:7]),
