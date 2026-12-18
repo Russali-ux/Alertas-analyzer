@@ -1,0 +1,39 @@
+name: ANVISA Produtos Irregulares (Brasil) → PAVS
+
+on:
+  schedule:
+    - cron: '23 10 * * *'    # 05:23 hora de Lima, diario (antes de la tarea PAVS)
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: "Cargar desde esta fecha (AAAA-MM-DD). Vacío = últimos 90 días"
+        default: ""
+  push:                      # al cambiar el script se concilia todo 2026 (no duplica)
+    paths:
+      - anvisa_irregulares_sync.py
+      - .github/workflows/anvisa_irregulares.yml
+
+concurrency:
+  group: anvisa-irregulares
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Instalar dependencias
+        run: pip install requests
+      - name: Sincronizar con Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          DESDE: ${{ github.event_name == 'push' && '2026-01-01' || inputs.desde }}
+        run: python anvisa_irregulares_sync.py --desde "$DESDE"
