@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>ConkoSafe IA — CIMA · Ficha Técnica y Prospecto (AEMPS)</title>
+<title>ConkoSafe IA — Fichas Técnicas (AEMPS · EMA · FDA)</title>
 <link href="https://fonts.googleapis.com/css2?family=Space+Mono:wght@400;700&family=Sora:wght@300;400;600;700&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/dompurify/3.1.6/purify.min.js"></script>
@@ -14,6 +14,7 @@
 <script src="control.js"></script>
 <script src="ema_epi.js"></script>
 <script src="ema_pi.js?v=20261210"></script>
+<script src="fda_srlc.js?v=20261219"></script>
 <style>
 :root{
   --bg:#ffffff; --surface:#f5f7fa; --border:#d0d7e3; --accent:#0077cc;
@@ -396,8 +397,8 @@ table.ver td.med{min-width:220px}
 <body>
 <header>
   <div>
-    <h1>💊 ConkoSafe IA — Monitor CIMA</h1>
-    <p>Cambios en Ficha Técnica y Prospecto · AEMPS (España)</p>
+    <h1>💊 ConkoSafe IA — Fichas Técnicas</h1>
+    <p>Cambios en Ficha Técnica y Prospecto · AEMPS (España) · EMA (UE) · FDA (EE. UU.)</p>
   </div>
   <div class="header-pills">
     <a class="pill" href="../">← Volver a Alertas</a>
@@ -414,6 +415,7 @@ table.ver td.med{min-width:220px}
     <button type="button" class="tab" role="tab" data-tab="tabSegmentados">📚 Fichas técnicas</button>
     <button type="button" class="tab" role="tab" data-tab="tabEmaPi">🇪🇺 Cambios EMA</button>
     <button type="button" class="tab" role="tab" data-tab="tabEmaEpi">🇪🇺 EMA ePI</button>
+    <button type="button" class="tab" role="tab" data-tab="tabFdaSrlc">🇺🇸 Cambios FDA</button>
   </nav>
 
   <!-- ── Pestaña: fichas técnicas (documentos segmentados) y versiones controladas ── -->
@@ -447,6 +449,14 @@ table.ver td.med{min-width:220px}
         <span style="margin-left:auto;display:flex;gap:14px;align-items:center">
           <button type="button" class="glink" id="epiRecargar">↻ Actualizar</button></span></div>
       <div class="gcard-b" id="epiCuerpo"></div>
+    </div>
+  </section>
+
+  <!-- ── Pestaña: cambios de seguridad en etiquetas FDA (SrLC, fda_srlc/), lógica en fda_srlc.js ── -->
+  <section id="tabFdaSrlc" class="tabpane" hidden>
+    <div class="gcard">
+      <div class="gcard-h"><span class="gdot"></span>FDA · CAMBIOS DE SEGURIDAD EN FICHAS TÉCNICAS (SAFETY-RELATED LABELING CHANGES) · EE. UU.</div>
+      <div class="gcard-b" id="fdaSrlcCuerpo"></div>
     </div>
   </section>
 
@@ -872,10 +882,11 @@ function mostrarTab(id){
   document.querySelectorAll('.tabpane').forEach(p => { p.hidden = p.id !== id; });
   document.querySelectorAll('.tabs .tab').forEach(t => t.classList.toggle('sel', t.dataset.tab === id));
   // Fichas técnicas y EMA ePI usan todo el ancho de la pantalla (tablas anchas).
-  document.querySelector('.wrap').classList.toggle('ancho', id === 'tabSegmentados' || id === 'tabEmaEpi' || id === 'tabEmaPi');
+  document.querySelector('.wrap').classList.toggle('ancho', id === 'tabSegmentados' || id === 'tabEmaEpi' || id === 'tabEmaPi' || id === 'tabFdaSrlc');
   if (id === 'tabSegmentados') cargarSegmentados();   // siempre datos frescos (versiones nuevas, eliminados)
   if (id === 'tabEmaEpi') EmaEpi.cargar();
   if (id === 'tabEmaPi') EmaPi.cargar();
+  if (id === 'tabFdaSrlc') FdaSrlc.cargar();
 }
 function initTabs(){
   document.querySelectorAll('.tabs .tab').forEach(t => t.onclick = () => mostrarTab(t.dataset.tab));
