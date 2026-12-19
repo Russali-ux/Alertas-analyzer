@@ -14,8 +14,7 @@
 <script src="control.js"></script>
 <script src="ema_epi.js"></script>
 <script src="ema_pi.js?v=20261210"></script>
-<script src="fda_srlc.js?v=20261219b"></script>
-<script src="fda_rems.js?v=20261219"></script>
+<script src="fda_srlc.js?v=20261219"></script>
 <style>
 :root{
   --bg:#ffffff; --surface:#f5f7fa; --border:#d0d7e3; --accent:#0077cc;
@@ -137,9 +136,6 @@ table.hist{min-width:0}
 .tabs{display:flex;gap:6px;border-bottom:2px solid var(--border);margin-bottom:18px;flex-wrap:wrap}
 .tabs .tab{font-family:var(--sora);font-size:14px;font-weight:600;padding:10px 16px;border:none;background:none;color:var(--muted);cursor:pointer;border-bottom:3px solid transparent;margin-bottom:-2px}
 .tabs .tab:hover{color:var(--header)}
-.fda-secs{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;margin-bottom:14px}
-.fda-secs button{font:600 13px var(--sora);padding:8px 18px;border:0;background:#fff;color:var(--muted);cursor:pointer}
-.fda-secs button[aria-pressed=true]{background:var(--header);color:#fff}
 .tabs .tab.sel{color:var(--header);border-bottom-color:var(--accent)}
 .links button.seg.gen{border:1px solid var(--header);color:var(--header)}
 
@@ -458,15 +454,7 @@ table.ver td.med{min-width:220px}
 
   <!-- ── Pestaña: cambios de seguridad en etiquetas FDA (SrLC, fda_srlc/), lógica en fda_srlc.js ── -->
   <section id="tabFdaSrlc" class="tabpane" hidden>
-    <div class="fda-secs" id="fdaSecciones">
-      <button type="button" data-sec="srlc" aria-pressed="true" onclick="FdaSrlc.seccion('srlc')">Cambios de ficha técnica</button>
-      <button type="button" data-sec="rems" aria-pressed="false" onclick="FdaSrlc.seccion('rems')">REMS</button>
-    </div>
-    <div class="gcard" id="fdaRemsCaja" hidden>
-      <div class="gcard-h"><span class="gdot"></span>FDA · REMS · ESTRATEGIAS DE EVALUACIÓN Y MITIGACIÓN DE RIESGOS · EE. UU.</div>
-      <div class="gcard-b" id="fdaRemsCuerpo"></div>
-    </div>
-    <div class="gcard" id="fdaSrlcCaja">
+    <div class="gcard">
       <div class="gcard-h"><span class="gdot"></span>FDA · CAMBIOS DE SEGURIDAD EN FICHAS TÉCNICAS (SAFETY-RELATED LABELING CHANGES) · EE. UU.</div>
       <div class="gcard-b" id="fdaSrlcCuerpo"></div>
     </div>

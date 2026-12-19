@@ -1,4 +1,4 @@
--- FDA · REMS (Risk Evaluation and Mitigation Strategies): sección "REMS" de la pestaña Cambios FDA.
+-- FDA · REMS (Risk Evaluation and Mitigation Strategies): sección "REMS" del módulo FDA AEMS.
 -- La llena fda_srlc/fda_rems_monitor.py cada semana.
 create table if not exists public.fda_rems (
   rems_id             integer primary key,              -- REMS=<id> del enlace de la FDA

@@ -11,7 +11,7 @@ Alimenta la pestaña **🇺🇸 Cambios FDA** del módulo Fichas Técnicas (`cim
 
 # REMS
 
-Alimenta la sección **REMS** de la misma pestaña (`cima/fda_rems.js`).
+Alimenta la sección **REMS** del módulo FDA AEMS (`aems/fda_rems.js`).
 
 - **Fuente:** [FDA · Approved REMS](https://www.accessdata.fda.gov/scripts/cder/rems/index.cfm) y sus CSV (*Reports & Data Files*)
 - **Recolector:** `fda_rems_monitor.py` → tabla `public.fda_rems` (`sql/fda_rems.sql`)

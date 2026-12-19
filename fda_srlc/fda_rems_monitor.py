@@ -2,7 +2,7 @@
 """
 fda_rems_monitor.py
 REMS (Risk Evaluation and Mitigation Strategies) de la FDA → tabla Supabase public.fda_rems
-(sección "REMS" de la pestaña Cambios FDA, cima/fda_rems.js).
+(sección "REMS" del módulo FDA AEMS, aems/fda_rems.js).
 
 1. Listado de REMS vigentes (index.cfm): nombre, principio activo, solicitud, fechas y elementos.
 2. Detalle de cada uno: objetivo, obligaciones por participante, productos, materiales e
