@@ -1,0 +1,37 @@
+name: 🇺🇸 FDA Cambios de ficha técnica (SrLC) → Supabase
+
+# Fuente: https://www.accessdata.fda.gov/scripts/cder/safetylabelingchanges/
+# Escribe solo en la tabla fda_srlc_cambios; no hace commits al repo.
+on:
+  schedule:
+    - cron: '20 10 * * 1'     # lunes 05:20 Lima
+  workflow_dispatch:
+    inputs:
+      desde:
+        description: 'Desde AAAA-MM-DD (vacío = últimos 120 días; 2026-01-01 = todo)'
+        required: false
+        default: ''
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fda-srlc
+  cancel-in-progress: false
+
+jobs:
+  monitor-fda:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4
+      - name: Recoger cambios de la FDA y cargar a Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+          DESDE: ${{ inputs.desde }}
+        run: python fda_srlc/fda_srlc_monitor.py --desde "$DESDE"
