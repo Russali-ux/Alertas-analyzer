@@ -27,6 +27,7 @@
   const html = s => DOMPurify.sanitize(s || '', { ALLOWED_TAGS: ['p', 'b', 'strong', 'i', 'em', 'u', 'ul', 'ol', 'li', 'br',
     'sub', 'sup', 'table', 'thead', 'tbody', 'tr', 'td', 'th'], ALLOWED_ATTR: ['colspan', 'rowspan'] });
   const texto = s => { const d = new DOMParser().parseFromString(html((s || '').replace(/<br>/g, '\n')), 'text/html'); return d.body.textContent.trim(); };
+  const op = (l, sel) => l.map(([v, t]) => `<option value="${v}"${v === sel ? ' selected' : ''}>${t}</option>`).join('');
   const enlace = (u, t) => /^https:\/\//.test(u || '') ? `<a class="glink" href="${escH(u)}" target="_blank" rel="noopener">${t} ↗</a>` : '';
 
   const CSS = `
@@ -53,6 +54,7 @@
     .fda-det{padding:6px 10px 14px;max-width:1000px;font-size:13px}
     .fda-det h4{margin:16px 0 4px;font-size:14px} .fda-det h5{margin:10px 0 2px;font-size:12px}
     .fda-det table{min-width:0;table-layout:auto;width:auto;font-size:12px} .fda-det td,.fda-det th{border:1px solid var(--border);padding:3px 6px}
+    .fda-det details{margin:4px 0} .fda-det summary{cursor:pointer;font-weight:600;font-size:12.5px}
     @media(max-width:1000px){.fda-dash{grid-template-columns:1fr}}`;
 
   async function leerTodo() {
@@ -100,7 +102,6 @@
 
   function pintar() {
     const caja = $('fdaSrlcCuerpo'), f = st.f;
-    const op = (l, sel) => l.map(([v, t]) => `<option value="${v}"${v === sel ? ' selected' : ''}>${t}</option>`).join('');
     caja.innerHTML = `<style>${CSS}</style>
       <div class="controls" style="margin-bottom:12px">
         <div class="ctrl" style="flex:1;min-width:220px"><label for="fsQ">Buscar (medicamento / principio activo / Nº / texto)</label>
@@ -156,33 +157,41 @@
     return m;
   };
 
-  function dashboard() {
-    const f = st.f;
-    const barras = (titulo, k, pares, etiqueta) => {
-      const max = Math.max(1, ...pares.map(p => p[1]));
-      return `<div class="fda-g"><h3>${titulo}</h3><div class="${f[k] ? 'con-sel' : ''}">${pares.map(([v, n]) =>
-        `<button type="button" class="fda-bar${f[k] === v ? ' on' : ''}" data-k="${k}" data-v="${escH(v)}" aria-pressed="${f[k] === v}" title="${escH(etiqueta(v))}: ${n}">
-          <span>${escH(etiqueta(v))}</span><span><i style="width:${(n / max * 82).toFixed(1)}%"></i>${n}</span></button>`).join('') || '<div class="gnote">Sin datos con estos filtros.</div>'}</div></div>`;
-    };
-    const porMes = contar(filtradas('mes').filter(x => x[f.campo]), x => x[f.campo].slice(0, 7));
+  const orden = (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]);
+  const mesTxt = m => `${MES[+m.slice(5) - 1]} ${m.slice(0, 4)}`;
+
+  // Barras horizontales que filtran: pares = [[valor, n]], k = filtro que cambian, sel = valor activo
+  function barras(titulo, k, pares, etiqueta, sel) {
+    const max = Math.max(1, ...pares.map(p => p[1]));
+    return `<div class="fda-g"><h3>${titulo}</h3><div class="${sel ? 'con-sel' : ''}">${pares.map(([v, n]) =>
+      `<button type="button" class="fda-bar${sel === v ? ' on' : ''}" data-k="${k}" data-v="${escH(v)}" aria-pressed="${sel === v}" title="${escH(etiqueta(v))}: ${n}">
+        <span>${escH(etiqueta(v))}</span><span><i style="width:${(n / max * 82).toFixed(1)}%"></i>${n}</span></button>`).join('') || '<div class="gnote">Sin datos con estos filtros.</div>'}</div></div>`;
+  }
+
+  // Columnas por mes (Map 'AAAA-MM' → n): meses seguidos, también los que están en cero; máximo 13
+  function columnas(titulo, k, porMes, sel) {
     const claves = [...porMes.keys()].sort(), meses = [];
-    if (claves.length) {                                  // meses seguidos, también los que están en cero
+    if (claves.length) {
       let [a, m] = claves[0].split('-').map(Number);
-      for (let k = claves[0]; k <= claves[claves.length - 1]; k = `${a}-${String(m).padStart(2, '0')}`) {
-        meses.push([k, porMes.get(k) || 0]);
+      for (let c = claves[0]; c <= claves[claves.length - 1]; c = `${a}-${String(m).padStart(2, '0')}`) {
+        meses.push([c, porMes.get(c) || 0]);
         if (++m > 12) { m = 1; a++; }
       }
     }
-    const ult = meses.slice(-13), maxM = Math.max(1, ...ult.map(p => p[1]));
-    const orden = (a, b) => b[1] - a[1] || a[0].localeCompare(b[0]);
-    $('fsDash').innerHTML = `
-      <div class="fda-g"><h3>Cambios por mes</h3><div class="fda-cols${f.mes ? ' con-sel' : ''}">${ult.map(([v, n]) =>
-        `<button type="button" class="${f.mes === v ? 'on' : ''}" data-k="mes" data-v="${v}" aria-pressed="${f.mes === v}" title="${MES[+v.slice(5) - 1]} ${v.slice(0, 4)}: ${n} cambios">
-          ${n}<i style="height:${(n / maxM * 138).toFixed(0)}px"></i>${MES[+v.slice(5) - 1]}</button>`).join('')}</div></div>
-      ${barras('Sección modificada <span class="gnote" style="display:inline;font-weight:400">(un cambio puede tocar varias)</span>', 'sec',
-        [...contar(filtradas('sec'), x => x.secciones)].sort(orden), v => SEC_CORTO[v] || v)}
-      ${barras('Principios activos con más cambios', 'pa', [...contar(filtradas('pa'), x => x.pa)].sort(orden).slice(0, 8), v => v)}`;
-    $('fsChips').innerHTML = [['mes', f.mes && `${MES[+f.mes.slice(5) - 1]} ${f.mes.slice(0, 4)}`], ['sec', SEC_CORTO[f.sec]], ['pa', f.pa]]
+    const ult = meses.slice(-13), max = Math.max(1, ...ult.map(p => p[1]));
+    return `<div class="fda-g"><h3>${titulo}</h3>${ult.length ? `<div class="fda-cols${sel ? ' con-sel' : ''}">${ult.map(([v, n], i) =>
+      `<button type="button" class="${sel === v ? 'on' : ''}" data-k="${k}" data-v="${v}" aria-pressed="${sel === v}" title="${mesTxt(v)}: ${n}">
+        ${n}<i style="height:${(n / max * 138).toFixed(0)}px"></i><span style="white-space:nowrap">${MES[+v.slice(5) - 1]}${!i || v.endsWith('-01') ? ' ' + v.slice(2, 4) : ''}</span></button>`).join('')}</div>` : '<div class="gnote">Sin datos con estos filtros.</div>'}</div>`;
+  }
+
+  function dashboard() {
+    const f = st.f;
+    $('fsDash').innerHTML =
+      columnas('Cambios por mes', 'mes', contar(filtradas('mes').filter(x => x[f.campo]), x => x[f.campo].slice(0, 7)), f.mes) +
+      barras('Sección modificada <span class="gnote" style="display:inline;font-weight:400">(un cambio puede tocar varias)</span>', 'sec',
+        [...contar(filtradas('sec'), x => x.secciones)].sort(orden), v => SEC_CORTO[v] || v, f.sec) +
+      barras('Principios activos con más cambios', 'pa', [...contar(filtradas('pa'), x => x.pa)].sort(orden).slice(0, 8), v => v, f.pa);
+    $('fsChips').innerHTML = [['mes', f.mes && mesTxt(f.mes)], ['sec', SEC_CORTO[f.sec]], ['pa', f.pa]]
       .filter(x => x[1]).map(([k, t]) => `<button type="button" data-k="${k}" data-v="${escH(f[k])}" title="Quitar filtro">${escH(t)} ✕</button>`).join('');
   }
 
@@ -240,5 +249,14 @@
     XLSX.writeFile(wb, `fda_cambios_ficha_tecnica_${new Date().toISOString().slice(0, 10)}.xlsx`);
   }
 
-  global.FdaSrlc = { cargar };
+  // Secciones de la pestaña: Cambios de ficha técnica · REMS (fda_rems.js)
+  function seccion(id) {
+    document.querySelectorAll('#fdaSecciones button').forEach(b => b.setAttribute('aria-pressed', b.dataset.sec === id));
+    $('fdaSrlcCaja').hidden = id !== 'srlc';
+    $('fdaRemsCaja').hidden = id !== 'rems';
+    (id === 'rems' ? FdaRems : global.FdaSrlc).cargar();
+  }
+
+  global.FdaSrlc = { cargar, seccion,
+    util: { fd, html, texto, enlace, contar, orden, barras, columnas, mesTxt, hoyMenos, op, CSS } };
 })(window);
