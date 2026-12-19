@@ -3,8 +3,6 @@ name: 🇺🇸 FDA REMS → Supabase
 # Fuente: https://www.accessdata.fda.gov/scripts/cder/rems/index.cfm
 # Escribe solo en la tabla fda_rems; no hace commits al repo.
 on:
-  push:
-    branches: [feat/fda-rems]
   schedule:
     - cron: '50 10 * * 1'     # lunes 05:50 Lima (después de FDA Cambios de ficha técnica)
   workflow_dispatch:
