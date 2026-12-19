@@ -35,5 +35,5 @@ jobs:
         env:
           SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
           SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
-          DESDE: '2026-01-01'
+          DESDE: ''
         run: python fda_srlc/fda_srlc_monitor.py --desde "$DESDE"
