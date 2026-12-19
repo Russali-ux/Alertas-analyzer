@@ -1,0 +1,31 @@
+name: 🇺🇸 FDA REMS → Supabase
+
+# Fuente: https://www.accessdata.fda.gov/scripts/cder/rems/index.cfm
+# Escribe solo en la tabla fda_rems; no hace commits al repo.
+on:
+  schedule:
+    - cron: '50 10 * * 1'     # lunes 05:50 Lima (después de FDA Cambios de ficha técnica)
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: fda-rems
+  cancel-in-progress: false
+
+jobs:
+  monitor-rems:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - run: pip install requests beautifulsoup4
+      - name: Recoger REMS de la FDA y cargar a Supabase
+        env:
+          SUPABASE_URL: ${{ secrets.SUPABASE_URL }}
+          SUPABASE_SERVICE_ROLE_KEY: ${{ secrets.SUPABASE_SERVICE_ROLE_KEY }}
+        run: python fda_srlc/fda_rems_monitor.py
