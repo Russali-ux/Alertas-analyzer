@@ -1,17 +1,17 @@
 # ConkoSafe IA — Cambios en Ficha Técnica y Prospecto (CIMA / AEMPS)
 
-**Generado:** 20/12/2026 17:58 UTC  
-**Periodo:** 23/06/2026 → 18/12/2026 (últimos 178 días)  
+**Generado:** 21/12/2026 21:52 UTC  
+**Periodo:** 23/06/2026 → 21/12/2026 (últimos 181 días)  
 **Fuente:** [CIMA — AEMPS (registroCambios)](https://cima.aemps.es/cima/rest/registroCambios)
 
 ## Resumen
 
 | Categoría | Cantidad |
 |---|---:|
-| Solo Ficha Técnica | 2134 |
-| Solo Prospecto | 3344 |
-| FT + Prospecto (ambos) | 9779 |
-| **TOTAL con FT o Prospecto** | **15257** |
+| Solo Ficha Técnica | 2145 |
+| Solo Prospecto | 3345 |
+| FT + Prospecto (ambos) | 9791 |
+| **TOTAL con FT o Prospecto** | **15281** |
 
 Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 
@@ -19,10 +19,10 @@ Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 
 - Teva Gmbh — 800 cambio(s)
 - Laboratorios Cinfa S.A. — 682 cambio(s)
-- Laboratorios Normon S.A. — 630 cambio(s)
-- Teva Pharma S.L.U. — 528 cambio(s)
+- Laboratorios Normon S.A. — 634 cambio(s)
+- Teva Pharma S.L.U. — 530 cambio(s)
 - Laboratorio Stada S.L. — 517 cambio(s)
-- Sandoz Farmaceutica S.A. — 501 cambio(s)
+- Sandoz Farmaceutica S.A. — 505 cambio(s)
 - Kern Pharma S.L. — 421 cambio(s)
 - Aurovitas Spain, S.A.U. — 330 cambio(s)
 - Laboratorios Alter S.A. — 316 cambio(s)
@@ -32,6 +32,30 @@ Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 
 | Nº Registro | Medicamento | Laboratorio | Fecha | Tipo | Cambio | Enlaces |
 |---|---|---|---|---|---|---|
+| 84951 | PITAVASTATINA PENSA 2 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Towa Pharmaceutical S.A. | 21/12/2026 07:56 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/84951/FT_84951.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/84951/FT_84951.html) |
+| 84952 | PITAVASTATINA PENSA 4 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Towa Pharmaceutical S.A. | 21/12/2026 07:56 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/84952/FT_84952.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/84952/FT_84952.html) |
+| 74209 | IBUPROFENO VIATRIS 600 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Viatris Pharmaceuticals S.L. | 21/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/74209/FT_74209.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/74209/FT_74209.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/74209/P_74209.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/74209/P_74209.html) |
+| 76045 | ISDIBEN 40 mg CAPSULAS BLANDAS | Isdin S.A. | 21/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/76045/FT_76045.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/76045/FT_76045.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/76045/P_76045.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/76045/P_76045.html) |
+| 85523 | METHYSYM RETARD 10 MG CAPSULAS DURAS DE LIBERACION MODIFICADA | Aristo Pharma Gmbh | 21/12/2026 07:56 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/85523/FT_85523.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/85523/FT_85523.html) |
+| 85524 | METHYSYM RETARD 20 MG CAPSULAS DURAS DE LIBERACION MODIFICADA | Aristo Pharma Gmbh | 21/12/2026 07:56 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/85524/FT_85524.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/85524/FT_85524.html) |
+| 85525 | METHYSYM RETARD 30 MG CAPSULAS DURAS DE LIBERACION MODIFICADA | Aristo Pharma Gmbh | 21/12/2026 07:56 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/85525/FT_85525.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/85525/FT_85525.html) |
+| 85526 | METHYSYM RETARD 40 MG CAPSULAS DURAS DE LIBERACION MODIFICADA | Aristo Pharma Gmbh | 21/12/2026 07:56 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/85526/FT_85526.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/85526/FT_85526.html) |
+| 85527 | METHYSYM RETARD 50 MG CAPSULAS DURAS DE LIBERACION MODIFICADA | Aristo Pharma Gmbh | 21/12/2026 07:56 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/85527/FT_85527.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/85527/FT_85527.html) |
+| 85528 | METHYSYM RETARD 60 MG CAPSULAS DURAS DE LIBERACION MODIFICADA | Aristo Pharma Gmbh | 21/12/2026 07:56 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/85528/FT_85528.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/85528/FT_85528.html) |
+| 90541 | LENVATINIB TEVA 10 MG CAPSULAS DURAS EFG | Teva Pharma S.L.U. | 21/12/2026 07:56 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/90541/FT_90541.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/90541/FT_90541.html) |
+| 90542 | LENVATINIB TEVA 4 MG CAPSULAS DURAS EFG | Teva Pharma S.L.U. | 21/12/2026 07:56 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/90542/FT_90542.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/90542/FT_90542.html) |
+| 83544 | MEDOCLAV 875 MG/125 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Medochemie Iberia S.A. | 21/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/83544/FT_83544.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/83544/FT_83544.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/83544/P_83544.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/83544/P_83544.html) |
+| 90246 | GABAPENTINA COMBIX 400 MG CAPSULAS DURAS EFG | Laboratorios Combix S.L.U. | 21/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/90246/FT_90246.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/90246/FT_90246.html) |
+| 85544 | DUPLAXIL 200 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Laboratorios Gebro Pharma S.A. | 21/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/85544/FT_85544.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/85544/FT_85544.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/85544/P_85544.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/85544/P_85544.html) |
+| 57722 | CEFOTAXIMA NORMON 500 MG POLVO Y DISOLVENTE PARA SOLUCIÓN INYECTABLE EFG | Laboratorios Normon S.A. | 21/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/57722/FT_57722.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/57722/FT_57722.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/57722/P_57722.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/57722/P_57722.html) |
+| 57723 | CEFOTAXIMA NORMON 250 MG POLVO Y DISOLVENTE PARA SOLUCIÓN INYECTABLE EFG | Laboratorios Normon S.A. | 21/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/57723/FT_57723.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/57723/FT_57723.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/57723/P_57723.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/57723/P_57723.html) |
+| 65255 | CEFOTAXIMA NORMON 2 G POLVO Y DISOLVENTE PARA SOLUCIÓN INYECTABLE Y PARA PERFUSIÓN EFG | Laboratorios Normon S.A. | 21/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/65255/FT_65255.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/65255/FT_65255.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/65255/P_65255.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/65255/P_65255.html) |
+| 89056 | ENZALUTAMIDA SANDOZ 40 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Sandoz Farmaceutica S.A. | 21/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/89056/FT_89056.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/89056/FT_89056.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/89056/P_89056.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/89056/P_89056.html) |
+| 89057 | ENZALUTAMIDA SANDOZ 80 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Sandoz Farmaceutica S.A. | 21/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/89057/FT_89057.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/89057/FT_89057.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/89057/P_89057.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/89057/P_89057.html) |
+| 89819 | ENZALUTAMIDA SANDOZ FARMACEUTICA 40 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Sandoz Farmaceutica S.A. | 21/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/89819/FT_89819.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/89819/FT_89819.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/89819/P_89819.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/89819/P_89819.html) |
+| 89820 | ENZALUTAMIDA SANDOZ FARMACEUTICA 80 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Sandoz Farmaceutica S.A. | 21/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/89820/FT_89820.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/89820/FT_89820.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/89820/P_89820.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/89820/P_89820.html) |
+| 75095 | PYLERA 140 mg/125 mg/125 mg CAPSULAS | Laboratoires Juvise Pharmaceuticals | 21/12/2026 07:55 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/75095/P_75095.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/75095/P_75095.html) |
+| 57720 | CEFOTAXIMA NORMON 1 G POLVO Y DISOLVENTE PARA SOLUCIÓN INYECTABLE EFG | Laboratorios Normon S.A. | 21/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/57720/FT_57720.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/57720/FT_57720.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/57720/P_57720.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/57720/P_57720.html) |
 | 88974 | TRICOVIVAX 50 MG/ML SOLUCION CUTANEA | Laboratorio Medinfar-Produtos Farmaceuticos S.A. | 18/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/88974/FT_88974.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/88974/FT_88974.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/88974/P_88974.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/88974/P_88974.html) |
 | 81957 | TERBINAFINA AUROVITAS 250 MG COMPRIMIDOS EFG | Aurovitas Spain, S.A.U. | 18/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/81957/FT_81957.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/81957/FT_81957.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/81957/P_81957.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/81957/P_81957.html) |
 | 89828 | TICAGRELOR ABDI 90 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Abdi Farma Gmbh | 18/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/89828/FT_89828.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/89828/FT_89828.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/89828/P_89828.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/89828/P_89828.html) |
