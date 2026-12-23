@@ -1,29 +1,29 @@
 # ConkoSafe IA — Cambios en Ficha Técnica y Prospecto (CIMA / AEMPS)
 
-**Generado:** 22/12/2026 20:04 UTC  
-**Periodo:** 23/06/2026 → 22/12/2026 (últimos 182 días)  
+**Generado:** 23/12/2026 19:43 UTC  
+**Periodo:** 23/06/2026 → 23/12/2026 (últimos 183 días)  
 **Fuente:** [CIMA — AEMPS (registroCambios)](https://cima.aemps.es/cima/rest/registroCambios)
 
 ## Resumen
 
 | Categoría | Cantidad |
 |---|---:|
-| Solo Ficha Técnica | 2151 |
-| Solo Prospecto | 3371 |
-| FT + Prospecto (ambos) | 9821 |
-| **TOTAL con FT o Prospecto** | **15343** |
+| Solo Ficha Técnica | 2164 |
+| Solo Prospecto | 3379 |
+| FT + Prospecto (ambos) | 9830 |
+| **TOTAL con FT o Prospecto** | **15373** |
 
 Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 
 ### Top laboratorios
 
 - Teva Gmbh — 800 cambio(s)
-- Laboratorios Cinfa S.A. — 683 cambio(s)
+- Laboratorios Cinfa S.A. — 687 cambio(s)
 - Laboratorios Normon S.A. — 634 cambio(s)
 - Teva Pharma S.L.U. — 530 cambio(s)
-- Laboratorio Stada S.L. — 519 cambio(s)
+- Laboratorio Stada S.L. — 520 cambio(s)
 - Sandoz Farmaceutica S.A. — 505 cambio(s)
-- Kern Pharma S.L. — 429 cambio(s)
+- Kern Pharma S.L. — 430 cambio(s)
 - Aurovitas Spain, S.A.U. — 330 cambio(s)
 - Laboratorios Alter S.A. — 320 cambio(s)
 - Teva B.V. — 299 cambio(s)
@@ -32,15 +32,45 @@ Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 
 | Nº Registro | Medicamento | Laboratorio | Fecha | Tipo | Cambio | Enlaces |
 |---|---|---|---|---|---|---|
+| 82287 | TOBRAMICINA SUN 300 MG/5 ML SOLUCION PARA INHALACION POR NEBULIZADOR | Sun Pharmaceutical Industries (Europe) B.V. | 23/12/2026 07:56 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/82287/FT_82287.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/82287/FT_82287.html) |
+| 86116 | SEPTOLETE 3 MG/1 MG PASTILLAS PARA CHUPAR SABOR MIEL Y LIMON | Krka D.D. Novo Mesto | 23/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/86116/FT_86116.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/86116/FT_86116.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/86116/P_86116.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/86116/P_86116.html) |
+| 91240 | RESOTRAN 540 MG/ML SUSPENSION INYECTABLE | Sanochemia Pharmazeutika Gmbh | 23/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/91240/P_91240.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91240/P_91240.html) |
+| 63609 | JUANOLGAR 3 mg PASTILLAS PARA CHUPAR SABOR MENTA | Angelini Pharma Espana S.L. | 23/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/63609/FT_63609.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/63609/FT_63609.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/63609/P_63609.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/63609/P_63609.html) |
+| 66467 | JUANOLGAR 3 mg PASTILLAS PARA CHUPAR SABOR LIMON | Angelini Pharma Espana S.L. | 23/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/66467/FT_66467.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/66467/FT_66467.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/66467/P_66467.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/66467/P_66467.html) |
+| 73980 | JUANOLGAR 3 mg PASTILLAS PARA CHUPAR SABOR EUCALIPTO | Angelini Pharma Espana S.L. | 23/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/73980/FT_73980.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/73980/FT_73980.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/73980/P_73980.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/73980/P_73980.html) |
+| 73982 | JUANOLGAR 3 mg PASTILLAS PARA CHUPAR SABOR NARANJA-MIEL | Angelini Pharma Espana S.L. | 23/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/73982/FT_73982.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/73982/FT_73982.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/73982/P_73982.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/73982/P_73982.html) |
+| 82405 | IBUPROFENO WINADOL 200 MG SUSPENSION ORAL | Farmalider S.A. | 23/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/82405/P_82405.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/82405/P_82405.html) |
+| 82430 | IBUPROFENO WINADOL 100 MG SUSPENSION ORAL | Farmalider S.A. | 23/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/82430/P_82430.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/82430/P_82430.html) |
+| 82431 | IBUPROFENO CODRAMOL 100 MG SUSPENSION ORAL | Farmalider S.A. | 23/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/82431/P_82431.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/82431/P_82431.html) |
+| 82969 | ISZEMA 1 MG/G EMULSION CUTANEA | Isdin S.A. | 23/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/82969/FT_82969.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/82969/FT_82969.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/82969/P_82969.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/82969/P_82969.html) |
+| 87965 | MENOPUR 600 UI SOLUCION INYECTABLE EN PLUMA PRECARGADA | Ferring S.A.U. | 23/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/87965/P_87965.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/87965/P_87965.html) |
+| 87966 | MENOPUR 1200 UI SOLUCION INYECTABLE EN PLUMA PRECARGADA | Ferring S.A.U. | 23/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/87966/P_87966.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/87966/P_87966.html) |
+| 48828 | DEPAKINE 200 mg/ml SOLUCION ORAL | Sanofi Aventis S.A. | 23/12/2026 07:55 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/48828/P_48828.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/48828/P_48828.html) |
+| 64405 | CEFTRIAXONA REIG JOFRE 1G POLVO Y SOLUCIÓN PARA SOLUCIÓN INYECTABLE INTRAMUSCULAR EFG | Laboratorio Reig Jofre, S.A. | 23/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/64405/FT_64405.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/64405/FT_64405.html) |
+| 64950 | CEFTRIAXONA SALA 2 G POLVO PARA SOLUCIÓN INYECTABLE Y PARA PERFUSIÓN EFG | Laboratorio Reig Jofre, S.A. | 23/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/64950/FT_64950.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/64950/FT_64950.html) |
+| 64951 | CEFTRIAXONA SALA 1 G POLVO PARA SOLUCIÓN INYECTABLE Y PARA PERFUSIÓN EFG | Laboratorio Reig Jofre, S.A. | 23/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/64951/FT_64951.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/64951/FT_64951.html) |
+| 67871 | CEFTAZIDIMA SALA 1.000 mg POLVO PARA SOLUCION PARA PERFUSION EFG | Laboratorio Reig Jofre, S.A. | 23/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/67871/FT_67871.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/67871/FT_67871.html) |
+| 67872 | CEFTAZIDIMA SALA 2.000 mg POLVO PARA SOLUCION PARA PERFUSION EFG | Laboratorio Reig Jofre, S.A. | 23/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/67872/FT_67872.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/67872/FT_67872.html) |
+| 67873 | CEFTAZIDIMA SALA 1.000 mg POLVO PARA SOLUCION INYECTABLE EFG | Laboratorio Reig Jofre, S.A. | 23/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/67873/FT_67873.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/67873/FT_67873.html) |
+| 80915 | CEFEPIMA SALA 1 G POLVO PARA SOLUCION INYECTABLE Y PARA PERFUSION EFG | Laboratorio Reig Jofre, S.A. | 23/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/80915/FT_80915.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/80915/FT_80915.html) |
+| 80919 | CEFEPIMA SALA 2 G POLVO PARA SOLUCION INYECTABLE Y PARA PERFUSION EFG | Laboratorio Reig Jofre, S.A. | 23/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/80919/FT_80919.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/80919/FT_80919.html) |
+| 86700 | CARBIDOPA/LEVODOPA KERN PHARMA 25 MG/100 MG COMPRIMIDOS EFG | Kern Pharma S.L. | 23/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/86700/FT_86700.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/86700/FT_86700.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/86700/P_86700.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/86700/P_86700.html) |
+| 65614 | AZITROMICINA KORHISPANA 500 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Korhispana S.L. | 23/12/2026 07:55 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/65614/P_65614.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/65614/P_65614.html) |
+| 87837 | IBUPROFENO RAPID STADAPHARM 400 MG CAPSULAS BLANDAS | Laboratorio Stada S.L. | 23/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/87837/FT_87837.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/87837/FT_87837.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/87837/P_87837.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/87837/P_87837.html) |
+| 63535 | GADOVIST 1 mmol/ml SOLUCION INYECTABLE EN VIAL | Bayer Hispania S.L. | 23/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/63535/FT_63535.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/63535/FT_63535.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/63535/P_63535.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/63535/P_63535.html) |
+| 77288 | GALANTAMINA CINFA 8 MG CAPSULAS DURAS DE LIBERACION PROLONGADA EFG | Laboratorios Cinfa S.A. | 23/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/77288/FT_77288.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/77288/FT_77288.html) |
+| 77289 | GALANTAMINA CINFA 16 MG CAPSULAS DURAS DE LIBERACION PROLONGADA EFG | Laboratorios Cinfa S.A. | 23/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/77289/FT_77289.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/77289/FT_77289.html) |
+| 77290 | GALANTAMINA CINFA 24 MG CAPSULAS DURAS DE LIBERACION PROLONGADA EFG | Laboratorios Cinfa S.A. | 23/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/77290/FT_77290.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/77290/FT_77290.html) |
+| 84717 | ESLICARBAZEPINA CINFA 800 MG COMPRIMIDOS EFG | Laboratorios Cinfa S.A. | 23/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/84717/FT_84717.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/84717/FT_84717.html) |
 | 66203 | XICIL 1500 MG POLVO PARA SOLUCIÓN ORAL EFG | Cooper Consumer Health B.V. | 22/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/66203/P_66203.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/66203/P_66203.html) |
 | 73130 | VALSARTAN/HIDROCLOROTIAZIDA PHARMAKERN 160 mg/25 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Kern Pharma S.L. | 22/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/73130/FT_73130.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/73130/FT_73130.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/73130/P_73130.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/73130/P_73130.html) |
 | 73131 | VALSARTAN/HIDROCLOROTIAZIDA PHARMAKERN 80 mg/12,5 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Kern Pharma S.L. | 22/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/73131/FT_73131.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/73131/FT_73131.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/73131/P_73131.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/73131/P_73131.html) |
 | 73493 | VALSARTAN/HIDROCLOROTIAZIDA PHARMAKERN 320 mg/12,5 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Kern Pharma S.L. | 22/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/73493/FT_73493.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/73493/FT_73493.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/73493/P_73493.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/73493/P_73493.html) |
-| 75228 | VALSARTAN/HIDROCLOROTIAZIDA PHARMAKERN 320/12.5 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Kern Pharma S.L. | 22/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/75228/FT_75228.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/75228/FT_75228.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/75228/P_75228.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/75228/P_75228.html) |
-| 75229 | VALSARTAN/HIDROCLOROTIAZIDA PHARMAKERN 320/25 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Kern Pharma S.L. | 22/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/75229/FT_75229.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/75229/FT_75229.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/75229/P_75229.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/75229/P_75229.html) |
-| 76039 | VALSARTAN/HIDROCLOROTIAZIDA PHARMAKERN 160/25 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Kern Pharma S.L. | 22/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/76039/FT_76039.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/76039/FT_76039.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/76039/P_76039.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/76039/P_76039.html) |
-| 76040 | VALSARTAN/HIDROCLOROTIAZIDA PHARMAKERN 160/12.5 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Kern Pharma S.L. | 22/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/76040/FT_76040.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/76040/FT_76040.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/76040/P_76040.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/76040/P_76040.html) |
-| 76042 | VALSARTAN/HIDROCLOROTIAZIDA PHARMAKERN 80/12.5 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Kern Pharma S.L. | 22/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/76042/FT_76042.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/76042/FT_76042.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/76042/P_76042.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/76042/P_76042.html) |
+| 75228 | VALSARTAN/HIDROCLOROTIAZIDA KERN PHARMA 320/12,5 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Kern Pharma S.L. | 22/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/75228/FT_75228.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/75228/FT_75228.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/75228/P_75228.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/75228/P_75228.html) |
+| 75229 | VALSARTAN/HIDROCLOROTIAZIDA KERN PHARMA 320/25 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Kern Pharma S.L. | 22/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/75229/FT_75229.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/75229/FT_75229.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/75229/P_75229.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/75229/P_75229.html) |
+| 76039 | VALSARTAN/HIDROCLOROTIAZIDA KERN PHARMA 160/25 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Kern Pharma S.L. | 22/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/76039/FT_76039.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/76039/FT_76039.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/76039/P_76039.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/76039/P_76039.html) |
+| 76040 | VALSARTAN/HIDROCLOROTIAZIDA KERN PHARMA 160/12,5 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Kern Pharma S.L. | 22/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/76040/FT_76040.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/76040/FT_76040.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/76040/P_76040.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/76040/P_76040.html) |
+| 76042 | VALSARTAN/HIDROCLOROTIAZIDA KERN PHARMA 80/12,5 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Kern Pharma S.L. | 22/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/76042/FT_76042.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/76042/FT_76042.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/76042/P_76042.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/76042/P_76042.html) |
 | 91861 | VORTIOXETINA TOWA 20 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Towa Pharmaceutical S.A. | 22/12/2026 07:56 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/91861/FT_91861.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/91861/FT_91861.html) |
 | 91871 | SCADERM 100 MG/G EMULSION CUTANEA | Mibe Pharma España S.L.U. | 22/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/91871/FT_91871.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/91871/FT_91871.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/91871/P_91871.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91871/P_91871.html) |
 | 91872 | SCADERM 250 MG/G EMULSIÓN CUTÁNEA | Mibe Pharma España S.L.U. | 22/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/91872/FT_91872.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/91872/FT_91872.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/91872/P_91872.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91872/P_91872.html) |
