@@ -1,17 +1,17 @@
 # ConkoSafe IA — Cambios en Ficha Técnica y Prospecto (CIMA / AEMPS)
 
-**Generado:** 23/12/2026 19:43 UTC  
-**Periodo:** 23/06/2026 → 23/12/2026 (últimos 183 días)  
+**Generado:** 24/12/2026 19:44 UTC  
+**Periodo:** 23/06/2026 → 24/12/2026 (últimos 184 días)  
 **Fuente:** [CIMA — AEMPS (registroCambios)](https://cima.aemps.es/cima/rest/registroCambios)
 
 ## Resumen
 
 | Categoría | Cantidad |
 |---|---:|
-| Solo Ficha Técnica | 2164 |
-| Solo Prospecto | 3379 |
-| FT + Prospecto (ambos) | 9830 |
-| **TOTAL con FT o Prospecto** | **15373** |
+| Solo Ficha Técnica | 2166 |
+| Solo Prospecto | 3383 |
+| FT + Prospecto (ambos) | 9844 |
+| **TOTAL con FT o Prospecto** | **15393** |
 
 Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 
@@ -23,7 +23,7 @@ Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 - Teva Pharma S.L.U. — 530 cambio(s)
 - Laboratorio Stada S.L. — 520 cambio(s)
 - Sandoz Farmaceutica S.A. — 505 cambio(s)
-- Kern Pharma S.L. — 430 cambio(s)
+- Kern Pharma S.L. — 437 cambio(s)
 - Aurovitas Spain, S.A.U. — 330 cambio(s)
 - Laboratorios Alter S.A. — 320 cambio(s)
 - Teva B.V. — 299 cambio(s)
@@ -32,6 +32,26 @@ Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 
 | Nº Registro | Medicamento | Laboratorio | Fecha | Tipo | Cambio | Enlaces |
 |---|---|---|---|---|---|---|
+| 34053 | TERRACORTRIL 5 MG/G + 10 MG/G + 10.000 UI/G POMADA ÓTICO OFTÁLMICA | Farmasierra Laboratorios S.L. | 24/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/34053/FT_34053.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/34053/FT_34053.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/34053/P_34053.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/34053/P_34053.html) |
+| 41198 | TERRAMICINA 10 MG/G POMADA OFTÁLMICA | Farmasierra Laboratorios S.L. | 24/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/41198/FT_41198.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/41198/FT_41198.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/41198/P_41198.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/41198/P_41198.html) |
+| 86765 | TIDIMAZ 20 MG/ML + 5 MG/ML COLIRIO EN SOLUCION | Brill Pharma S.L. | 24/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/86765/P_86765.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/86765/P_86765.html) |
+| 89121 | SUGAMMADEX AGUETTANT 10 MG/ML SOLUCION INYECTABLE EN JERINGA PRECARGADA | Laboratoire Aguettant | 24/12/2026 07:56 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/89121/FT_89121.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/89121/FT_89121.html) |
+| 89122 | SUGAMMADEX AGUETTANT 50 MG/ML SOLUCION INYECTABLE EN JERINGA PRECARGADA | Laboratoire Aguettant | 24/12/2026 07:56 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/89122/FT_89122.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/89122/FT_89122.html) |
+| 85449 | LENALIDOMIDA KERN PHARMA 25 MG CAPSULAS DURAS EFG | Kern Pharma S.L. | 24/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/85449/FT_85449.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/85449/FT_85449.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/85449/P_85449.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/85449/P_85449.html) |
+| 85450 | LENALIDOMIDA KERN PHARMA 5 MG CAPSULAS DURAS EFG | Kern Pharma S.L. | 24/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/85450/FT_85450.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/85450/FT_85450.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/85450/P_85450.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/85450/P_85450.html) |
+| 85451 | LENALIDOMIDA KERN PHARMA 7,5 MG CAPSULAS DURAS EFG | Kern Pharma S.L. | 24/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/85451/FT_85451.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/85451/FT_85451.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/85451/P_85451.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/85451/P_85451.html) |
+| 85452 | LENALIDOMIDA KERN PHARMA 10 MG CAPSULAS DURAS EFG | Kern Pharma S.L. | 24/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/85452/FT_85452.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/85452/FT_85452.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/85452/P_85452.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/85452/P_85452.html) |
+| 85453 | LENALIDOMIDA KERN PHARMA 15 MG CAPSULAS DURAS EFG | Kern Pharma S.L. | 24/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/85453/FT_85453.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/85453/FT_85453.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/85453/P_85453.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/85453/P_85453.html) |
+| 85454 | LENALIDOMIDA KERN PHARMA 2,5 MG CAPSULAS DURAS EFG | Kern Pharma S.L. | 24/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/85454/FT_85454.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/85454/FT_85454.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/85454/P_85454.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/85454/P_85454.html) |
+| 85455 | LENALIDOMIDA KERN PHARMA 20 MG CAPSULAS DURAS EFG | Kern Pharma S.L. | 24/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/85455/FT_85455.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/85455/FT_85455.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/85455/P_85455.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/85455/P_85455.html) |
+| 86750 | GABAPENTINA COMBIX 600 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Laboratorios Combix S.L.U. | 24/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/86750/FT_86750.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/86750/FT_86750.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/86750/P_86750.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/86750/P_86750.html) |
+| 86751 | GABAPENTINA COMBIX 800 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Laboratorios Combix S.L.U. | 24/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/86751/FT_86751.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/86751/FT_86751.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/86751/P_86751.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/86751/P_86751.html) |
+| 77353 | FEMLAX 10 G POLVO PARA SOLUCION ORAL EN SOBRES | Casen Recordati S.L. | 24/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/77353/FT_77353.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/77353/FT_77353.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/77353/P_77353.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/77353/P_77353.html) |
+| 75317 | DONEPEZILO QUALIGEN 10 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Neuraxpharm Spain S.L. | 24/12/2026 07:55 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/75317/P_75317.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/75317/P_75317.html) |
+| 75321 | DONEPEZILO QUALIGEN 5 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Neuraxpharm Spain S.L. | 24/12/2026 07:55 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/75321/P_75321.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/75321/P_75321.html) |
+| 86764 | DIMAZ 20 MG/ML COLIRIO EN SOLUCION | Brill Pharma S.L. | 24/12/2026 07:55 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/86764/P_86764.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/86764/P_86764.html) |
+| 61601 | VAQTA 50 UNIDADES/1ml SUSPENSION INYECTABLE EN JERINGA PRECARGADA | Merck Sharp & Dohme De Espana S.A. | 24/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/61601/FT_61601.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/61601/FT_61601.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/61601/P_61601.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/61601/P_61601.html) |
+| 61602 | VAQTA 25 UNIDADES/0,5ml SUSPENSION INYECTABLE EN JERINGA PRECARGADA | Merck Sharp & Dohme De Espana S.A. | 24/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/61602/FT_61602.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/61602/FT_61602.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/61602/P_61602.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/61602/P_61602.html) |
 | 82287 | TOBRAMICINA SUN 300 MG/5 ML SOLUCION PARA INHALACION POR NEBULIZADOR | Sun Pharmaceutical Industries (Europe) B.V. | 23/12/2026 07:56 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/82287/FT_82287.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/82287/FT_82287.html) |
 | 86116 | SEPTOLETE 3 MG/1 MG PASTILLAS PARA CHUPAR SABOR MIEL Y LIMON | Krka D.D. Novo Mesto | 23/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/86116/FT_86116.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/86116/FT_86116.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/86116/P_86116.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/86116/P_86116.html) |
 | 91240 | RESOTRAN 540 MG/ML SUSPENSION INYECTABLE | Sanochemia Pharmazeutika Gmbh | 23/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/91240/P_91240.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91240/P_91240.html) |

@@ -1,7 +1,14 @@
 {
-  "actualizado": "2026-12-23T19:43:43Z",
-  "latest": "cima_20261223.json",
+  "actualizado": "2026-12-24T19:44:46Z",
+  "latest": "cima_20261224.json",
   "fechas": [
+    {
+      "codigo": "20261224",
+      "fecha": "2026-12-24",
+      "total": 1045,
+      "archivo": "cima_20261224.json",
+      "excel": "ConkosafeIA_Regulatorio_20261224.xlsx"
+    },
     {
       "codigo": "20261223",
       "fecha": "2026-12-23",
