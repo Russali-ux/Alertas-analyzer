@@ -1,19 +1,19 @@
 {
-  "generado": "2026-12-24T19:44:47Z",
-  "generado_str": "24/12/2026 19:44 UTC",
+  "generado": "2026-12-25T19:29:56Z",
+  "generado_str": "25/12/2026 19:29 UTC",
   "fecha_codigo": "ACUMULADO",
   "periodo": {
     "desde": "23/06/2026",
-    "hasta": "24/12/2026",
-    "dias": 184
+    "hasta": "25/12/2026",
+    "dias": 185
   },
   "excel": "ConkosafeIA_Regulatorio_ACUMULADO.xlsx",
   "markdown": "../summaries/cima_ACUMULADO.md",
   "stats": {
-    "total": 15393,
+    "total": 15401,
     "solo_ft": 2166,
     "solo_prosp": 3383,
-    "ambos": 9844,
+    "ambos": 9852,
     "top_labs": [
       {
         "lab": "Teva Gmbh",
@@ -29,7 +29,7 @@
       },
       {
         "lab": "Teva Pharma S.L.U.",
-        "n": 530
+        "n": 533
       },
       {
         "lab": "Laboratorio Stada S.L.",
@@ -58,6 +58,126 @@
     ]
   },
   "registros": [
+    {
+      "nreg": "91890",
+      "nombre": "FAMOTIDINA VEGAL 40 MG COMPRIMIDOS RECUBIERTOS CON PELICULA",
+      "lab": "Vegal Farmaceutica S.L.",
+      "fecha": "25/12/2026 07:56",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "both",
+      "has_ft": true,
+      "has_prosp": true,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/91890/FT_91890.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/91890/FT_91890.html",
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/91890/P_91890.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/91890/P_91890.html"
+    },
+    {
+      "nreg": "91891",
+      "nombre": "FAMOTIDINA VEGAL 20 MG COMPRIMIDOS RECUBIERTOS CON PELICULA",
+      "lab": "Vegal Farmaceutica S.L.",
+      "fecha": "25/12/2026 07:56",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "both",
+      "has_ft": true,
+      "has_prosp": true,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/91891/FT_91891.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/91891/FT_91891.html",
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/91891/P_91891.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/91891/P_91891.html"
+    },
+    {
+      "nreg": "91887",
+      "nombre": "ELTROMBOPAG GALENICUM VITAE 50 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG",
+      "lab": "Galenicum Vitae S.L.U.",
+      "fecha": "25/12/2026 07:56",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "both",
+      "has_ft": true,
+      "has_prosp": true,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/91887/FT_91887.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/91887/FT_91887.html",
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/91887/P_91887.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/91887/P_91887.html"
+    },
+    {
+      "nreg": "91888",
+      "nombre": "ELTROMBOPAG GALENICUM VITAE 75 MG COMPRIMIDOS RECUBIERTOS CON PELÍCULA EFG",
+      "lab": "Galenicum Vitae S.L.U.",
+      "fecha": "25/12/2026 07:56",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "both",
+      "has_ft": true,
+      "has_prosp": true,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/91888/FT_91888.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/91888/FT_91888.html",
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/91888/P_91888.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/91888/P_91888.html"
+    },
+    {
+      "nreg": "91892",
+      "nombre": "DEXMEDETOMIDINA NORIDEM 100 MICROGRAMOS/ML CONCENTRADO PARA SOLUCION PARA PERFUSION EFG",
+      "lab": "Noridem Enterprises Limited",
+      "fecha": "25/12/2026 07:56",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "both",
+      "has_ft": true,
+      "has_prosp": true,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/91892/FT_91892.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/91892/FT_91892.html",
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/91892/P_91892.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/91892/P_91892.html"
+    },
+    {
+      "nreg": "91893",
+      "nombre": "AMOXICILINA TEVAGEN 500 MG COMPRIMIDOS EFG",
+      "lab": "Teva Pharma S.L.U.",
+      "fecha": "25/12/2026 07:55",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "both",
+      "has_ft": true,
+      "has_prosp": true,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/91893/FT_91893.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/91893/FT_91893.html",
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/91893/P_91893.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/91893/P_91893.html"
+    },
+    {
+      "nreg": "91894",
+      "nombre": "AMOXICILINA TEVAGEN 750 MG COMPRIMIDOS EFG",
+      "lab": "Teva Pharma S.L.U.",
+      "fecha": "25/12/2026 07:55",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "both",
+      "has_ft": true,
+      "has_prosp": true,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/91894/FT_91894.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/91894/FT_91894.html",
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/91894/P_91894.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/91894/P_91894.html"
+    },
+    {
+      "nreg": "91895",
+      "nombre": "AMOXICILINA TEVAGEN 1000 MG COMPRIMIDOS EFG",
+      "lab": "Teva Pharma S.L.U.",
+      "fecha": "25/12/2026 07:55",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "both",
+      "has_ft": true,
+      "has_prosp": true,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/91895/FT_91895.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/91895/FT_91895.html",
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/91895/P_91895.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/91895/P_91895.html"
+    },
     {
       "nreg": "34053",
       "nombre": "TERRACORTRIL 5 MG/G + 10 MG/G + 10.000 UI/G POMADA ÓTICO OFTÁLMICA",

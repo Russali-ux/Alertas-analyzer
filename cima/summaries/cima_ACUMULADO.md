@@ -1,7 +1,7 @@
 # ConkoSafe IA — Cambios en Ficha Técnica y Prospecto (CIMA / AEMPS)
 
-**Generado:** 24/12/2026 19:44 UTC  
-**Periodo:** 23/06/2026 → 24/12/2026 (últimos 184 días)  
+**Generado:** 25/12/2026 19:29 UTC  
+**Periodo:** 23/06/2026 → 25/12/2026 (últimos 185 días)  
 **Fuente:** [CIMA — AEMPS (registroCambios)](https://cima.aemps.es/cima/rest/registroCambios)
 
 ## Resumen
@@ -10,8 +10,8 @@
 |---|---:|
 | Solo Ficha Técnica | 2166 |
 | Solo Prospecto | 3383 |
-| FT + Prospecto (ambos) | 9844 |
-| **TOTAL con FT o Prospecto** | **15393** |
+| FT + Prospecto (ambos) | 9852 |
+| **TOTAL con FT o Prospecto** | **15401** |
 
 Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 
@@ -20,7 +20,7 @@ Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 - Teva Gmbh — 800 cambio(s)
 - Laboratorios Cinfa S.A. — 687 cambio(s)
 - Laboratorios Normon S.A. — 634 cambio(s)
-- Teva Pharma S.L.U. — 530 cambio(s)
+- Teva Pharma S.L.U. — 533 cambio(s)
 - Laboratorio Stada S.L. — 520 cambio(s)
 - Sandoz Farmaceutica S.A. — 505 cambio(s)
 - Kern Pharma S.L. — 437 cambio(s)
@@ -32,6 +32,14 @@ Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 
 | Nº Registro | Medicamento | Laboratorio | Fecha | Tipo | Cambio | Enlaces |
 |---|---|---|---|---|---|---|
+| 91890 | FAMOTIDINA VEGAL 40 MG COMPRIMIDOS RECUBIERTOS CON PELICULA | Vegal Farmaceutica S.L. | 25/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/91890/FT_91890.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/91890/FT_91890.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/91890/P_91890.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91890/P_91890.html) |
+| 91891 | FAMOTIDINA VEGAL 20 MG COMPRIMIDOS RECUBIERTOS CON PELICULA | Vegal Farmaceutica S.L. | 25/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/91891/FT_91891.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/91891/FT_91891.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/91891/P_91891.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91891/P_91891.html) |
+| 91887 | ELTROMBOPAG GALENICUM VITAE 50 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Galenicum Vitae S.L.U. | 25/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/91887/FT_91887.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/91887/FT_91887.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/91887/P_91887.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91887/P_91887.html) |
+| 91888 | ELTROMBOPAG GALENICUM VITAE 75 MG COMPRIMIDOS RECUBIERTOS CON PELÍCULA EFG | Galenicum Vitae S.L.U. | 25/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/91888/FT_91888.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/91888/FT_91888.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/91888/P_91888.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91888/P_91888.html) |
+| 91892 | DEXMEDETOMIDINA NORIDEM 100 MICROGRAMOS/ML CONCENTRADO PARA SOLUCION PARA PERFUSION EFG | Noridem Enterprises Limited | 25/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/91892/FT_91892.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/91892/FT_91892.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/91892/P_91892.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91892/P_91892.html) |
+| 91893 | AMOXICILINA TEVAGEN 500 MG COMPRIMIDOS EFG | Teva Pharma S.L.U. | 25/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/91893/FT_91893.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/91893/FT_91893.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/91893/P_91893.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91893/P_91893.html) |
+| 91894 | AMOXICILINA TEVAGEN 750 MG COMPRIMIDOS EFG | Teva Pharma S.L.U. | 25/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/91894/FT_91894.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/91894/FT_91894.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/91894/P_91894.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91894/P_91894.html) |
+| 91895 | AMOXICILINA TEVAGEN 1000 MG COMPRIMIDOS EFG | Teva Pharma S.L.U. | 25/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/91895/FT_91895.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/91895/FT_91895.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/91895/P_91895.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91895/P_91895.html) |
 | 34053 | TERRACORTRIL 5 MG/G + 10 MG/G + 10.000 UI/G POMADA ÓTICO OFTÁLMICA | Farmasierra Laboratorios S.L. | 24/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/34053/FT_34053.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/34053/FT_34053.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/34053/P_34053.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/34053/P_34053.html) |
 | 41198 | TERRAMICINA 10 MG/G POMADA OFTÁLMICA | Farmasierra Laboratorios S.L. | 24/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/41198/FT_41198.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/41198/FT_41198.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/41198/P_41198.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/41198/P_41198.html) |
 | 86765 | TIDIMAZ 20 MG/ML + 5 MG/ML COLIRIO EN SOLUCION | Brill Pharma S.L. | 24/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/86765/P_86765.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/86765/P_86765.html) |
