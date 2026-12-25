@@ -21,3 +21,6 @@ Thumbs.db
 
 # Logs
 *.log
+
+# MedDRA (terminología con licencia): los términos viven solo en Supabase
+ema_prac/data/ema_terminos_medicos.json

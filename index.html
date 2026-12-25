@@ -672,6 +672,7 @@ header p{font-size:11.5px;color:rgba(255,255,255,.55);margin-top:2px;letter-spac
             <th>Acceso Prod/Titular</th>
             <th>Acceso India</th>
             <th>Acceso BCS</th>
+            <th>Acceso EMA</th>
             <th>Registrado</th>
             <th>Último acceso</th>
             <th>Acción</th>
@@ -1718,11 +1719,11 @@ document.addEventListener('keydown', e => {
 ════════════════════════════════════════════ */
 async function cargarUsuarios() {
   const tbody = document.getElementById('usersTbody');
-  tbody.innerHTML = `<tr><td colspan="14"><div class="state-box"><div class="state-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div>Cargando usuarios…</div></div></td></tr>`;
+  tbody.innerHTML = `<tr><td colspan="15"><div class="state-box"><div class="state-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg></div><div>Cargando usuarios…</div></div></td></tr>`;
 
   const { data, error } = await sb.from(TABLE_PERFILES).select('*').order('creado_en', { ascending: false });
   if (error) {
-    tbody.innerHTML = `<tr><td colspan="14"><div class="state-box"><div class="state-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div><div>${error.message}</div></div></td></tr>`;
+    tbody.innerHTML = `<tr><td colspan="15"><div class="state-box"><div class="state-icon"><svg class="ico" viewBox="0 0 24 24" aria-hidden="true"><path d="M10.3 3.9 1.8 18a2 2 0 0 0 1.7 3h17a2 2 0 0 0 1.7-3L13.7 3.9a2 2 0 0 0-3.4 0z"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></div><div>${error.message}</div></div></td></tr>`;
     return;
   }
   usuarios = data || [];
@@ -1782,6 +1783,12 @@ async function cargarUsuarios() {
       <td>
         <label class="cima-toggle" title="${u.acceso_bcs ? 'Acceso BCS activo' : 'Acceso BCS desactivado'}">
           <input type="checkbox" ${u.acceso_bcs ? 'checked' : ''} onchange="cambiarAccesoBcs('${u.id}', this.checked, this)">
+          <span class="slider"></span>
+        </label>
+      </td>
+      <td>
+        <label class="cima-toggle" title="${u.acceso_ema_prac ? 'Acceso EMA activo' : 'Acceso EMA desactivado'}">
+          <input type="checkbox" ${u.acceso_ema_prac ? 'checked' : ''} onchange="cambiarAccesoEmaPrac('${u.id}', this.checked, this)">
           <span class="slider"></span>
         </label>
       </td>
@@ -1858,6 +1865,19 @@ async function cambiarAccesoBcs(userId, acceso, checkbox) {
   }
   const u = usuarios.find(x => x.id === userId);
   if (u) u.acceso_bcs = acceso;
+}
+
+async function cambiarAccesoEmaPrac(userId, acceso, checkbox) {
+  checkbox.disabled = true;
+  const { error } = await sb.rpc('admin_set_acceso_ema_prac', { target_id: userId, acceso });
+  checkbox.disabled = false;
+  if (error) {
+    alert('No se pudo actualizar el acceso a EMA PRAC: ' + error.message);
+    checkbox.checked = !acceso;
+    return;
+  }
+  const u = usuarios.find(x => x.id === userId);
+  if (u) u.acceso_ema_prac = acceso;
 }
 
 async function cambiarAccesoPavs(userId, acceso, checkbox) {

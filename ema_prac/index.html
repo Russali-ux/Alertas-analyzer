@@ -226,6 +226,28 @@
   #tablaAdicional tr.retirado td { color: var(--muted); }
   #tablaAdicional tr.retirado td.tit a { text-decoration: line-through; color: var(--muted); }
 
+  /* ── Vista Términos médicos (IME / DME) ── */
+  #tablaCompara { font-size: 13px; }
+  #tablaCompara th[scope=row] { text-align: left; vertical-align: top; padding: 9px 10px; width: 130px; color: var(--navy); border-bottom: 1px solid var(--border); }
+  #tablaCompara thead th { position: static; cursor: default; font-size: 13px; width: 44%; }
+  #tablaCompara thead th:first-child { width: 130px; }
+  #tablaCompara thead th:hover { background: var(--navy); }
+  #tablaCompara td { line-height: 1.5; padding: 9px 10px; }
+  .tm-ej { font: inherit; font-size: 12px; border: 1px solid var(--border); background: #fff; color: var(--teal); border-radius: 999px; padding: 3px 10px; margin: 2px 4px 2px 0; cursor: pointer; }
+  .tm-ej:hover { background: #EEF2FA; }
+  .tm-scroll { overflow-x: auto; }
+  .tm-dme { display: inline-block; font-size: 10.5px; font-weight: bold; background: #FEE2E2; color: #991B1B; border-radius: 10px; padding: 1px 7px; margin: 0 3px 3px 0; }
+  .tm-soc { display: inline-block; font-size: 10.5px; font-weight: bold; background: #EDE9FE; color: #5B21B6; border-radius: 10px; padding: 1px 7px; margin: 0 3px 3px 0; }
+  .tm-new { display: inline-block; font-size: 10.5px; font-weight: bold; background: var(--eu-gold); color: #3b2f00; border-radius: 10px; padding: 1px 7px; margin: 0 3px 3px 0; }
+  #tablaTerminos { min-width: 820px; }
+  #tablaTerminos thead th .arr { opacity: .6; margin-left: 4px; font-size: 10px; }
+  #tablaTerminos td.cod { font-variant-numeric: tabular-nums; color: var(--muted); white-space: nowrap; }
+  #tablaTerminos td .sum { color: var(--muted); font-size: 11.5px; margin-top: 2px; }
+  #tablaTerminos details { font-size: 11.5px; color: var(--muted); margin-top: 3px; max-width: 560px; }
+  #tablaTerminos summary, #tmElim summary { cursor: pointer; color: var(--teal); }
+  #tmElim { margin-top: 12px; font-size: 12.5px; }
+  #tmElim li { margin: 4px 0; }
+
   .modal-body pre { white-space: pre-wrap; word-break: break-word; font-family: 'Segoe UI', Arial, sans-serif; font-size: 12.5px; line-height: 1.5; margin: 0; }
 </style>
 </head>
@@ -233,7 +255,7 @@
 <header>
   <div>
     <h1>Monitor EMA — PRAC, Arbitrajes y Noticias</h1>
-    <p>ConkoSafe IA · Agendas, minutas y recomendaciones del PRAC + arbitrajes (referrals) + seguimiento adicional ▼ + noticias de la EMA · Datos en vivo desde Supabase</p>
+    <p>ConkoSafe IA · Agendas, minutas y recomendaciones del PRAC + arbitrajes (referrals) + seguimiento adicional ▼ + noticias de la EMA + términos médicos IME/DME · Datos en vivo desde Supabase</p>
   </div>
   <a class="back" href="../">← Volver al panel principal</a>
 </header>
@@ -257,6 +279,9 @@
     </button>
     <button id="btnSeguimiento" onclick="cambiarFuente('seguimiento')">
       🎯 Seguimiento de señales <span class="sub">GVP IX Rev 2 · señal → FT UE → Perú</span>
+    </button>
+    <button id="btnTerminos" onclick="cambiarFuente('terminos')">
+      📚 Términos médicos <span class="sub">Listas IME y DME · AESI vs. IME</span>
     </button>
   </div>
 
@@ -504,6 +529,88 @@
         </table>
       </div>
       <p class="count-note" id="maFuente"></p>
+    </div>
+  </div>
+
+  <!-- ── Bloque Términos médicos (IME / DME) ── -->
+  <div id="blockTerminos" style="display:none">
+    <div class="kpis">
+      <div class="kpi"><div class="label">Términos IME</div><div class="value" id="tmKpiIme">—</div></div>
+      <div class="kpi"><div class="label">De ellos, DME</div><div class="value" id="tmKpiDme" style="color:#991B1B">—</div></div>
+      <div class="kpi"><div class="label">Añadidos en la versión</div><div class="value" id="tmKpiNuevos">—</div></div>
+      <div class="kpi"><div class="label">Eliminados en la versión</div><div class="value" id="tmKpiElim">—</div></div>
+      <div class="kpi"><div class="label">Versión MedDRA</div><div class="value" id="tmKpiVer" style="font-size:16px">—</div></div>
+    </div>
+    <div class="card" style="margin-bottom:28px">
+      <h2>Comparativo: AESI vs. IME</h2>
+      <div class="tm-scroll">
+      <table id="tablaCompara">
+        <thead><tr><th scope="col">Característica</th>
+          <th scope="col">Evento Adverso de Interés Especial (AESI)</th>
+          <th scope="col">Acontecimiento Médico Importante (IME)</th></tr></thead>
+        <tbody>
+          <tr><th scope="row">Nombre en inglés</th><td><i>Adverse Event of Special Interest</i></td><td><i>Important Medical Event</i></td></tr>
+          <tr><th scope="row">Definición</th>
+            <td>Evento de interés científico y médico <b>específico de un producto</b> o programa, que se define por anticipado para vigilarlo de forma continua.</td>
+            <td>Término médico que se considera <b>grave por su propia naturaleza</b>, sin importar qué medicamento se use: puede poner en riesgo al paciente o requerir intervención para evitar un desenlace grave.</td></tr>
+          <tr><th scope="row">Alcance</th>
+            <td>Un fármaco, clase terapéutica, plataforma de vacuna o protocolo de estudio. No existe una lista única.</td>
+            <td>General y estandarizado: lista de la EMA (EudraVigilance Expert Working Group) con PT de MedDRA, actualizada dos veces al año.</td></tr>
+          <tr><th scope="row">Quién lo define</th>
+            <td>El titular o promotor, a menudo con la autoridad (protocolo, plan de gestión de riesgos).</td>
+            <td>La EMA. Es una guía, <b>no un requisito obligatorio</b>: el caso individual sigue necesitando juicio médico.</td></tr>
+          <tr><th scope="row">Gravedad</th>
+            <td>Puede ser grave o no grave.</td>
+            <td>Se clasifica normalmente como grave aunque no haya hospitalización, muerte ni otro criterio de gravedad.</td></tr>
+          <tr><th scope="row">Uso práctico</th>
+            <td>Seguimiento dirigido, cuestionarios específicos, comunicación rápida, sección propia en el IPS/PSUR o el PGR.</td>
+            <td>Apoyo para clasificar la gravedad de las notificaciones, analizar datos agregados y evaluar casos.</td></tr>
+          <tr><th scope="row">Ejemplos</th>
+            <td>Miocarditis tras vacunas de ARNm, síndrome de Guillain-Barré.<br>
+              <button type="button" class="tm-ej" data-pt="Myocarditis">Myocarditis</button><button type="button" class="tm-ej" data-pt="Guillain-Barre syndrome">Guillain-Barre syndrome</button></td>
+            <td>Infarto de miocardio, anafilaxia, falla hepática, ataque isquémico transitorio.<br>
+              <button type="button" class="tm-ej" data-pt="Myocardial infarction">Myocardial infarction</button><button type="button" class="tm-ej" data-pt="Anaphylactic reaction">Anaphylactic reaction</button><button type="button" class="tm-ej" data-pt="Hepatic failure">Hepatic failure</button><button type="button" class="tm-ej" data-pt="Transient ischaemic attack">Transient ischaemic attack</button></td></tr>
+        </tbody>
+      </table>
+      </div>
+      <p class="chart-hint" style="font-size:12px"><b>No son excluyentes:</b> un mismo evento puede ser AESI de un producto y además estar en la lista IME, como la miocarditis y el Guillain-Barré. Pulsa un ejemplo para verlo en el listado.</p>
+    </div>
+    <div class="card" id="tmLista">
+      <h2>Listado de términos preferidos (PT) de MedDRA</h2>
+      <div class="sg-info"><b>IME</b>: términos considerados graves por su naturaleza. <b>DME</b> (<i>Designated Medical Events</i>): subgrupo
+        de eventos graves asociados con frecuencia a medicamentos, que la EMA revisa siempre, sin depender del criterio estadístico, para no perder señales.</div>
+      <section class="nt-filtros" aria-label="Filtros de términos médicos">
+        <label class="wide">Buscar (término en inglés o código MedDRA; los DME también en español)
+          <input id="tmQ" type="search" placeholder="Ej.: hepatic failure, 10019663, anafilaxia…"></label>
+        <label>Lista
+          <select id="tmLst"><option value="">IME (todos)</option><option value="1">Solo DME</option><option value="2">Añadidos en la versión</option><option value="4">Cambio de SOC primario</option></select></label>
+        <label>Clasificación por órganos (SOC)
+          <select id="tmSoc"><option value="">Todas las SOC</option></select></label>
+      </section>
+      <div class="nt-bar">
+        <span class="count" id="tmCount" aria-live="polite"></span>
+        <button class="nt-btn" id="tmReset" type="button">Limpiar filtros</button>
+        <button class="nt-btn" id="tmCsv" type="button">⬇ CSV</button>
+        <span class="spacer"></span>
+        <label>Filas por página
+          <select id="tmPs"><option>25</option><option selected>50</option><option>100</option><option>500</option></select></label>
+        <button class="nt-btn" id="tmPrev" type="button" aria-label="Página anterior">‹</button>
+        <span id="tmPg"></span>
+        <button class="nt-btn" id="tmNext" type="button" aria-label="Página siguiente">›</button>
+      </div>
+      <div class="table-wrap" id="tmWrap">
+        <table id="tablaTerminos">
+          <thead><tr>
+            <th data-k="pt">Término preferido (PT)<span class="arr"></span></th>
+            <th data-k="codigo">Código MedDRA<span class="arr"></span></th>
+            <th data-k="soc">SOC primaria<span class="arr"></span></th>
+            <th>Lista</th>
+          </tr></thead>
+          <tbody id="tmBody"><tr><td colspan="4" class="state-note">Abre esta pestaña para cargar el listado…</td></tr></tbody>
+        </table>
+      </div>
+      <details id="tmElim"></details>
+      <p class="count-note" id="tmFuente"></p>
     </div>
   </div>
 
@@ -1640,10 +1747,13 @@ const Adicional = (() => {
   return { cargar };
 })();
 
+// Cliente con la sesión del panel principal. Se crea al usarlo, para no romper la página si el CDN falla.
+let _sbSesion = null;
+const clienteSesion = () => _sbSesion || (_sbSesion = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { storageKey: 'sb-alertas-digemid-auth' } }));
+
 // ── Seguimiento de señales (GVP IX Rev 2) — requiere sesión iniciada en el panel principal ──
 const Seguimiento = (() => {
-  let _sb = null;  // cliente creado al abrir la pestaña, para no romper la página si el CDN falla
-  const cli = () => _sb || (_sb = supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY, { auth: { storageKey: 'sb-alertas-digemid-auth' } }));
+  const cli = clienteSesion;
   const e = t => String(t ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const OPC = {
     ruta: [['variacion', 'Variación'], ['psur_psusa', 'PSUR / PSUSA'], ['problema_emergente', 'Problema de seguridad emergente'], ['sin_accion', 'Sin acción'], ['por_definir', 'Por definir']],
@@ -1782,7 +1892,134 @@ const Seguimiento = (() => {
   return { cargar };
 })();
 
-const FUENTES = { minutas: ['btnMinutas', 'blockMinutas'], recom: ['btnRecom', 'blockRecom'], arbitrajes: ['btnArbitrajes', 'blockArbitrajes'], adicional: ['btnAdicional', 'blockAdicional'], noticias: ['btnNoticias', 'blockNoticias'], seguimiento: ['btnSeguimiento', 'blockSeguimiento'] };
+// ── Términos médicos (listas IME y DME de la EMA) — requiere sesión: MedDRA es una terminología con licencia ──
+const Terminos = (() => {
+  const $ = id => document.getElementById(id);
+  const norm = t => String(t ?? '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  let D = [], FIL = [], META = null, cargado = false, cargando = null;
+  let sortK = 'pt', sortDir = 1, page = 0;
+
+  async function cargar() {
+    if (cargado) return;
+    if (cargando) return cargando;
+    $('tmBody').innerHTML = '<tr><td colspan="4" class="state-note">Cargando listado…</td></tr>';
+    cargando = (async () => {
+      try {
+        if (typeof supabase === 'undefined') throw new Error('no se pudo cargar la librería de Supabase');
+        const sb = clienteSesion();
+        const { data: { session } } = await sb.auth.getSession();
+        if (!session) { aviso('🔒 Inicia sesión en el <a href="../">panel principal</a> para ver el listado.'); return; }
+        const v = await sb.from('ema_terminos_medicos_version').select('version_meddra,total,ime,dme,eliminados').maybeSingle();
+        if (v.error) throw v.error;
+        if (!v.data) { aviso('🔒 Tu cuenta no tiene acceso al listado (pídelo a un administrador) o la lista aún no se ha cargado.'); return; }
+        const paginas = await Promise.all(Array.from({ length: Math.ceil(v.data.total / 1000) }, (_, i) =>
+          sb.from('ema_terminos_medicos').select('codigo,pt,soc,soc_es,dme,nuevo,cambio_soc,comentario_ema,es_orientativo')
+            .order('codigo').range(i * 1000, i * 1000 + 999)));
+        const fallo = paginas.find(p => p.error);
+        if (fallo) throw fallo.error;
+        preparar(v.data, paginas.flatMap(p => p.data));
+        cargado = true;
+        run();
+      } catch (e) {
+        const sinPermiso = e.code === '42501' || /jwt/i.test(`${e.code} ${e.message}`);
+        aviso(sinPermiso ? '🔒 Tu sesión venció o no permite ver el listado. Recarga la página o vuelve a iniciar sesión.'
+          : `Error cargando el listado: ${esc(e.message)}`);
+      } finally {
+        cargando = null;
+      }
+    })();
+    return cargando;
+  }
+
+  function aviso(html) { $('tmBody').innerHTML = `<tr><td colspan="4" class="state-note">${html}</td></tr>`; }
+
+  function preparar(j, filas) {
+    META = j;
+    // ind (suma): 1 = DME, 2 = añadido en esta versión, 4 = cambió de SOC primario
+    D = filas.map(f => ({
+      codigo: f.codigo, pt: f.pt, soc: f.soc_es, socEn: f.soc, ind: (f.dme ? 1 : 0) + (f.nuevo ? 2 : 0) + (f.cambio_soc ? 4 : 0),
+      com: f.comentario_ema, es: f.es_orientativo, _hay: norm(`${f.pt} ${f.codigo} ${f.es_orientativo || ''}`),
+    }));
+    const n = b => D.filter(r => r.ind & b).length;
+    const { ime, dme } = META;
+    $('tmKpiIme').textContent = D.length.toLocaleString('es-PE');
+    $('tmKpiDme').textContent = n(1);
+    $('tmKpiNuevos').textContent = n(2);
+    $('tmKpiElim').textContent = j.eliminados.length;
+    $('tmKpiVer').textContent = `${ime.meddra} · ${fmtFecha(ime.fecha)}`;
+    const porSoc = {};
+    D.forEach(r => { porSoc[r.soc] = (porSoc[r.soc] || 0) + 1; });
+    Object.keys(porSoc).sort((a, b) => a.localeCompare(b, 'es')).forEach(s => $('tmSoc').add(new Option(`${s} (${porSoc[s]})`, s)));
+    $('tmElim').innerHTML = `<summary>Términos eliminados en la versión ${esc(ime.meddra)} (${j.eliminados.length})</summary><ul>`
+      + j.eliminados.map(x => `<li><b>${esc(x.pt)}</b> (${esc(x.codigo)}) — ${esc(x.comentario)}</li>`).join('') + '</ul>';
+    $('tmFuente').innerHTML = `Fuente: <a class="src" href="${esc(ime.url)}" target="_blank" rel="noopener">EMA — ${esc(ime.titulo)} (${esc(ime.referencia)}) ↗</a>`
+      + ` · <a class="src" href="${esc(dme.url)}" target="_blank" rel="noopener">EMA — ${esc(dme.titulo)} (${esc(dme.referencia)}, ${fmtFecha(dme.fecha)}) ↗</a>`
+      + ' · <a class="src" href="https://www.ema.europa.eu/en/documents/other/inclusion-exclusion-criteria-important-medical-events-ime-list_en.pdf" target="_blank" rel="noopener">Criterios de inclusión y exclusión IME ↗</a>'
+      + ' · Los PT se muestran en inglés, como los publica la EMA. El español de los DME y de las SOC es orientativo, no la traducción oficial de MedDRA.';
+
+    let tm;
+    $('tmQ').addEventListener('input', () => { clearTimeout(tm); tm = setTimeout(() => { page = 0; run(); }, 150); });
+    ['tmLst', 'tmSoc'].forEach(id => $(id).addEventListener('change', () => { page = 0; run(); }));
+    $('tmPs').onchange = () => { page = 0; render(); };
+    $('tmPrev').onclick = () => { page--; render(); $('tmWrap').scrollTop = 0; };
+    $('tmNext').onclick = () => { page++; render(); $('tmWrap').scrollTop = 0; };
+    document.querySelectorAll('#tablaTerminos thead th[data-k]').forEach(th => th.onclick = () => {
+      const k = th.dataset.k;
+      if (k === sortK) sortDir *= -1; else { sortK = k; sortDir = 1; }
+      run();
+    });
+    $('tmReset').onclick = () => { ['tmQ', 'tmLst', 'tmSoc'].forEach(i => $(i).value = ''); page = 0; run(); };
+    $('tmCsv').onclick = csv;
+  }
+
+  document.querySelectorAll('.tm-ej').forEach(b => b.onclick = () => {
+    if (cargado) { $('tmLst').value = ''; $('tmSoc').value = ''; $('tmQ').value = b.dataset.pt; page = 0; run(); }
+    $('tmLista').scrollIntoView({ behavior: 'smooth' });
+  });
+
+  function run() {
+    const q = norm($('tmQ').value).trim(), words = q.split(/\s+/).filter(Boolean);
+    const lst = +$('tmLst').value, soc = $('tmSoc').value;
+    FIL = D.filter(r => words.every(w => r._hay.includes(w)) && (!lst || r.ind & lst) && (!soc || r.soc === soc));
+    // la coincidencia exacta va primero; luego, el orden elegido
+    const exacto = r => (q && norm(r.pt) === q ? 0 : 1);
+    FIL.sort((a, b) => exacto(a) - exacto(b) || a[sortK].localeCompare(b[sortK], 'es') * sortDir || a.pt.localeCompare(b.pt));
+    render();
+  }
+
+  function render() {
+    const ps = +$('tmPs').value, pages = Math.max(1, Math.ceil(FIL.length / ps));
+    page = Math.min(Math.max(page, 0), pages - 1);
+    $('tmCount').textContent = `${FIL.length.toLocaleString('es-PE')} de ${D.length.toLocaleString('es-PE')} términos`;
+    $('tmPg').textContent = `Pág. ${page + 1} de ${pages}`;
+    $('tmPrev').disabled = page === 0; $('tmNext').disabled = page >= pages - 1;
+    document.querySelectorAll('#tablaTerminos thead th[data-k]').forEach(th => {
+      const on = th.dataset.k === sortK;
+      th.querySelector('.arr').textContent = on ? (sortDir > 0 ? '▲' : '▼') : '↕';
+      th.setAttribute('aria-sort', on ? (sortDir > 0 ? 'ascending' : 'descending') : 'none');
+    });
+    $('tmBody').innerHTML = FIL.slice(page * ps, page * ps + ps).map(r => `<tr>
+        <td><b style="color:var(--navy)">${esc(r.pt)}</b>${r.es ? `<div class="sum">${esc(r.es)}</div>` : ''}${r.com ? `<details><summary>Comentario de la EMA</summary>${esc(r.com)}</details>` : ''}</td>
+        <td class="cod">${esc(r.codigo)}</td>
+        <td>${esc(r.soc)}<div class="sum">${esc(r.socEn)}</div></td>
+        <td><span class="badge recom">IME</span> ${r.ind & 1 ? '<span class="tm-dme">DME</span>' : ''}${r.ind & 2 ? `<span class="tm-new">Nuevo ${esc(META.ime.meddra)}</span>` : ''}${r.ind & 4 ? '<span class="tm-soc">Cambio de SOC</span>' : ''}</td></tr>`).join('')
+      || '<tr><td colspan="4" class="state-note">Ningún término coincide. Recuerda que los PT están en inglés; que un término no figure aquí no significa que el caso no sea grave.</td></tr>';
+  }
+
+  function csv() {
+    const q = v => `"${String(v ?? '').replace(/"/g, '""')}"`;
+    const si = b => (b ? 'Sí' : 'No');
+    const filas = [['Código MedDRA', 'Término preferido (PT)', 'Español orientativo', 'SOC (EN)', 'SOC (ES orientativo)', 'IME', 'DME', 'Añadido en la versión', 'Cambio de SOC', 'Comentario EMA', 'Versión MedDRA'],
+      ...FIL.map(r => [r.codigo, r.pt, r.es, r.socEn, r.soc, 'Sí', si(r.ind & 1), si(r.ind & 2), si(r.ind & 4), r.com, META.ime.meddra])];
+    const a = document.createElement('a');
+    a.href = URL.createObjectURL(new Blob(['\ufeff' + filas.map(f => f.map(q).join(',')).join('\r\n')], { type: 'text/csv;charset=utf-8' }));
+    a.download = `ema_terminos_ime_dme_v${META.ime.meddra}.csv`; a.click();
+  }
+
+  return { cargar };
+})();
+
+const FUENTES = { minutas: ['btnMinutas', 'blockMinutas'], recom: ['btnRecom', 'blockRecom'], arbitrajes: ['btnArbitrajes', 'blockArbitrajes'], adicional: ['btnAdicional', 'blockAdicional'], noticias: ['btnNoticias', 'blockNoticias'], seguimiento: ['btnSeguimiento', 'blockSeguimiento'], terminos: ['btnTerminos', 'blockTerminos'] };
 function cambiarFuente(fuente) {
   if (!FUENTES[fuente]) fuente = 'minutas';
   Object.entries(FUENTES).forEach(([k, [btn, blk]]) => {
@@ -1794,6 +2031,7 @@ function cambiarFuente(fuente) {
   if (fuente === 'arbitrajes') Arbitrajes.cargar();  // carga diferida (~600 filas)
   if (fuente === 'adicional') Adicional.cargar();  // carga diferida (~430 filas)
   if (fuente === 'seguimiento') Seguimiento.cargar();  // requiere sesión (RLS)
+  if (fuente === 'terminos') Terminos.cargar();  // requiere sesión (RLS), ~7800 términos
 }
 window.addEventListener('hashchange', () => cambiarFuente(location.hash.slice(1)));
 
