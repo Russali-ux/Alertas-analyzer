@@ -1,19 +1,19 @@
 {
-  "generado": "2026-12-28T23:28:41Z",
-  "generado_str": "28/12/2026 23:28 UTC",
-  "fecha_codigo": "20261228",
+  "generado": "2026-12-29T20:55:21Z",
+  "generado_str": "29/12/2026 20:55 UTC",
+  "fecha_codigo": "20261229",
   "periodo": {
-    "desde": "28/11/2026",
-    "hasta": "28/12/2026",
+    "desde": "29/11/2026",
+    "hasta": "29/12/2026",
     "dias": 30
   },
-  "excel": "ConkosafeIA_Regulatorio_20261228.xlsx",
-  "markdown": "../summaries/cima_2026-12-28.md",
+  "excel": "ConkosafeIA_Regulatorio_20261229.xlsx",
+  "markdown": "../summaries/cima_2026-12-29.md",
   "stats": {
-    "total": 661,
+    "total": 670,
     "solo_ft": 96,
-    "solo_prosp": 183,
-    "ambos": 382,
+    "solo_prosp": 188,
+    "ambos": 386,
     "top_labs": [
       {
         "lab": "Teva Gmbh",
@@ -28,12 +28,12 @@
         "n": 31
       },
       {
-        "lab": "Laboratorios Cinfa S.A.",
+        "lab": "Aurovitas Spain, S.A.U.",
         "n": 28
       },
       {
-        "lab": "Aurovitas Spain, S.A.U.",
-        "n": 26
+        "lab": "Laboratorios Cinfa S.A.",
+        "n": 28
       },
       {
         "lab": "Sandoz Farmaceutica S.A.",
@@ -58,6 +58,141 @@
     ]
   },
   "registros": [
+    {
+      "nreg": "67650",
+      "nombre": "UBTEST 100 mg COMPRIMIDOS RECUBIERTOS CON PELÍCULA",
+      "lab": "Ferrer Internacional S.A.",
+      "fecha": "29/12/2026 07:56",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "prosp",
+      "has_ft": false,
+      "has_prosp": true,
+      "ft_pdf": null,
+      "ft_html": null,
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/67650/P_67650.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/67650/P_67650.html"
+    },
+    {
+      "nreg": "91659",
+      "nombre": "VELQUIRA 5 MG/ML POLVO PARA DISPERSION PARA PERFUSION EFG",
+      "lab": "Qilu Pharma Spain S.L.",
+      "fecha": "29/12/2026 07:56",
+      "tipo": "MODIFICADO",
+      "otros": "Otros cambios",
+      "cat": "prosp",
+      "has_ft": false,
+      "has_prosp": true,
+      "ft_pdf": null,
+      "ft_html": null,
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/91659/P_91659.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/91659/P_91659.html"
+    },
+    {
+      "nreg": "85374",
+      "nombre": "POSACONAZOL ABDI 100 MG COMPRIMIDOS GASTRORRESISTENTES",
+      "lab": "Abdi Farma Gmbh",
+      "fecha": "29/12/2026 07:56",
+      "tipo": "MODIFICADO",
+      "otros": "Otros cambios",
+      "cat": "both",
+      "has_ft": true,
+      "has_prosp": true,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/85374/FT_85374.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/85374/FT_85374.html",
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/85374/P_85374.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/85374/P_85374.html"
+    },
+    {
+      "nreg": "75381",
+      "nombre": "MONTELUKAST SUN 10 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG",
+      "lab": "Sun Pharmaceutical Industries (Europe) B.V.",
+      "fecha": "29/12/2026 07:56",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "prosp",
+      "has_ft": false,
+      "has_prosp": true,
+      "ft_pdf": null,
+      "ft_html": null,
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/75381/P_75381.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/75381/P_75381.html"
+    },
+    {
+      "nreg": "91708",
+      "nombre": "FESILTY 1 G POLVO Y DISOLVENTE PARA SOLUCION INYECTABLE Y PARA PERFUSION",
+      "lab": "Grifols Worldwide Operations Limited",
+      "fecha": "29/12/2026 07:56",
+      "tipo": "MODIFICADO",
+      "otros": "Otros cambios",
+      "cat": "prosp",
+      "has_ft": false,
+      "has_prosp": true,
+      "ft_pdf": null,
+      "ft_html": null,
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/91708/P_91708.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/91708/P_91708.html"
+    },
+    {
+      "nreg": "84792",
+      "nombre": "BUPRENORFINA/NALOXONA AUROVITAS 8 MG/2 MG COMPRIMIDOS SUBLINGUALES EFG",
+      "lab": "Aurovitas Spain, S.A.U.",
+      "fecha": "29/12/2026 07:56",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "both",
+      "has_ft": true,
+      "has_prosp": true,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/84792/FT_84792.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/84792/FT_84792.html",
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/84792/P_84792.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/84792/P_84792.html"
+    },
+    {
+      "nreg": "84793",
+      "nombre": "BUPRENORFINA/NALOXONA AUROVITAS 2 MG/0,5 MG COMPRIMIDOS SUBLINGUALES EFG",
+      "lab": "Aurovitas Spain, S.A.U.",
+      "fecha": "29/12/2026 07:56",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "both",
+      "has_ft": true,
+      "has_prosp": true,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/84793/FT_84793.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/84793/FT_84793.html",
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/84793/P_84793.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/84793/P_84793.html"
+    },
+    {
+      "nreg": "90849",
+      "nombre": "APACROSS 5 MG/ML POLVO PARA DISPERSION PARA PERFUSION EFG",
+      "lab": "Seacross Pharma (Europe) Limited",
+      "fecha": "29/12/2026 07:56",
+      "tipo": "MODIFICADO",
+      "otros": "Otros cambios",
+      "cat": "prosp",
+      "has_ft": false,
+      "has_prosp": true,
+      "ft_pdf": null,
+      "ft_html": null,
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/90849/P_90849.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/90849/P_90849.html"
+    },
+    {
+      "nreg": "65709",
+      "nombre": "VARIVAX POLVO Y DISOLVENTE PARA SUSPENSION INYECTABLE EN JERINGA PRECARGADA",
+      "lab": "Merck Sharp & Dohme De Espana S.A.",
+      "fecha": "29/12/2026 07:55",
+      "tipo": "MODIFICADO",
+      "otros": "Otros cambios",
+      "cat": "both",
+      "has_ft": true,
+      "has_prosp": true,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/65709/FT_65709.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/65709/FT_65709.html",
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/65709/P_65709.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/65709/P_65709.html"
+    },
     {
       "nreg": "91890",
       "nombre": "FAMOTIDINA VEGAL 40 MG COMPRIMIDOS RECUBIERTOS CON PELICULA",

@@ -1,7 +1,7 @@
 # ConkoSafe IA — Cambios en Ficha Técnica y Prospecto (CIMA / AEMPS)
 
-**Generado:** 28/12/2026 23:34 UTC  
-**Periodo:** 23/06/2026 → 25/12/2026 (últimos 185 días)  
+**Generado:** 29/12/2026 21:00 UTC  
+**Periodo:** 23/06/2026 → 29/12/2026 (últimos 189 días)  
 **Fuente:** [CIMA — AEMPS (registroCambios)](https://cima.aemps.es/cima/rest/registroCambios)
 
 ## Resumen
@@ -9,9 +9,9 @@
 | Categoría | Cantidad |
 |---|---:|
 | Solo Ficha Técnica | 2166 |
-| Solo Prospecto | 3383 |
-| FT + Prospecto (ambos) | 9852 |
-| **TOTAL con FT o Prospecto** | **15401** |
+| Solo Prospecto | 3388 |
+| FT + Prospecto (ambos) | 9856 |
+| **TOTAL con FT o Prospecto** | **15410** |
 
 Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 
@@ -24,7 +24,7 @@ Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 - Laboratorio Stada S.L. — 520 cambio(s)
 - Sandoz Farmaceutica S.A. — 505 cambio(s)
 - Kern Pharma S.L. — 437 cambio(s)
-- Aurovitas Spain, S.A.U. — 330 cambio(s)
+- Aurovitas Spain, S.A.U. — 332 cambio(s)
 - Laboratorios Alter S.A. — 320 cambio(s)
 - Teva B.V. — 299 cambio(s)
 
@@ -32,6 +32,15 @@ Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 
 | Nº Registro | Medicamento | Laboratorio | Fecha | Tipo | Cambio | Enlaces |
 |---|---|---|---|---|---|---|
+| 67650 | UBTEST 100 mg COMPRIMIDOS RECUBIERTOS CON PELÍCULA | Ferrer Internacional S.A. | 29/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/67650/P_67650.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/67650/P_67650.html) |
+| 91659 | VELQUIRA 5 MG/ML POLVO PARA DISPERSION PARA PERFUSION EFG | Qilu Pharma Spain S.L. | 29/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/91659/P_91659.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91659/P_91659.html) |
+| 85374 | POSACONAZOL ABDI 100 MG COMPRIMIDOS GASTRORRESISTENTES | Abdi Farma Gmbh | 29/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/85374/FT_85374.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/85374/FT_85374.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/85374/P_85374.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/85374/P_85374.html) |
+| 75381 | MONTELUKAST SUN 10 mg COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Sun Pharmaceutical Industries (Europe) B.V. | 29/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/75381/P_75381.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/75381/P_75381.html) |
+| 91708 | FESILTY 1 G POLVO Y DISOLVENTE PARA SOLUCION INYECTABLE Y PARA PERFUSION | Grifols Worldwide Operations Limited | 29/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/91708/P_91708.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91708/P_91708.html) |
+| 84792 | BUPRENORFINA/NALOXONA AUROVITAS 8 MG/2 MG COMPRIMIDOS SUBLINGUALES EFG | Aurovitas Spain, S.A.U. | 29/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/84792/FT_84792.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/84792/FT_84792.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/84792/P_84792.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/84792/P_84792.html) |
+| 84793 | BUPRENORFINA/NALOXONA AUROVITAS 2 MG/0,5 MG COMPRIMIDOS SUBLINGUALES EFG | Aurovitas Spain, S.A.U. | 29/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/84793/FT_84793.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/84793/FT_84793.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/84793/P_84793.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/84793/P_84793.html) |
+| 90849 | APACROSS 5 MG/ML POLVO PARA DISPERSION PARA PERFUSION EFG | Seacross Pharma (Europe) Limited | 29/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/90849/P_90849.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/90849/P_90849.html) |
+| 65709 | VARIVAX POLVO Y DISOLVENTE PARA SUSPENSION INYECTABLE EN JERINGA PRECARGADA | Merck Sharp & Dohme De Espana S.A. | 29/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/65709/FT_65709.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/65709/FT_65709.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/65709/P_65709.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/65709/P_65709.html) |
 | 91890 | FAMOTIDINA VEGAL 40 MG COMPRIMIDOS RECUBIERTOS CON PELICULA | Vegal Farmaceutica S.L. | 25/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/91890/FT_91890.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/91890/FT_91890.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/91890/P_91890.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91890/P_91890.html) |
 | 91891 | FAMOTIDINA VEGAL 20 MG COMPRIMIDOS RECUBIERTOS CON PELICULA | Vegal Farmaceutica S.L. | 25/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/91891/FT_91891.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/91891/FT_91891.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/91891/P_91891.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91891/P_91891.html) |
 | 91887 | ELTROMBOPAG GALENICUM VITAE 50 MG COMPRIMIDOS RECUBIERTOS CON PELICULA EFG | Galenicum Vitae S.L.U. | 25/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/91887/FT_91887.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/91887/FT_91887.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/91887/P_91887.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91887/P_91887.html) |
