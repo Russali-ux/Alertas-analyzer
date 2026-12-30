@@ -1,17 +1,17 @@
 # ConkoSafe IA — Cambios en Ficha Técnica y Prospecto (CIMA / AEMPS)
 
-**Generado:** 29/12/2026 21:00 UTC  
-**Periodo:** 23/06/2026 → 29/12/2026 (últimos 189 días)  
+**Generado:** 30/12/2026 20:27 UTC  
+**Periodo:** 23/06/2026 → 30/12/2026 (últimos 190 días)  
 **Fuente:** [CIMA — AEMPS (registroCambios)](https://cima.aemps.es/cima/rest/registroCambios)
 
 ## Resumen
 
 | Categoría | Cantidad |
 |---|---:|
-| Solo Ficha Técnica | 2166 |
-| Solo Prospecto | 3388 |
-| FT + Prospecto (ambos) | 9856 |
-| **TOTAL con FT o Prospecto** | **15410** |
+| Solo Ficha Técnica | 2172 |
+| Solo Prospecto | 3397 |
+| FT + Prospecto (ambos) | 9862 |
+| **TOTAL con FT o Prospecto** | **15431** |
 
 Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 
@@ -20,11 +20,11 @@ Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 - Teva Gmbh — 800 cambio(s)
 - Laboratorios Cinfa S.A. — 687 cambio(s)
 - Laboratorios Normon S.A. — 634 cambio(s)
-- Teva Pharma S.L.U. — 533 cambio(s)
-- Laboratorio Stada S.L. — 520 cambio(s)
+- Teva Pharma S.L.U. — 536 cambio(s)
+- Laboratorio Stada S.L. — 522 cambio(s)
 - Sandoz Farmaceutica S.A. — 505 cambio(s)
 - Kern Pharma S.L. — 437 cambio(s)
-- Aurovitas Spain, S.A.U. — 332 cambio(s)
+- Aurovitas Spain, S.A.U. — 335 cambio(s)
 - Laboratorios Alter S.A. — 320 cambio(s)
 - Teva B.V. — 299 cambio(s)
 
@@ -32,6 +32,27 @@ Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 
 | Nº Registro | Medicamento | Laboratorio | Fecha | Tipo | Cambio | Enlaces |
 |---|---|---|---|---|---|---|
+| 58481 | ZYRTEC 10 mg COMPRIMIDOS RECUBIERTOS CON PELICULA | Ucb Pharma S.A. | 30/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/58481/P_58481.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/58481/P_58481.html) |
+| 60279 | ZYRTEC 1 mg/ml SOLUCION ORAL | Ucb Pharma S.A. | 30/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/60279/P_60279.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/60279/P_60279.html) |
+| 60280 | ZYRTEC 10 mg/ml GOTAS ORALES EN SOLUCION | Ucb Pharma S.A. | 30/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/60280/P_60280.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/60280/P_60280.html) |
+| 77217 | TRAMADOL RETARD TEVA-RATIOPHARM 100 MG COMPRIMIDOS DE LIBERACION PROLONGADA EFG | Teva Pharma S.L.U. | 30/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/77217/FT_77217.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/77217/FT_77217.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/77217/P_77217.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/77217/P_77217.html) |
+| 77218 | TRAMADOL RETARD TEVA-RATIOPHARM 150 MG COMPRIMIDOS DE LIBERACION PROLONGADA EFG | Teva Pharma S.L.U. | 30/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/77218/FT_77218.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/77218/FT_77218.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/77218/P_77218.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/77218/P_77218.html) |
+| 77219 | TRAMADOL RETARD TEVA-RATIOPHARM 200 MG COMPRIMIDOS DE LIBERACION PROLONGADA EFG | Teva Pharma S.L.U. | 30/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/77219/FT_77219.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/77219/FT_77219.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/77219/P_77219.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/77219/P_77219.html) |
+| 65474 | OPIREN FLAS 15 mg COMPRIMIDOS BUCODISPERSABLES | Takeda Farmaceutica Espana S.A. | 30/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/65474/P_65474.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/65474/P_65474.html) |
+| 65475 | OPIREN FLAS 30 mg COMPRIMIDOS BUCODISPERSABLES | Takeda Farmaceutica Espana S.A. | 30/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/65475/P_65475.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/65475/P_65475.html) |
+| 89989 | IBUPROFENO AUROVITAS 400 MG CAPSULAS BLANDAS EFG | Aurovitas Spain, S.A.U. | 30/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/89989/FT_89989.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/89989/FT_89989.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/89989/P_89989.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/89989/P_89989.html) |
+| 91196 | CARBIDOPA/LEVODOPA AUROVITAS 25 MG/100 MG COMPRIMIDOS EFG | Aurovitas Spain, S.A.U. | 30/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/91196/FT_91196.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/91196/FT_91196.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/91196/P_91196.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91196/P_91196.html) |
+| 91197 | CARBIDOPA/LEVODOPA AUROVITAS 25 MG/250 MG COMPRIMIDOS EFG | Aurovitas Spain, S.A.U. | 30/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/91197/FT_91197.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/91197/FT_91197.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/91197/P_91197.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91197/P_91197.html) |
+| 85556 | ALZERTA 4,6 MG/24 H PARCHES TRANSDERMICOS EFG | Esteve Pharmaceuticals S.A. | 30/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/85556/FT_85556.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/85556/FT_85556.html) |
+| 85557 | ALZERTA 9,5 MG/24 H PARCHES TRANSDERMICOS EFG | Esteve Pharmaceuticals S.A. | 30/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/85557/FT_85557.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/85557/FT_85557.html) |
+| 85558 | ALZERTA 13,3 MG/24 H PARCHES TRANSDERMICOS EFG | Esteve Pharmaceuticals S.A. | 30/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/85558/FT_85558.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/85558/FT_85558.html) |
+| 58987 | PLASIMINE 20 mg/g POMADA | Glaxosmithkline S.A. | 30/12/2026 07:55 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/58987/P_58987.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/58987/P_58987.html) |
+| 73218 | ESOMEPRAZOL STADA 20 mg COMPRIMIDOS GASTRORRESISTENTES EFG | Laboratorio Stada S.L. | 30/12/2026 07:55 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/73218/P_73218.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/73218/P_73218.html) |
+| 73219 | ESOMEPRAZOL STADA 40 mg COMPRIMIDOS GASTRORRESISTENTES EFG | Laboratorio Stada S.L. | 30/12/2026 07:55 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/73219/P_73219.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/73219/P_73219.html) |
+| 74081 | GEMCITABINA HOSPIRA 2000 mg CONCENTRADO PARA SOLUCION PARA PERFUSION | Pfizer S.L. | 30/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/74081/FT_74081.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/74081/FT_74081.html) |
+| 74082 | GEMCITABINA HOSPIRA 1000 mg CONCENTRADO PARA SOLUCION PARA PERFUSION | Pfizer S.L. | 30/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/74082/FT_74082.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/74082/FT_74082.html) |
+| 74083 | GEMCITABINA HOSPIRA 200 mg CONCENTRADO PARA SOLUCION PARA PERFUSION | Pfizer S.L. | 30/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/74083/FT_74083.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/74083/FT_74083.html) |
+| 58868 | BACTROBAN 20 mg/g pomada | Glaxosmithkline S.A. | 30/12/2026 07:55 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/58868/P_58868.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/58868/P_58868.html) |
 | 67650 | UBTEST 100 mg COMPRIMIDOS RECUBIERTOS CON PELÍCULA | Ferrer Internacional S.A. | 29/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/67650/P_67650.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/67650/P_67650.html) |
 | 91659 | VELQUIRA 5 MG/ML POLVO PARA DISPERSION PARA PERFUSION EFG | Qilu Pharma Spain S.L. | 29/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/91659/P_91659.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/91659/P_91659.html) |
 | 85374 | POSACONAZOL ABDI 100 MG COMPRIMIDOS GASTRORRESISTENTES | Abdi Farma Gmbh | 29/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/85374/FT_85374.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/85374/FT_85374.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/85374/P_85374.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/85374/P_85374.html) |
