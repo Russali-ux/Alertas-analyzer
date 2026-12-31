@@ -1,27 +1,27 @@
 # ConkoSafe IA — Cambios en Ficha Técnica y Prospecto (CIMA / AEMPS)
 
-**Generado:** 30/12/2026 20:27 UTC  
-**Periodo:** 23/06/2026 → 30/12/2026 (últimos 190 días)  
+**Generado:** 31/12/2026 20:43 UTC  
+**Periodo:** 23/06/2026 → 31/12/2026 (últimos 191 días)  
 **Fuente:** [CIMA — AEMPS (registroCambios)](https://cima.aemps.es/cima/rest/registroCambios)
 
 ## Resumen
 
 | Categoría | Cantidad |
 |---|---:|
-| Solo Ficha Técnica | 2172 |
+| Solo Ficha Técnica | 2175 |
 | Solo Prospecto | 3397 |
-| FT + Prospecto (ambos) | 9862 |
-| **TOTAL con FT o Prospecto** | **15431** |
+| FT + Prospecto (ambos) | 9869 |
+| **TOTAL con FT o Prospecto** | **15441** |
 
 Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 
 ### Top laboratorios
 
 - Teva Gmbh — 800 cambio(s)
-- Laboratorios Cinfa S.A. — 687 cambio(s)
+- Laboratorios Cinfa S.A. — 689 cambio(s)
 - Laboratorios Normon S.A. — 634 cambio(s)
 - Teva Pharma S.L.U. — 536 cambio(s)
-- Laboratorio Stada S.L. — 522 cambio(s)
+- Laboratorio Stada S.L. — 525 cambio(s)
 - Sandoz Farmaceutica S.A. — 505 cambio(s)
 - Kern Pharma S.L. — 437 cambio(s)
 - Aurovitas Spain, S.A.U. — 335 cambio(s)
@@ -32,6 +32,16 @@ Descarga del detalle completo: `ConkosafeIA_Regulatorio_ACUMULADO.xlsx`
 
 | Nº Registro | Medicamento | Laboratorio | Fecha | Tipo | Cambio | Enlaces |
 |---|---|---|---|---|---|---|
+| 64655 | SYNALOTIC 3 mg/ml + 0,25 mg/ml GOTAS OTICAS EN SOLUCION | Laboratorios Salvat S.A. | 31/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/64655/FT_64655.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/64655/FT_64655.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/64655/P_64655.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/64655/P_64655.html) |
+| 74843 | LATANOPROST QUALIGEN 50 MICROGRAMOS/ML COLIRIO EN SOLUCION | Neuraxpharm Spain S.L.U. | 31/12/2026 07:56 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/74843/FT_74843.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/74843/FT_74843.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/74843/P_74843.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/74843/P_74843.html) |
+| 86088 | WYNZORA 50 MICROGRAMOS/G + 0,5 MG/G CREMA | Almirall S.A. | 31/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/86088/FT_86088.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/86088/FT_86088.html) |
+| 61601 | VAQTA 50 UNIDADES/1ml SUSPENSION INYECTABLE EN JERINGA PRECARGADA | Merck Sharp & Dohme De Espana S.A. | 31/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/61601/FT_61601.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/61601/FT_61601.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/61601/P_61601.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/61601/P_61601.html) |
+| 61602 | VAQTA 25 UNIDADES/0,5ml SUSPENSION INYECTABLE EN JERINGA PRECARGADA | Merck Sharp & Dohme De Espana S.A. | 31/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/61602/FT_61602.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/61602/FT_61602.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/61602/P_61602.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/61602/P_61602.html) |
+| 80070 | IDOKA 50 MG COMPRIMIDOS MASTICABLES EFG | Laboratorio Stada S.L. | 31/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/80070/FT_80070.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/80070/FT_80070.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/80070/P_80070.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/80070/P_80070.html) |
+| 80086 | IDOKA 100 MG COMPRIMIDOS MASTICABLES EFG | Laboratorio Stada S.L. | 31/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/80086/FT_80086.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/80086/FT_80086.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/80086/P_80086.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/80086/P_80086.html) |
+| 80090 | IDOKA 25 MG COMPRIMIDOS MASTICABLES EFG | Laboratorio Stada S.L. | 31/12/2026 07:55 | MODIFICADO | FT + Prospecto | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/80090/FT_80090.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/80090/FT_80090.html) · [P-PDF](https://cima.aemps.es/cima/pdfs/p/80090/P_80090.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/80090/P_80090.html) |
+| 78850 | BUCOMAX PASTILLAS PARA CHUPAR SABOR MENTA | Laboratorios Cinfa S.A. | 31/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/78850/FT_78850.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/78850/FT_78850.html) |
+| 78858 | BUCOMAX PASTILLAS PARA CHUPAR SABOR MIEL Y LIMON | Laboratorios Cinfa S.A. | 31/12/2026 07:55 | MODIFICADO | FT | [FT-PDF](https://cima.aemps.es/cima/pdfs/ft/78858/FT_78858.pdf) · [FT-HTML](https://cima.aemps.es/cima/dochtml/ft/78858/FT_78858.html) |
 | 58481 | ZYRTEC 10 mg COMPRIMIDOS RECUBIERTOS CON PELICULA | Ucb Pharma S.A. | 30/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/58481/P_58481.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/58481/P_58481.html) |
 | 60279 | ZYRTEC 1 mg/ml SOLUCION ORAL | Ucb Pharma S.A. | 30/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/60279/P_60279.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/60279/P_60279.html) |
 | 60280 | ZYRTEC 10 mg/ml GOTAS ORALES EN SOLUCION | Ucb Pharma S.A. | 30/12/2026 07:56 | MODIFICADO | Prospecto | [P-PDF](https://cima.aemps.es/cima/pdfs/p/60280/P_60280.pdf) · [P-HTML](https://cima.aemps.es/cima/dochtml/p/60280/P_60280.html) |

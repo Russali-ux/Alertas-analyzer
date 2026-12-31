@@ -1,19 +1,19 @@
 {
-  "generado": "2026-12-30T20:27:59Z",
-  "generado_str": "30/12/2026 20:27 UTC",
+  "generado": "2026-12-31T20:43:46Z",
+  "generado_str": "31/12/2026 20:43 UTC",
   "fecha_codigo": "ACUMULADO",
   "periodo": {
     "desde": "23/06/2026",
-    "hasta": "30/12/2026",
-    "dias": 190
+    "hasta": "31/12/2026",
+    "dias": 191
   },
   "excel": "ConkosafeIA_Regulatorio_ACUMULADO.xlsx",
   "markdown": "../summaries/cima_ACUMULADO.md",
   "stats": {
-    "total": 15431,
-    "solo_ft": 2172,
+    "total": 15441,
+    "solo_ft": 2175,
     "solo_prosp": 3397,
-    "ambos": 9862,
+    "ambos": 9869,
     "top_labs": [
       {
         "lab": "Teva Gmbh",
@@ -21,7 +21,7 @@
       },
       {
         "lab": "Laboratorios Cinfa S.A.",
-        "n": 687
+        "n": 689
       },
       {
         "lab": "Laboratorios Normon S.A.",
@@ -33,7 +33,7 @@
       },
       {
         "lab": "Laboratorio Stada S.L.",
-        "n": 522
+        "n": 525
       },
       {
         "lab": "Sandoz Farmaceutica S.A.",
@@ -58,6 +58,156 @@
     ]
   },
   "registros": [
+    {
+      "nreg": "64655",
+      "nombre": "SYNALOTIC 3 mg/ml + 0,25 mg/ml GOTAS OTICAS EN SOLUCION",
+      "lab": "Laboratorios Salvat S.A.",
+      "fecha": "31/12/2026 07:56",
+      "tipo": "MODIFICADO",
+      "otros": "Otros cambios",
+      "cat": "both",
+      "has_ft": true,
+      "has_prosp": true,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/64655/FT_64655.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/64655/FT_64655.html",
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/64655/P_64655.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/64655/P_64655.html"
+    },
+    {
+      "nreg": "74843",
+      "nombre": "LATANOPROST QUALIGEN 50 MICROGRAMOS/ML COLIRIO EN SOLUCION",
+      "lab": "Neuraxpharm Spain S.L.U.",
+      "fecha": "31/12/2026 07:56",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "both",
+      "has_ft": true,
+      "has_prosp": true,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/74843/FT_74843.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/74843/FT_74843.html",
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/74843/P_74843.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/74843/P_74843.html"
+    },
+    {
+      "nreg": "86088",
+      "nombre": "WYNZORA 50 MICROGRAMOS/G + 0,5 MG/G CREMA",
+      "lab": "Almirall S.A.",
+      "fecha": "31/12/2026 07:55",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "ft",
+      "has_ft": true,
+      "has_prosp": false,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/86088/FT_86088.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/86088/FT_86088.html",
+      "p_pdf": null,
+      "p_html": null
+    },
+    {
+      "nreg": "61601",
+      "nombre": "VAQTA 50 UNIDADES/1ml SUSPENSION INYECTABLE EN JERINGA PRECARGADA",
+      "lab": "Merck Sharp & Dohme De Espana S.A.",
+      "fecha": "31/12/2026 07:55",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "both",
+      "has_ft": true,
+      "has_prosp": true,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/61601/FT_61601.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/61601/FT_61601.html",
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/61601/P_61601.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/61601/P_61601.html"
+    },
+    {
+      "nreg": "61602",
+      "nombre": "VAQTA 25 UNIDADES/0,5ml SUSPENSION INYECTABLE EN JERINGA PRECARGADA",
+      "lab": "Merck Sharp & Dohme De Espana S.A.",
+      "fecha": "31/12/2026 07:55",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "both",
+      "has_ft": true,
+      "has_prosp": true,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/61602/FT_61602.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/61602/FT_61602.html",
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/61602/P_61602.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/61602/P_61602.html"
+    },
+    {
+      "nreg": "80070",
+      "nombre": "IDOKA 50 MG COMPRIMIDOS MASTICABLES EFG",
+      "lab": "Laboratorio Stada S.L.",
+      "fecha": "31/12/2026 07:55",
+      "tipo": "MODIFICADO",
+      "otros": "Otros cambios",
+      "cat": "both",
+      "has_ft": true,
+      "has_prosp": true,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/80070/FT_80070.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/80070/FT_80070.html",
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/80070/P_80070.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/80070/P_80070.html"
+    },
+    {
+      "nreg": "80086",
+      "nombre": "IDOKA 100 MG COMPRIMIDOS MASTICABLES EFG",
+      "lab": "Laboratorio Stada S.L.",
+      "fecha": "31/12/2026 07:55",
+      "tipo": "MODIFICADO",
+      "otros": "Otros cambios",
+      "cat": "both",
+      "has_ft": true,
+      "has_prosp": true,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/80086/FT_80086.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/80086/FT_80086.html",
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/80086/P_80086.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/80086/P_80086.html"
+    },
+    {
+      "nreg": "80090",
+      "nombre": "IDOKA 25 MG COMPRIMIDOS MASTICABLES EFG",
+      "lab": "Laboratorio Stada S.L.",
+      "fecha": "31/12/2026 07:55",
+      "tipo": "MODIFICADO",
+      "otros": "Otros cambios",
+      "cat": "both",
+      "has_ft": true,
+      "has_prosp": true,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/80090/FT_80090.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/80090/FT_80090.html",
+      "p_pdf": "https://cima.aemps.es/cima/pdfs/p/80090/P_80090.pdf",
+      "p_html": "https://cima.aemps.es/cima/dochtml/p/80090/P_80090.html"
+    },
+    {
+      "nreg": "78850",
+      "nombre": "BUCOMAX PASTILLAS PARA CHUPAR SABOR MENTA",
+      "lab": "Laboratorios Cinfa S.A.",
+      "fecha": "31/12/2026 07:55",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "ft",
+      "has_ft": true,
+      "has_prosp": false,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/78850/FT_78850.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/78850/FT_78850.html",
+      "p_pdf": null,
+      "p_html": null
+    },
+    {
+      "nreg": "78858",
+      "nombre": "BUCOMAX PASTILLAS PARA CHUPAR SABOR MIEL Y LIMON",
+      "lab": "Laboratorios Cinfa S.A.",
+      "fecha": "31/12/2026 07:55",
+      "tipo": "MODIFICADO",
+      "otros": "",
+      "cat": "ft",
+      "has_ft": true,
+      "has_prosp": false,
+      "ft_pdf": "https://cima.aemps.es/cima/pdfs/ft/78858/FT_78858.pdf",
+      "ft_html": "https://cima.aemps.es/cima/dochtml/ft/78858/FT_78858.html",
+      "p_pdf": null,
+      "p_html": null
+    },
     {
       "nreg": "58481",
       "nombre": "ZYRTEC 10 mg COMPRIMIDOS RECUBIERTOS CON PELICULA",
